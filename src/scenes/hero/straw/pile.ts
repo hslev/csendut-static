@@ -1,0 +1,214 @@
+import { clamp, smoothstep } from "@shared/math";
+import type { Rng } from "@shared/rng";
+
+/** One straw's resting pose. Angles in radians; length and radius in scene units. */
+export interface StrawPiece {
+  x: number;
+  y: number;
+  z: number;
+  /** Heading in the ground plane. */
+  yaw: number;
+  /** Tilt out of the ground plane. */
+  pitch: number;
+  /** Spin around its own axis. */
+  roll: number;
+  length: number;
+  radius: number;
+  /** 0 deep inside the pile, 1 on top: used to fake ambient occlusion. */
+  exposure: number;
+  /** Which stem geometry variant to use. */
+  variant: number;
+}
+
+export interface PileOptions {
+  /** Full-size stems in the pile body and tail. */
+  stems: number;
+  /** Tiny loose pieces scattered around it. */
+  chaff: number;
+  /** Number of stem geometry variants to choose from. */
+  variants: number;
+}
+
+const HALF = 3.6;
+const RES = 160;
+const CELL = (2 * HALF) / RES;
+const PEAK = 1.6;
+const RADIUS = 1.85;
+/** Direction (radians, 0 = +x) the pile spills toward, like the loose straws on the poster. */
+const SPILL = 0.28;
+
+/**
+ * Drops straws one at a time onto a height field, so the pile forms by settling instead of being
+ * placed as a mound. Each stem rests on the highest thing under it, tilts with the slope, and a
+ * few lean into the heap. A share of stems and chaff trail off in the spill direction.
+ * Same seed in, same pile out.
+ */
+export function settlePile(rng: Rng, options: PileOptions): StrawPiece[] {
+  const field = new Float32Array(RES * RES);
+
+  const index = (x: number, z: number): number => {
+    const i = Math.floor((x + HALF) / CELL);
+    const k = Math.floor((z + HALF) / CELL);
+    return i < 0 || k < 0 || i >= RES || k >= RES ? -1 : k * RES + i;
+  };
+  const heightAt = (x: number, z: number): number => {
+    const k = index(x, z);
+    return k < 0 ? 0 : (field[k] ?? 0);
+  };
+
+  // An irregular outline so the pile is not a circle.
+  const lobes = [rng.range(0, 6.28), rng.range(0, 6.28), rng.range(0, 6.28), rng.range(0, 6.28)];
+  const outline = (angle: number): number =>
+    RADIUS *
+    (1 +
+      0.17 * Math.sin(angle + (lobes[0] ?? 0)) +
+      0.12 * Math.sin(2 * angle + (lobes[1] ?? 0)) +
+      0.07 * Math.sin(3 * angle + (lobes[2] ?? 0)) +
+      0.04 * Math.sin(5 * angle + (lobes[3] ?? 0)));
+
+  // The heap's shape: tall in the middle, rounding to nothing at the edge.
+  const cap = (x: number, z: number): number => {
+    const u = Math.hypot(x, z) / outline(Math.atan2(z, x));
+    if (u >= 1.15) return 0.02;
+    return Math.max(0.02, PEAK * (1 - u * u) ** 0.8 + (u > 0.8 ? 0.03 * (1.15 - u) : 0));
+  };
+
+  const stemSize = (): { length: number; radius: number } => {
+    const roll = rng.next();
+    const length =
+      roll < 0.5
+        ? rng.range(0.2, 0.46)
+        : roll < 0.85
+          ? rng.range(0.46, 0.78)
+          : roll < 0.97
+            ? rng.range(0.78, 1.15)
+            : rng.range(1.15, 1.55);
+    return { length, radius: 0.0125 + 0.008 * Math.sqrt(length) + rng.range(-0.002, 0.002) };
+  };
+
+  const heading = (): number =>
+    rng.next() < 0.5 ? rng.range(0, Math.PI * 2) : SPILL + rng.gauss() * 0.75;
+
+  const bodyTarget = (): { x: number; z: number } => {
+    for (let i = 0; i < 40; i++) {
+      const angle = rng.range(0, Math.PI * 2);
+      const r = outline(angle) * rng.next() ** 0.7;
+      const x = Math.cos(angle) * r;
+      const z = Math.sin(angle) * r;
+      if (rng.next() * PEAK < cap(x, z) + 0.06) return { x, z };
+    }
+    return { x: rng.gauss() * 0.4, z: rng.gauss() * 0.4 };
+  };
+
+  const tailTarget = (): { x: number; z: number } => {
+    const angle = SPILL + rng.gauss() * 0.45;
+    const distance = RADIUS * (0.85 + -Math.log(1 - rng.next() * 0.97) * 0.32);
+    return { x: Math.cos(angle) * distance, z: Math.sin(angle) * distance };
+  };
+
+  const chaffTarget = (): { x: number; z: number } => {
+    const angle = rng.range(0, Math.PI * 2);
+    const distance = outline(angle) * (0.55 + rng.next() ** 1.5 * 1.1);
+    return { x: Math.cos(angle) * distance, z: Math.sin(angle) * distance };
+  };
+
+  const pieces: StrawPiece[] = [];
+
+  const drop = (
+    target: { x: number; z: number },
+    size: { length: number; radius: number },
+    allowLean: boolean,
+  ): boolean => {
+    let { x, z } = target;
+    const { length, radius } = size;
+    const yaw = heading();
+    const cx = Math.cos(yaw);
+    const cz = Math.sin(yaw);
+    const samples = Math.max(3, Math.ceil(length / CELL));
+
+    for (let attempt = 0; attempt < 28; attempt++) {
+      const h0 = heightAt(x - (cx * length) / 2, z - (cz * length) / 2);
+      const h1 = heightAt(x + (cx * length) / 2, z + (cz * length) / 2);
+
+      // Tilt follows the surface under the stem, damped, with a little wobble.
+      const rise = clamp((h1 - h0) * 0.85 + rng.range(-0.06, 0.06), -0.55 * length, 0.55 * length);
+
+      // Sit on the highest point under the stem.
+      let middle = 0;
+      for (let s = 0; s <= samples; s++) {
+        const t = s / samples;
+        const px = x + cx * length * (t - 0.5);
+        const pz = z + cz * length * (t - 0.5);
+        middle = Math.max(middle, heightAt(px, pz) + radius - (t - 0.5) * rise);
+      }
+
+      const fits = middle <= cap(x, z) + rng.range(-0.02, 0.1);
+      if (!fits) {
+        // Roll downhill: nudge toward the pile's edge and try again. A straw that finds no
+        // resting place after many nudges simply falls off and is not added.
+        const away = Math.atan2(z, x) + rng.range(-0.9, 0.9);
+        const step = rng.range(0.01, 0.05);
+        x += Math.cos(away) * step;
+        z += Math.sin(away) * step;
+        continue;
+      }
+
+      let pitch = Math.atan2(rise, length);
+      let y = middle;
+      if (allowLean && middle > 0.14 && rng.next() < (length > 0.3 ? 0.3 : 0.12)) {
+        // Some straws stick into the heap at a steep angle. Their tip may poke out of the
+        // heap's surface only a little, so leaners never become spikes that others pile onto.
+        const headroom = cap(x, z) + 0.28 - middle;
+        if (headroom > 0.05) {
+          const maxSin = clamp((2 * headroom) / length, 0, 0.95);
+          const sin = rng.range(0.4, 1) * maxSin;
+          pitch = (rng.next() < 0.5 ? -1 : 1) * Math.asin(sin);
+          y = Math.max(middle, 0.5 * length * sin);
+        }
+      }
+
+      // Record the stem in the height field so the next ones rest on it.
+      const horizontal = length * Math.cos(pitch);
+      const vertical = length * Math.sin(pitch);
+      for (let s = 0; s <= samples; s++) {
+        const t = s / samples - 0.5;
+        const k = index(x + cx * horizontal * t, z + cz * horizontal * t);
+        const top = y + vertical * t + radius * 0.85;
+        if (k >= 0 && (field[k] ?? 0) < top) field[k] = top;
+      }
+
+      pieces.push({
+        x,
+        y,
+        z,
+        yaw,
+        pitch,
+        roll: rng.range(0, Math.PI * 2),
+        length,
+        radius,
+        exposure: smoothstep(0, PEAK * 0.85, y),
+        variant: pieces.length % options.variants,
+      });
+      return true;
+    }
+    return false;
+  };
+
+  // Keep dropping until the target is placed. A straw that finds no spot is lost, so allow a
+  // bounded number of extra attempts instead of looping forever on a full heap.
+  const fill = (target: number, attemptFactor: number, next: () => boolean): void => {
+    let placed = 0;
+    for (let attempts = 0; placed < target && attempts < target * attemptFactor; attempts++) {
+      if (next()) placed++;
+    }
+  };
+
+  const tail = Math.round(options.stems * 0.07);
+  fill(options.stems - tail, 4, () => drop(bodyTarget(), stemSize(), true));
+  fill(tail, 4, () => drop(tailTarget(), stemSize(), false));
+  fill(options.chaff, 4, () => {
+    const length = rng.range(0.03, 0.16);
+    return drop(chaffTarget(), { length, radius: rng.range(0.005, 0.011) }, false);
+  });
+  return pieces;
+}

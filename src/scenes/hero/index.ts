@@ -3,67 +3,53 @@ import { QUALITY_BUDGETS } from "@engine/quality";
 import type { EngineScene } from "@engine/scene";
 import type { QualityTier } from "@shared/contracts/quality-tier";
 import { damp } from "@shared/math";
-import {
-  Color,
-  DirectionalLight,
-  Fog,
-  HemisphereLight,
-  IcosahedronGeometry,
-  Mesh,
-  MeshStandardMaterial,
-  PerspectiveCamera,
-  PlaneGeometry,
-  Scene,
-} from "three";
+import { createRng } from "@shared/rng";
+import { Color, Fog, PerspectiveCamera, Scene } from "three";
+import { createMotes } from "./ambient/motes";
 import { createCameraRig } from "./camera-rig";
+import { createGround } from "./ground/ground";
 import type { SceneInputs } from "./inputs";
+import { createLighting } from "./lighting";
+import { SCENE_COLORS } from "./palette";
+import { createStrawPile } from "./straw/straw-pile";
 
-/** Matches the page's --ground token so the scene blends into the candlelit background. */
-const BACKGROUND = 0x2a1e15;
+/** Fog starts this far beyond the straw and is complete this far beyond it. */
+const FOG_START = 1.5;
+const FOG_END = 12;
 
 /**
- * Placeholder scene: a lit ground and one slowly turning shape, with the camera following scroll.
- * Replace the contents with the real design. The structure (inputs in, EngineScene out) stays.
+ * The hero scene: a straw pile on dusty ground in low warm light, with dust drifting in the air.
+ * The camera follows scroll. Every part is built from a fixed seed, so the scene looks the same
+ * on every load, and its detail follows the live quality tier.
  */
 export function createHeroScene(inputs: SceneInputs): EngineScene {
   const scene = new Scene();
-  scene.background = new Color(BACKGROUND);
-  scene.fog = new Fog(BACKGROUND, 9, 19);
+  scene.background = new Color(SCENE_COLORS.background);
+  scene.fog = new Fog(SCENE_COLORS.background, 10, 22);
 
   const camera = new PerspectiveCamera(30, 1, 0.1, 80);
   const rig = createCameraRig(camera);
 
-  scene.add(new HemisphereLight(0xfff0dc, 0x1b1814, 1.2));
-  const sun = new DirectionalLight(0xffd3a0, 2.4);
-  sun.position.set(-5, 9, -2.5);
-  sun.castShadow = true;
-  scene.add(sun);
+  const lighting = createLighting(scene);
+  const ground = createGround(createRng(0x51a2d));
+  scene.add(ground);
+  const straw = createStrawPile();
+  scene.add(straw.object);
+  const motes = createMotes(createRng(0x77e1));
+  scene.add(motes.points);
 
-  // Follow the live quality tier. A new shadow map is allocated on the next render.
+  // Follow the live quality tier: shadow detail, straw count and dust count.
+  let appliedTier: QualityTier | null = null;
   const applyQuality = (tier: QualityTier): void => {
-    const size = QUALITY_BUDGETS[tier].shadowMapSize;
-    sun.shadow.mapSize.set(size, size);
-    sun.shadow.map?.dispose();
-    sun.shadow.map = null;
+    if (tier === appliedTier) return;
+    appliedTier = tier;
+    const budget = QUALITY_BUDGETS[tier];
+    lighting.setShadowSize(budget.shadowMapSize);
+    straw.setDensity(budget.density);
+    motes.setDensity(budget.density);
   };
   applyQuality(inputs.quality.get());
   const stopQuality = inputs.quality.subscribe(applyQuality);
-
-  const ground = new Mesh(
-    new PlaneGeometry(60, 60),
-    new MeshStandardMaterial({ color: 0x4a3525, roughness: 1 }),
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  scene.add(ground);
-
-  const shape = new Mesh(
-    new IcosahedronGeometry(0.9, 1),
-    new MeshStandardMaterial({ color: 0xd9b47c, roughness: 0.6, flatShading: true }),
-  );
-  shape.position.y = 1;
-  shape.castShadow = true;
-  scene.add(shape);
 
   let smoothed = inputs.scroll.get().progress;
 
@@ -72,16 +58,28 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
     camera,
     update(dt, elapsed) {
       smoothed = damp(smoothed, inputs.scroll.get().progress, 2.2, dt);
-      shape.rotation.y = elapsed * 0.25;
       rig.apply(smoothed);
+      // The fog hides the ground's far edge. It is measured from the straw, so the subject is
+      // never dimmed however the camera is framed or moved.
+      if (scene.fog instanceof Fog) {
+        const distance = camera.position.length();
+        scene.fog.near = distance + FOG_START;
+        scene.fog.far = distance + FOG_END;
+      }
+      lighting.update(elapsed);
+      motes.update(dt, elapsed);
     },
     resize(width, height) {
       camera.aspect = width / height;
       camera.fov = camera.aspect < 1 ? 44 : 30;
+      rig.setAspect(camera.aspect);
       camera.updateProjectionMatrix();
     },
     dispose() {
       stopQuality();
+      lighting.dispose();
+      straw.dispose();
+      motes.dispose();
       disposeObject(scene);
     },
   };
