@@ -1,0 +1,122 @@
+{
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "**",
+      "!reference",
+      "!docs",
+      "!.kiro",
+      "!dist",
+      "!.astro",
+      "!**/*.astro",
+      "!**/*.svelte"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "overrides": [
+    {
+      "includes": ["src/shared/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": { "three": "shared must stay framework- and three-free" },
+                "patterns": [
+                  {
+                    "group": ["@engine/*", "@scenes/*", "@ui/*", "@content/*", "@app/*"],
+                    "message": "shared may not import any other layer."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/content/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": { "three": "content is data; it never touches three" },
+                "patterns": [
+                  {
+                    "group": ["@engine/*", "@scenes/*", "@ui/*", "@app/*"],
+                    "message": "content may only import from shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/engine/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@scenes/*", "@ui/*", "@content/*", "@app/*"],
+                    "message": "engine is generic plumbing and may only import from shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/scenes/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@ui/*", "@content/*", "@app/*"],
+                    "message": "scenes may only import engine and shared. Inputs are injected."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": { "three": "ui is DOM-only and never imports three" },
+                "patterns": [
+                  {
+                    "group": ["@engine/*", "@scenes/*", "@app/*"],
+                    "message": "ui may only import content and shared."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
