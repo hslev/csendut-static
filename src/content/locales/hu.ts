@@ -82,7 +82,7 @@ export const hu: SiteContent = {
       { date: "2026-12-17", from: "16:00", to: "19:00" },
       { date: "2026-12-19", from: "12:00", to: "19:00" },
     ],
-    entry: "Regisztráció nélkül.",
+    entry: "Ingyenes, regisztráció nélkül.",
     venue: {
       name: "PostArt",
       city: "Budaörs",
