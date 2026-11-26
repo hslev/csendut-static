@@ -1,0 +1,1 @@
+# csendut-static
