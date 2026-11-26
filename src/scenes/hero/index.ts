@@ -1,6 +1,7 @@
 import { disposeObject } from "@engine/dispose";
 import { QUALITY_BUDGETS } from "@engine/quality";
 import type { EngineScene } from "@engine/scene";
+import type { QualityTier } from "@shared/contracts/quality-tier";
 import { damp } from "@shared/math";
 import {
   Color,
@@ -24,8 +25,6 @@ const BACKGROUND = 0x24221e;
  * Replace the contents with the real design. The structure (inputs in, EngineScene out) stays.
  */
 export function createHeroScene(inputs: SceneInputs): EngineScene {
-  const budget = QUALITY_BUDGETS[inputs.device.get().quality];
-
   const scene = new Scene();
   scene.background = new Color(BACKGROUND);
   scene.fog = new Fog(BACKGROUND, 9, 19);
@@ -37,8 +36,17 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
   const sun = new DirectionalLight(0xffd3a0, 2.4);
   sun.position.set(-5, 9, -2.5);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(budget.shadowMapSize, budget.shadowMapSize);
   scene.add(sun);
+
+  // Follow the live quality tier. A new shadow map is allocated on the next render.
+  const applyQuality = (tier: QualityTier): void => {
+    const size = QUALITY_BUDGETS[tier].shadowMapSize;
+    sun.shadow.mapSize.set(size, size);
+    sun.shadow.map?.dispose();
+    sun.shadow.map = null;
+  };
+  applyQuality(inputs.quality.get());
+  const stopQuality = inputs.quality.subscribe(applyQuality);
 
   const ground = new Mesh(
     new PlaneGeometry(60, 60),
@@ -72,6 +80,7 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
       camera.updateProjectionMatrix();
     },
     dispose() {
+      stopQuality();
       disposeObject(scene);
     },
   };

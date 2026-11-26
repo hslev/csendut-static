@@ -14,16 +14,18 @@ main -> app -> ui -> content -> shared
 |---|---|---|
 | `shared/` | contracts (`DeviceProfile`, `ScrollState`, stores), `state.ts`, breakpoints, seeded RNG, math | nothing |
 | `content/` | `schema.ts`, `locales/<lang>.ts`, `todo.ts`, `format.ts` | `shared` |
-| `engine/` | renderer, loop, quality budgets, dispose, `EngineScene` contract | `shared`, `three` |
+| `engine/` | renderer, loop, quality budgets, quality governor, dispose, `EngineScene` contract | `shared`, `three` |
 | `scenes/` | scene implementations, receive `SceneInputs` by injection | `engine`, `shared`, `three` |
 | `ui/` | Astro templates and Svelte islands, DOM only | `content`, `shared` (never `three`) |
 | `app/` | device profile, scroll tracker, bootstrap, fallback | everything |
 
 Biome enforces these with `noRestrictedImports` for TypeScript files. `.astro` and `.svelte` files are not covered by Biome here, so keep `ui/` free of `three` and `@engine`/`@scenes`/`@app` imports by hand.
 
-## One device decision
+## Device profile and render quality
 
-`app/device-profile.ts` writes the `DeviceProfile` store in `shared/state.ts`. Layout is CSS at the breakpoints in `shared/breakpoints.ts` (keep `styles/layout.css` in sync). Behavior in islands and scene quality (`engine/quality.ts`) read the store.
+`app/device-profile.ts` writes the `DeviceProfile` store in `shared/state.ts` from media queries only (viewport class, touch or pointer, reduced motion, WebGL available). Layout is CSS at the breakpoints in `shared/breakpoints.ts` (keep `styles/layout.css` in sync). Behavior in islands reads the store.
+
+Render quality is separate. The scene starts at the middle tier and `engine/quality-governor.ts` moves it from the scene's own measured frame time: quick to step down, slow to step up, and never back to a tier that proved too slow. The tier lives in the `qualityTier` store and `engine/quality.ts` maps it to a budget. No hardware information is read, and nothing is stored or sent, so no consent dialog is needed.
 
 ## Content and languages
 

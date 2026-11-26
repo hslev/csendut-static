@@ -1,4 +1,4 @@
-import type { QualityTier } from "@shared/contracts/device-profile";
+import type { QualityTier } from "@shared/contracts/quality-tier";
 
 export interface QualityBudget {
   maxPixelRatio: number;

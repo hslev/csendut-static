@@ -1,4 +1,4 @@
-import { deviceProfile, scrollState } from "@shared/state";
+import { deviceProfile, qualityTier, scrollState } from "@shared/state";
 import { startDeviceProfile } from "./device-profile";
 import { markScene } from "./fallback";
 import { startScrollTracker } from "./scroll-tracker";
@@ -23,21 +23,32 @@ export async function bootstrap({ sectionIds, canvas }: BootstrapOptions): Promi
     return;
   }
 
-  const [{ createRenderer }, { createLoop }, { QUALITY_BUDGETS }, { createHeroScene }] =
-    await Promise.all([
-      import("@engine/renderer"),
-      import("@engine/loop"),
-      import("@engine/quality"),
-      import("@scenes/hero"),
-    ]);
+  const [
+    { createRenderer },
+    { createLoop },
+    { QUALITY_BUDGETS },
+    { createQualityGovernor },
+    { createHeroScene },
+  ] = await Promise.all([
+    import("@engine/renderer"),
+    import("@engine/loop"),
+    import("@engine/quality"),
+    import("@engine/quality-governor"),
+    import("@scenes/hero"),
+  ]);
 
-  const handle = createRenderer(canvas, QUALITY_BUDGETS[profile.quality]);
+  const handle = createRenderer(canvas, QUALITY_BUDGETS[qualityTier.get()]);
   if (!handle) {
     markScene("off");
     return;
   }
 
-  const stage = createHeroScene({ scroll: scrollState, device: deviceProfile });
+  const stage = createHeroScene({
+    scroll: scrollState,
+    device: deviceProfile,
+    quality: qualityTier,
+  });
+  qualityTier.subscribe((tier) => handle.applyBudget(QUALITY_BUDGETS[tier]));
 
   const resize = (): void => {
     handle.setSize(window.innerWidth, window.innerHeight);
@@ -61,8 +72,15 @@ export async function bootstrap({ sectionIds, canvas }: BootstrapOptions): Promi
     return;
   }
 
+  // Quality follows the scene's own frame time. Nothing about the device is read.
+  const governor = createQualityGovernor({
+    initial: qualityTier.get(),
+    onChange: (tier) => qualityTier.set(tier),
+  });
+
   createLoop((dt, elapsed) => {
     stage.update(dt, elapsed);
     render();
+    governor.sample(dt);
   }).start();
 }

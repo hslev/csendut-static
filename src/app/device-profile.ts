@@ -1,5 +1,5 @@
 import { COMPACT_MAX, MEDIUM_MAX } from "@shared/breakpoints";
-import type { DeviceProfile, QualityTier, ViewportClass } from "@shared/contracts/device-profile";
+import type { DeviceProfile, ViewportClass } from "@shared/contracts/device-profile";
 import { deviceProfile } from "@shared/state";
 
 export function detectWebGL(): boolean {
@@ -11,14 +11,6 @@ export function detectWebGL(): boolean {
   }
 }
 
-function detectQuality(viewport: ViewportClass, touch: boolean): QualityTier {
-  const cores = navigator.hardwareConcurrency ?? 4;
-  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 4;
-  if (cores <= 2 || memory <= 2) return "low";
-  if (touch || viewport === "compact" || cores <= 4) return "medium";
-  return "high";
-}
-
 function measure(webgl: boolean): DeviceProfile {
   const width = window.innerWidth;
   const viewport: ViewportClass =
@@ -28,17 +20,12 @@ function measure(webgl: boolean): DeviceProfile {
     viewport,
     input: touch ? "touch" : "pointer",
     motion: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "full",
-    quality: detectQuality(viewport, touch),
     webgl,
   };
 }
 
 const sameProfile = (a: DeviceProfile, b: DeviceProfile): boolean =>
-  a.viewport === b.viewport &&
-  a.input === b.input &&
-  a.motion === b.motion &&
-  a.quality === b.quality &&
-  a.webgl === b.webgl;
+  a.viewport === b.viewport && a.input === b.input && a.motion === b.motion && a.webgl === b.webgl;
 
 /** Measures the device now and keeps the shared `deviceProfile` store current. */
 export function startDeviceProfile(): () => void {
