@@ -5,10 +5,14 @@ interface Props {
   content: SiteContent;
 }
 
-const { closing } = Astro.props.content;
+const { closing, organizer } = Astro.props.content;
 ---
 
 <footer class="closing">
   <h2>{closing.headline}</h2>
   {closing.paragraphs.map((text) => <p>{text}</p>)}
+  <p class="organizer">
+    {organizer.label}: {organizer.name} ·
+    <a class="organizer-link" href={`mailto:${organizer.email}`}>{organizer.email}</a>
+  </p>
 </footer>

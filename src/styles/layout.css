@@ -160,6 +160,12 @@ section.unit h2 {
   white-space: nowrap;
 }
 
+.entry {
+  margin: 14px 0 0;
+  color: var(--ink-dim);
+  font-size: 17px;
+}
+
 /* Venue panel: styled with the palette, no third-party map embed. */
 .venue {
   margin-top: 28px;
@@ -194,6 +200,15 @@ section.unit h2 {
   padding: 72px 0 96px;
   border-top: 1px solid var(--line);
   text-align: center;
+}
+
+.closing .organizer {
+  margin-top: 36px;
+  font-size: 15px;
+}
+
+.organizer-link {
+  color: var(--accent);
 }
 
 footer.closing h2 {

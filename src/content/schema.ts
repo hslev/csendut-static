@@ -64,6 +64,13 @@ export interface SiteContent {
   pause: SectionBase & { paragraphs: string[]; highlight: string; note: string };
   path: SectionBase & { paragraphs: string[]; facts: Fact[] };
   who: SectionBase & { highlights: string[]; paragraphs: string[] };
-  when: SectionBase & { intro: string; occasions: Occasion[]; venue: Venue };
+  when: SectionBase & {
+    intro: string;
+    occasions: Occasion[];
+    /** Registration and price line shown with the dates. Never claim "free" unless confirmed. */
+    entry: string;
+    venue: Venue;
+  };
+  organizer: { label: string; name: string; email: string };
   closing: { headline: string; paragraphs: string[] };
 }

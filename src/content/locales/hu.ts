@@ -28,7 +28,7 @@ export const hu: SiteContent = {
     subtitle: "Meghittség, közhelyek nélkül.",
     title: "CSENDÚT",
     tagline: "AZ ADVENTBEN",
-    band: "Hét állomás. Egy történet. Új nézőpont.",
+    band: "Hét állomás. Egy történet.",
   },
   invitation: {
     headline: "Mi lenne, ha idén adventben nem sietnél tovább?",
@@ -82,6 +82,7 @@ export const hu: SiteContent = {
       { date: "2026-12-17", from: "16:00", to: "19:00" },
       { date: "2026-12-19", from: "12:00", to: "19:00" },
     ],
+    entry: "Regisztráció nélkül.",
     venue: {
       name: "PostArt",
       city: "Budaörs",
@@ -89,6 +90,11 @@ export const hu: SiteContent = {
       mapUrl:
         "https://www.google.com/maps/place//data=!4m2!3m1!1s0x4741de229018ec63:0x1253e4d4c263e4d0?sa=X&ved=1t:8290&ictx=111",
     },
+  },
+  organizer: {
+    label: "Szervező",
+    name: "Fóris Laura",
+    email: "foris.laura@gmail.com",
   },
   closing: {
     headline: "Szeretettel hívunk egy különleges adventi sétára a budaörsi PostArtba!",
