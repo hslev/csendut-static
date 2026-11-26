@@ -1,0 +1,11 @@
+---
+import { isTodo, type Text } from "@content/index";
+
+interface Props {
+  value: Text;
+}
+
+const { value } = Astro.props;
+---
+
+{isTodo(value) ? <span class="todo">[{value.label}]</span> : value}

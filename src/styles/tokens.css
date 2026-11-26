@@ -1,0 +1,21 @@
+/* Design tokens. Placeholder palette: replace with the final design. Components use only these. */
+:root {
+  --ground: #24221e;
+  --ground-deep: #1a1917;
+  --accent: #d9b47c;
+  --accent-soft: #ebd3a8;
+  --ink: #f1e9dc;
+  --ink-dim: #b8ae9f;
+  --line: rgba(241, 233, 220, 0.16);
+
+  --font-display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --measure: 60ch;
+  --page-width: 980px;
+  --page-pad: 20px;
+  --tap: 44px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  color-scheme: dark;
+}

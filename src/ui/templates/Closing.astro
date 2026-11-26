@@ -1,0 +1,14 @@
+---
+import type { SiteContent } from "@content/index";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { closing } = Astro.props.content;
+---
+
+<footer class="closing">
+  <h2>{closing.headline}</h2>
+  {closing.paragraphs.map((text) => <p>{text}</p>)}
+</footer>

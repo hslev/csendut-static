@@ -1,0 +1,20 @@
+---
+import type { SiteContent } from "@content/index";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { who } = Astro.props.content;
+---
+
+<section class="unit" id={who.id} aria-labelledby={`${who.id}-title`}>
+  <div>
+    <div class="eyebrow">{who.eyebrow}</div>
+    <h2 id={`${who.id}-title`}>{who.title}</h2>
+  </div>
+  <div class="body">
+    {who.highlights.map((text) => <p class="highlight">{text}</p>)}
+    {who.paragraphs.map((text) => <p>{text}</p>)}
+  </div>
+</section>

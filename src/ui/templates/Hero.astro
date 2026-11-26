@@ -1,0 +1,20 @@
+---
+import type { SiteContent } from "@content/index";
+import { formatOccasionSpan } from "@content/index";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+const { hero, when, lang } = content;
+const span = formatOccasionSpan(when.occasions, lang);
+---
+
+<header class="hero">
+  <p class="kicker">{hero.kicker} <em>{hero.kickerEmphasis}</em></p>
+  <p class="subtitle">{hero.subtitle}</p>
+  <h1>{hero.title}<span class="tagline">{hero.tagline}</span></h1>
+  <p class="band">{hero.band}</p>
+  <p class="when">{span} · {when.venue.city}, {when.venue.name}</p>
+</header>

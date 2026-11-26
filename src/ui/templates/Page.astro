@@ -1,0 +1,40 @@
+---
+import type { SiteContent } from "@content/index";
+import Closing from "./Closing.astro";
+import Document from "./Document.astro";
+import Hero from "./Hero.astro";
+import Invitation from "./Invitation.astro";
+import PathSection from "./PathSection.astro";
+import PauseSection from "./PauseSection.astro";
+import WhenSection from "./WhenSection.astro";
+import WhoSection from "./WhoSection.astro";
+import Topbar from "../islands/Topbar.svelte";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+---
+
+<Document lang={content.lang} title={content.meta.title} description={content.meta.description}>
+  <Topbar
+    client:load
+    brand={content.brand}
+    items={content.nav}
+    navLabel={content.labels.navAria}
+    openLabel={content.labels.menuOpen}
+    closeLabel={content.labels.menuClose}
+  />
+  <Hero content={content} />
+  <div class="wrap">
+    <main>
+      <Invitation content={content} />
+      <PauseSection content={content} />
+      <PathSection content={content} />
+      <WhoSection content={content} />
+      <WhenSection content={content} />
+    </main>
+    <Closing content={content} />
+  </div>
+</Document>

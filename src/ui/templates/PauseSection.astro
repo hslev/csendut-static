@@ -1,0 +1,21 @@
+---
+import type { SiteContent } from "@content/index";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { pause } = Astro.props.content;
+---
+
+<section class="unit" id={pause.id} aria-labelledby={`${pause.id}-title`}>
+  <div>
+    <div class="eyebrow">{pause.eyebrow}</div>
+    <h2 id={`${pause.id}-title`}>{pause.title}</h2>
+  </div>
+  <div class="body">
+    {pause.paragraphs.map((text) => <p>{text}</p>)}
+    <p class="highlight">{pause.highlight}</p>
+    <p>{pause.note}</p>
+  </div>
+</section>

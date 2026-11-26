@@ -1,0 +1,18 @@
+---
+import type { SiteContent } from "@content/index";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { invitation } = Astro.props.content;
+---
+
+<section class="unit" aria-labelledby="invitation-title">
+  <div>
+    <h2 id="invitation-title">{invitation.headline}</h2>
+  </div>
+  <div class="body">
+    {invitation.paragraphs.map((text) => <p>{text}</p>)}
+  </div>
+</section>

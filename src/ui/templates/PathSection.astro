@@ -1,0 +1,29 @@
+---
+import type { SiteContent } from "@content/index";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { path } = Astro.props.content;
+---
+
+<section class="unit" id={path.id} aria-labelledby={`${path.id}-title`}>
+  <div>
+    <div class="eyebrow">{path.eyebrow}</div>
+    <h2 id={`${path.id}-title`}>{path.title}</h2>
+  </div>
+  <div class="body">
+    {path.paragraphs.map((text) => <p>{text}</p>)}
+    <div class="facts">
+      {
+        path.facts.map((fact) => (
+          <div class="fact">
+            <b>{fact.value}</b>
+            <span>{fact.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

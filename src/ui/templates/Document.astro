@@ -1,0 +1,35 @@
+---
+import "@styles/tokens.css";
+import "@styles/base.css";
+import "@styles/layout.css";
+
+interface Props {
+  lang: string;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} data-scene="off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#24221e" />
+  </head>
+  <body>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="page">
+      <slot />
+    </div>
+    <script>
+      import "../../main";
+    </script>
+  </body>
+</html>
