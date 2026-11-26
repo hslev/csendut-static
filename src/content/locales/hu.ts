@@ -1,0 +1,97 @@
+import type { SiteContent } from "../schema";
+
+export const hu: SiteContent = {
+  lang: "hu",
+  meta: {
+    title: "Csendút az Adventben",
+    description:
+      "Hét állomás, egy körülbelül egyórás út a karácsony történetében. Budaörs, PostArt.",
+  },
+  brand: "CSENDÚT",
+  nav: [
+    { id: "megallas", label: "Megállás" },
+    { id: "az-ut", label: "Az út" },
+    { id: "kivel", label: "Kivel" },
+    { id: "mikor", label: "Mikor és hol" },
+  ],
+  labels: {
+    menuOpen: "Menü megnyitása",
+    menuClose: "Menü bezárása",
+    navAria: "Szekciók",
+    venue: "Helyszín",
+    address: "Cím",
+    openMap: "Megnyitás a térképen",
+  },
+  hero: {
+    kicker: "Egy ismert történet,",
+    kickerEmphasis: "új nézőpontból.",
+    subtitle: "Meghittség, közhelyek nélkül.",
+    title: "CSENDÚT",
+    tagline: "AZ ADVENTBEN",
+    band: "Hét állomás. Egy történet. Új nézőpont.",
+  },
+  invitation: {
+    headline: "Mi lenne, ha idén adventben nem sietnél tovább?",
+    paragraphs: [
+      "Ha egy kicsit megállnál. Ha kiszakadnál a mindennapok zajából, a teendők és az ünnepi készülődés forgatagából. Ha lenne egy órád, ami csak a tiéd.",
+      "A Csendút az Adventben egy különleges, önálló élmény, ahol hét állomáson keresztül járhatod végig a karácsony történetét – talán egy egészen új szemszögből.",
+      "Egy körülbelül egyórás útra hívunk, ahol nem csupán szemlélője leszel a karácsony történetének. Különleges installációkon keresztül léphetsz be annak egy-egy pillanatába, és fedezheted fel a történetet egy egészen új nézőpontból.",
+      "Ez nem előadás, nincs színpad és nincs közönség. Nem kell senkihez igazodnod és nem kell megfelelned senkinek. Egyedül, párban vagy akár családdal is elindulhatsz, és a saját tempódban járhatod végig az állomásokat.",
+    ],
+  },
+  pause: {
+    id: "megallas",
+    eyebrow: "Megállás",
+    title: "Van, amikor a legjobb, amit tehetünk, hogy megállunk.",
+    paragraphs: [
+      "Az év vége gyakran tele van teendőkkel, találkozásokkal és elvárásokkal. Adventben különösen könnyű úgy készülődni, hogy közben éppen arra nem jut idő, ami igazán a lényeg. A Csendút egy meghívás: lassíts le és időzz!",
+    ],
+    highlight: "Hét állomás, egy út, mely tovább kísér.",
+    note: "Nem szükséges hozzá vallási háttér vagy előzetes ismeret.",
+  },
+  path: {
+    id: "az-ut",
+    eyebrow: "Az út",
+    title: "Hét állomáson keresztül – egy út befelé, mely tovább kísér.",
+    paragraphs: [
+      "A Csendút egy végigjárható, hét állomásból álló adventi élmény. Minden állomás egy-egy gondolatot, kérdést vagy felismerést kínál. Lehet olvasni, figyelni, elidőzni, továbbindulni.",
+    ],
+    facts: [
+      { value: "7", label: "állomás" },
+      { value: "≈ 1 óra", label: "az út teljes ideje" },
+      { value: "0", label: "előadás, színpad vagy közönség" },
+    ],
+  },
+  who: {
+    id: "kivel",
+    eyebrow: "Kivel",
+    title: "Amit előre érdemes tudni",
+    highlights: ["12 éves kortól ajánlott"],
+    paragraphs: [
+      "Van, aki csendben szeret végigmenni az állomásokon. Más szívesen oszt meg egy gondolatot valakivel. Mindkettő rendben van. A Csendút teret ad annak, hogy úgy kapcsolódj, ahogyan számodra természetes. Kérjük tartsd tiszteletben, hogy mások esetleg csendre vágynak.",
+    ],
+  },
+  when: {
+    id: "mikor",
+    eyebrow: "Mikor és hol",
+    title: "Találkozzunk Budaörsön, advent idején.",
+    intro: "Válaszd ki a számodra megfelelő alkalmat, és engedj meg magadnak ezt a sétát.",
+    occasions: [
+      { date: "2026-12-14", from: "16:00", to: "22:30" },
+      { date: "2026-12-15", from: "16:00", to: "22:30" },
+      { date: "2026-12-17", from: "16:00", to: "19:00" },
+      { date: "2026-12-19", from: "12:00", to: "19:00" },
+    ],
+    venue: {
+      name: "PostArt",
+      city: "Budaörs",
+      address: "Budaörs, Clementis László u. 2, 2040",
+      mapUrl:
+        "https://www.google.com/maps/place//data=!4m2!3m1!1s0x4741de229018ec63:0x1253e4d4c263e4d0?sa=X&ved=1t:8290&ictx=111",
+    },
+  },
+  closing: {
+    headline: "Szeretettel hívunk egy különleges adventi sétára a budaörsi PostArtba!",
+    paragraphs: ["Csak gyere, ajándékozz magadnak egy órát, és engedd, hogy megszólítson valami."],
+  },
+};
