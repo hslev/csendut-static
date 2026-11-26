@@ -18,7 +18,8 @@ import {
 import { createCameraRig } from "./camera-rig";
 import type { SceneInputs } from "./inputs";
 
-const BACKGROUND = 0x24221e;
+/** Matches the page's --ground token so the scene blends into the candlelit background. */
+const BACKGROUND = 0x2a1e15;
 
 /**
  * Placeholder scene: a lit ground and one slowly turning shape, with the camera following scroll.
@@ -50,7 +51,7 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
 
   const ground = new Mesh(
     new PlaneGeometry(60, 60),
-    new MeshStandardMaterial({ color: 0x4a443b, roughness: 1 }),
+    new MeshStandardMaterial({ color: 0x4a3525, roughness: 1 }),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;

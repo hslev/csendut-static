@@ -3,59 +3,159 @@
 .page {
   position: relative;
   z-index: 2;
+  text-shadow: 0 1px 14px rgb(var(--shadow-rgb) / 0.75);
 }
 
 .wrap {
+  position: relative;
   max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 var(--page-pad);
 }
 
+/*
+ * Readability scrim: a soft dark panel behind the content column, fading out at the sides.
+ * It keeps text contrast independent of whatever the 3D scene shows behind it.
+ */
+.wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0 -48px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(26 19 13 / 0.62) 56px,
+    rgb(26 19 13 / 0.62) calc(100% - 56px),
+    transparent
+  );
+}
+
+/* ---------- Hero ---------- */
+
 .hero {
   text-align: center;
-  padding: 72px var(--page-pad) 48px;
+  padding: 56px var(--page-pad) 56px;
+}
+
+.hero .kicker {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 5.4vw, 58px);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.hero .kicker em {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent-soft);
+}
+
+.hero .rule {
+  width: min(360px, 55%);
+  height: 1px;
+  margin: 24px auto;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.hero .subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(21px, 3.2vw, 31px);
+  color: var(--ink);
+}
+
+/* Room for the candlelit scene between the subtitle and the title. Short when there is no scene. */
+.hero .hero-space {
+  height: clamp(36px, 8vh, 72px);
+}
+
+html[data-scene="on"] .hero .hero-space {
+  height: clamp(260px, 44vh, 520px);
 }
 
 .hero h1 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(52px, 12vw, 128px);
+  font-size: clamp(50px, 12vw, 128px);
   letter-spacing: 0.14em;
+  /* Letter-spacing leaves a trailing gap; equal padding on the left centers the glyphs. */
+  padding-left: 0.14em;
   line-height: 1;
 }
 
 .hero .tagline {
   display: block;
-  font-size: clamp(18px, 3.4vw, 34px);
+  font-size: clamp(17px, 3.2vw, 32px);
   letter-spacing: 0.42em;
+  padding-left: 0.42em;
   margin-top: 14px;
 }
 
-.hero .kicker {
+/* Gold brush-stroke band, after the poster. */
+.hero .band {
+  margin: 26px 0 0;
+}
+
+.band-text {
+  display: inline-block;
+  max-width: calc(100% - 24px);
+  padding: 18px clamp(34px, 8vw, 90px);
   font-family: var(--font-display);
-  font-size: clamp(28px, 5vw, 52px);
-  margin: 0 0 12px;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(20px, 3.2vw, 32px);
+  color: #2a1608;
+  text-shadow: none;
+  background: linear-gradient(
+    90deg,
+    #c98d46 0%,
+    #e9b265 12%,
+    var(--accent-soft) 50%,
+    #e9b265 88%,
+    #c98d46 100%
+  );
+  clip-path: polygon(
+    0 16%,
+    2.5% 2%,
+    7% 10%,
+    18% 3%,
+    34% 8%,
+    50% 1%,
+    66% 9%,
+    82% 2%,
+    93% 9%,
+    98% 0,
+    100% 20%,
+    98.5% 48%,
+    100% 70%,
+    97% 100%,
+    86% 93%,
+    70% 100%,
+    50% 94%,
+    30% 100%,
+    12% 93%,
+    3% 100%,
+    0 78%,
+    1.5% 50%
+  );
+  box-shadow: 0 6px 30px rgb(var(--ember-rgb) / 0.3);
 }
 
-.hero .kicker em {
-  display: block;
-  color: var(--accent);
-}
-
-.hero .subtitle,
-.hero .band,
 .hero .when {
-  margin: 18px 0 0;
+  margin: 22px 0 0;
+  letter-spacing: 0.06em;
+  font-size: 17px;
   color: var(--ink-dim);
 }
 
-.hero .band {
-  color: var(--accent-soft);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(20px, 3.2vw, 30px);
-}
+/* ---------- Sections ---------- */
 
 main {
   margin-top: 48px;
@@ -66,15 +166,15 @@ section.unit {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
   gap: 20px 48px;
-  padding: 52px 0;
-  border-top: 1px solid var(--line);
+  padding: 56px 0;
+  border-top: 1px solid var(--line-gold);
 }
 
 .eyebrow {
   font-size: 13px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-soft);
   font-weight: 600;
 }
 
@@ -92,7 +192,7 @@ section.unit h2 {
   flex-direction: column;
   gap: 18px;
   font-size: 18px;
-  line-height: 1.7;
+  line-height: 1.75;
   max-width: var(--measure);
 }
 
@@ -104,6 +204,7 @@ section.unit h2 {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 28px;
+  line-height: 1.3;
   color: var(--accent-soft);
 }
 
@@ -135,7 +236,7 @@ section.unit h2 {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-gold);
 }
 
 .occasions li {
@@ -144,7 +245,7 @@ section.unit h2 {
   gap: 8px 20px;
   align-items: baseline;
   padding: 18px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-gold);
 }
 
 .occasions .day {
@@ -170,9 +271,12 @@ section.unit h2 {
 .venue {
   margin-top: 28px;
   padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--ground-deep);
+  border: 1px solid var(--line-gold);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse 80% 120% at 100% 0%, rgb(var(--ember-rgb) / 0.14), transparent 70%),
+    var(--card);
+  box-shadow: 0 10px 40px rgb(var(--shadow-rgb) / 0.4);
   display: grid;
   gap: 8px;
 }
@@ -190,25 +294,27 @@ section.unit h2 {
   display: inline-flex;
   align-items: center;
   padding: 0 18px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent-soft);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--accent-soft);
   text-decoration: none;
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease);
 }
+
+.venue .map-link:hover {
+  background: var(--accent-soft);
+  color: #2a1608;
+  text-shadow: none;
+}
+
+/* ---------- Closing ---------- */
 
 .closing {
   padding: 72px 0 96px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-gold);
   text-align: center;
-}
-
-.closing .organizer {
-  margin-top: 36px;
-  font-size: 15px;
-}
-
-.organizer-link {
-  color: var(--accent);
 }
 
 footer.closing h2 {
@@ -228,7 +334,17 @@ footer.closing h2 {
   font-size: 18px;
 }
 
-/* Top bar */
+.closing .organizer {
+  margin-top: 36px;
+  font-size: 15px;
+}
+
+.organizer-link {
+  color: var(--accent-soft);
+}
+
+/* ---------- Top bar ---------- */
+
 .topbar {
   position: sticky;
   top: 0;
@@ -238,9 +354,9 @@ footer.closing h2 {
 
 .topbar.scrolled,
 .topbar.open {
-  background: rgba(26, 25, 23, 0.9);
+  background: rgb(26 19 13 / 0.9);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-gold);
 }
 
 .topbar .inner {
@@ -276,14 +392,14 @@ footer.closing h2 {
 
 .topbar nav a:hover,
 .topbar nav a[aria-current="true"] {
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .menu-btn {
   display: none;
   width: var(--tap);
   height: var(--tap);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-gold);
   border-radius: 8px;
   background: transparent;
   color: var(--ink);
@@ -293,6 +409,8 @@ footer.closing h2 {
   padding: 0;
   font-size: 20px;
 }
+
+/* ---------- Responsive ---------- */
 
 @media (max-width: 1024px) {
   section.unit {
@@ -306,6 +424,10 @@ footer.closing h2 {
     grid-template-columns: 1fr;
     gap: 12px;
     padding: 40px 0;
+  }
+
+  .hero {
+    padding-top: 36px;
   }
 
   .menu-btn {
@@ -327,6 +449,11 @@ footer.closing h2 {
     color: var(--ink);
     border-top: 1px solid var(--line);
     min-height: 52px;
+  }
+
+  .hero .tagline {
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
   }
 }
 

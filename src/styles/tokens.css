@@ -1,12 +1,25 @@
-/* Design tokens. Placeholder palette: replace with the final design. Components use only these. */
+/*
+ * Design tokens, derived from the poster: a warm candlelit ground, gold light, cream type.
+ * Components use only these. Contrast checked against WCAG AA, including the brightest part of
+ * the glow: small gold text must use --accent-soft; --accent is for large numerals and rules.
+ */
 :root {
-  --ground: #24221e;
-  --ground-deep: #1a1917;
-  --accent: #d9b47c;
-  --accent-soft: #ebd3a8;
-  --ink: #f1e9dc;
-  --ink-dim: #b8ae9f;
-  --line: rgba(241, 233, 220, 0.16);
+  --ground: #2a1e15;
+  --ground-deep: #1a130d;
+  --ground-mid: #4a3525;
+  --card: #32241a;
+
+  --accent: #dba665;
+  --accent-soft: #fdcd88;
+  --accent-light: #fee1b0;
+  --glow-rgb: 254 225 176;
+  --ember-rgb: 234 159 74;
+  --shadow-rgb: 12 8 5;
+
+  --ink: #f4ead9;
+  --ink-dim: #d2c1a6;
+  --line: rgb(244 234 217 / 0.16);
+  --line-gold: rgb(219 166 101 / 0.32);
 
   --font-display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;

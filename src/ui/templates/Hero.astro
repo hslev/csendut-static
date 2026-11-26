@@ -13,8 +13,10 @@ const span = formatOccasionSpan(when.occasions, lang);
 
 <header class="hero">
   <p class="kicker">{hero.kicker} <em>{hero.kickerEmphasis}</em></p>
+  <div class="rule" aria-hidden="true"></div>
   <p class="subtitle">{hero.subtitle}</p>
+  <div class="hero-space" aria-hidden="true"></div>
   <h1>{hero.title}<span class="tagline">{hero.tagline}</span></h1>
-  <p class="band">{hero.band}</p>
+  <p class="band"><span class="band-text">{hero.band}</span></p>
   <p class="when">{span} · {when.venue.city}, {when.venue.name}</p>
 </header>
