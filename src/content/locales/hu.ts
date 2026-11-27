@@ -23,7 +23,6 @@ export const hu: SiteContent = {
     address: "Cím",
     openMap: "Megnyitás a térképen",
     addToCalendar: "Naptárba",
-    addAllToCalendar: "Mind a négy alkalom a naptárba",
   },
   calendar: {
     eventTitle: "Csendút az Adventben",

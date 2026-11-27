@@ -57,7 +57,6 @@ export interface SiteContent {
     /** Link on each date row that downloads that Occasion as a calendar file. */
     addToCalendar: string;
     /** Button that downloads every Occasion in one calendar file. */
-    addAllToCalendar: string;
   };
   /** Text of the generated calendar events. Dates and Venue come from `when`. */
   calendar: { eventTitle: string; eventDescription: string };

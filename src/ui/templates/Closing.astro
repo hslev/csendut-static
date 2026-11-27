@@ -14,8 +14,4 @@ const { closing, labels } = content;
 <section class="closing" id={closing.id} aria-labelledby="closing-title">
   <h2 class="reveal" id="closing-title">{closing.headline}</h2>
   {closing.paragraphs.map((text) => <p class="reveal late">{text}</p>)}
-  <a class="button reveal late" href={allOccasionsCalendarPath(content)} download>
-    <Icon name="calendarPlus" />
-    {labels.addAllToCalendar}
-  </a>
 </section>
