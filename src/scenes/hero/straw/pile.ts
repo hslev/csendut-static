@@ -236,7 +236,52 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
     return drop(chaffTarget(), { length, radius: rng.range(0.005, 0.011) }, false);
   });
 
-  /** One straw resting at (x, z) on the highest point under it, tilted a little with the slope. */
+  /*
+   * The surface a landing straw settles into. The raw field is the envelope of every stem, with
+   * thin spikes where leaning stems poke up, and a straw laid on those would bridge between a few
+   * high tips and float. Blending each cell's local average with its nearby maximum smooths the
+   * spikes away while keeping the heap's shape.
+   */
+  const rest = new Float32Array(RES * RES);
+  for (let k = 0; k < RES; k++) {
+    for (let i = 0; i < RES; i++) {
+      let sum = 0;
+      let count = 0;
+      let peak = 0;
+      for (let dk = -2; dk <= 2; dk++) {
+        for (let di = -2; di <= 2; di++) {
+          const ii = i + di;
+          const kk = k + dk;
+          if (ii < 0 || kk < 0 || ii >= RES || kk >= RES) continue;
+          const h = field[kk * RES + ii] ?? 0;
+          sum += h;
+          count++;
+          if (Math.abs(di) <= 1 && Math.abs(dk) <= 1) peak = Math.max(peak, h);
+        }
+      }
+      rest[k * RES + i] = 0.6 * (sum / count) + 0.4 * peak;
+    }
+  }
+
+  /** The rest surface, sampled smoothly between cells. */
+  const restAt = (x: number, z: number): number => {
+    const fx = (x + HALF) / CELL - 0.5;
+    const fz = (z + HALF) / CELL - 0.5;
+    const i = Math.floor(fx);
+    const k = Math.floor(fz);
+    const tx = fx - i;
+    const tz = fz - k;
+    const at = (ii: number, kk: number): number =>
+      ii < 0 || kk < 0 || ii >= RES || kk >= RES ? 0 : (rest[kk * RES + ii] ?? 0);
+    const top = at(i, k) + (at(i + 1, k) - at(i, k)) * tx;
+    const bottom = at(i, k + 1) + (at(i + 1, k + 1) - at(i, k + 1)) * tx;
+    return top + (bottom - top) * tz;
+  };
+
+  /**
+   * One straw settled into the heap at (x, z): tilted to the best fit of the surface along its
+   * whole length, and sunk a little into the straw beneath, the way loose straw nestles in.
+   */
   const poseAt = (
     r: Rng,
     x: number,
@@ -248,18 +293,26 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
     const yaw = heading(r);
     const cx = Math.cos(yaw);
     const cz = Math.sin(yaw);
-    const h0 = heightAt(x - (cx * length) / 2, z - (cz * length) / 2);
-    const h1 = heightAt(x + (cx * length) / 2, z + (cz * length) / 2);
-    const rise = clamp((h1 - h0) * 0.85 + r.range(-0.06, 0.06), -0.55 * length, 0.55 * length);
-    const samples = Math.max(3, Math.ceil(length / CELL));
-    let middle = 0;
+    const samples = Math.max(4, Math.ceil(length / CELL));
+    const along: number[] = [];
+    const heights: number[] = [];
     for (let s = 0; s <= samples; s++) {
-      const t = s / samples;
-      const px = x + cx * length * (t - 0.5);
-      const pz = z + cz * length * (t - 0.5);
-      middle = Math.max(middle, heightAt(px, pz) + radius - (t - 0.5) * rise);
+      const t = s / samples - 0.5;
+      along.push(t);
+      heights.push(restAt(x + cx * length * t, z + cz * length * t));
     }
-    const y = middle + r.range(0, 0.04);
+    const mean = heights.reduce((sum, h) => sum + h, 0) / heights.length;
+    let slope = 0;
+    let spread = 0;
+    for (const [s, t] of along.entries()) {
+      slope += t * ((heights[s] ?? mean) - mean);
+      spread += t * t;
+    }
+    const rise = clamp(slope / spread + r.range(-0.03, 0.03), -0.6 * length, 0.6 * length);
+    // Rest on the upper part of what lies under the stem, not on its single highest point.
+    const above = heights.map((h, s) => h - (along[s] ?? 0) * rise).sort((a, b) => a - b);
+    const seat = above[Math.floor(above.length * 0.7)] ?? mean;
+    const y = seat + radius * 0.35;
     return {
       x,
       y,
@@ -294,6 +347,6 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
 
   return {
     pieces,
-    surface: { height: heightAt, target: bodyTarget, size: stemSize, lay },
+    surface: { height: restAt, target: bodyTarget, size: stemSize, lay },
   };
 }
