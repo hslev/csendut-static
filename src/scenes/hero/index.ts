@@ -56,22 +56,31 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
 
   let smoothed = inputs.scroll.get().progress;
 
+  /** Place the camera, fog and lights for the current `smoothed` progress. */
+  const pose = (elapsed: number): void => {
+    rig.apply(smoothed);
+    // The fog hides the ground's far edge. It is measured from the straw, so the subject is
+    // never dimmed however the camera is framed or moved.
+    if (scene.fog instanceof Fog) {
+      const distance = camera.position.length();
+      scene.fog.near = distance + FOG_START;
+      scene.fog.far = distance + FOG_END;
+    }
+    lights.update(smoothed, elapsed, rig.focus);
+    lighting.update(elapsed);
+  };
+
   return {
     scene,
     camera,
     update(dt, elapsed) {
       smoothed = damp(smoothed, inputs.scroll.get().progress, 2.2, dt);
-      rig.apply(smoothed);
-      // The fog hides the ground's far edge. It is measured from the straw, so the subject is
-      // never dimmed however the camera is framed or moved.
-      if (scene.fog instanceof Fog) {
-        const distance = camera.position.length();
-        scene.fog.near = distance + FOG_START;
-        scene.fog.far = distance + FOG_END;
-      }
-      lights.update(smoothed, elapsed, rig.focus);
-      lighting.update(elapsed);
+      pose(elapsed);
       motes.update(dt, elapsed);
+    },
+    still() {
+      smoothed = inputs.scroll.get().progress;
+      pose(0);
     },
     resize(width, height) {
       camera.aspect = width / height;

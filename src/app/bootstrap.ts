@@ -50,37 +50,50 @@ export async function bootstrap({ sectionIds, canvas }: BootstrapOptions): Promi
   });
   qualityTier.subscribe((tier) => handle.applyBudget(QUALITY_BUDGETS[tier]));
 
-  const resize = (): void => {
-    handle.setSize(window.innerWidth, window.innerHeight);
-    stage.resize(window.innerWidth, window.innerHeight);
-  };
-  window.addEventListener("resize", resize);
-  resize();
-
   const render = (): void => handle.renderer.render(stage.scene, stage.camera);
-  markScene("on");
-
-  if (profile.motion === "reduced") {
-    // No animation loop: draw one frame now and redraw only when scroll or size changes.
-    stage.update(1, 0);
-    render();
-    scrollState.subscribe(() => {
-      stage.update(1, 0);
-      render();
-    });
-    window.addEventListener("resize", render);
-    return;
-  }
 
   // Quality follows the scene's own frame time. Nothing about the device is read.
   const governor = createQualityGovernor({
     initial: qualityTier.get(),
     onChange: (tier) => qualityTier.set(tier),
   });
-
-  createLoop((dt, elapsed) => {
+  const loop = createLoop((dt, elapsed) => {
     stage.update(dt, elapsed);
     render();
     governor.sample(dt);
-  }).start();
+  });
+
+  /** Reduced motion: one still frame, redrawn only when scroll or size changes. */
+  const redrawStill = (): void => {
+    stage.still();
+    render();
+  };
+
+  const resize = (): void => {
+    handle.setSize(window.innerWidth, window.innerHeight);
+    stage.resize(window.innerWidth, window.innerHeight);
+    if (deviceProfile.get().motion === "reduced") redrawStill();
+  };
+  window.addEventListener("resize", resize);
+  resize();
+  markScene("on");
+
+  // The visitor can change the system setting while the page is open.
+  let stopStill: (() => void) | null = null;
+  const applyMotion = (): void => {
+    const reduced = deviceProfile.get().motion === "reduced";
+    if (reduced && !stopStill) {
+      loop.stop();
+      stopStill = scrollState.subscribe(redrawStill);
+      redrawStill();
+    } else if (!reduced && stopStill) {
+      stopStill();
+      stopStill = null;
+      loop.start();
+    } else if (!reduced) {
+      loop.start();
+    }
+  };
+  deviceProfile.subscribe(applyMotion);
+  applyMotion();
 }
