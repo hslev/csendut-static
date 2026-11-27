@@ -5,7 +5,7 @@ import { scrollState } from "@shared/state";
 const REACHED_AT = 0.6;
 
 /**
- * Publishes scroll progress and the active section into the shared `scrollState` store.
+ * Publishes the journey position and the active section into the shared `scrollState` store.
  * `passedHero` latches once the visitor has reached the content, so the menu stays after that.
  */
 export function startScrollTracker(sectionIds: string[]): () => void {
@@ -24,14 +24,21 @@ export function startScrollTracker(sectionIds: string[]): () => void {
       document.documentElement.dataset.nav = "on";
     }
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const probe = window.innerHeight * 0.35;
+    const probe = window.innerHeight * 0.5;
     let active: string | null = null;
-    for (const id of sectionIds) {
+    let index = 0;
+    for (const [position, id] of sectionIds.entries()) {
       const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= probe) active = id;
+      if (el && el.getBoundingClientRect().top <= probe) {
+        active = id;
+        index = position;
+      }
     }
+    document.documentElement.dataset.section = active ?? "";
+    // The journey moves one step per section, not with every pixel: the scene eases to each step.
+    const steps = sectionIds.length - 1;
     scrollState.set({
-      progress: clamp(window.scrollY / max, 0, 1),
+      progress: steps > 0 ? index / steps : clamp(window.scrollY / max, 0, 1),
       activeSection: active,
       viewportHeight: window.innerHeight,
       passedHero,

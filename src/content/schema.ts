@@ -3,6 +3,7 @@ import type { TodoMarker } from "./todo";
 /** Copy that may still be unknown. */
 export type Text = string | TodoMarker;
 
+/** One stop of the section rail on the right edge: every section of the page, in order. */
 export interface NavItem {
   /** Matches the `id` of the section it links to. */
   id: string;
@@ -47,11 +48,8 @@ export interface SiteContent {
     /** Alt text of the link-preview image. */
     imageAlt: string;
   };
-  brand: string;
   nav: NavItem[];
   labels: {
-    menuOpen: string;
-    menuClose: string;
     navAria: string;
     venue: string;
     address: string;
@@ -64,13 +62,14 @@ export interface SiteContent {
   /** Text of the generated calendar events. Dates and Venue come from `when`. */
   calendar: { eventTitle: string; eventDescription: string };
   hero: {
+    id: string;
     title: string;
     tagline: string;
     band: string;
     /** Quiet cue under the first view. Decoration only. */
     scrollCue: string;
   };
-  invitation: { headline: string; paragraphs: string[] };
+  invitation: { id: string; eyebrow: string; headline: string; paragraphs: string[] };
   pause: SectionBase & { paragraphs: string[]; highlight: string; note: string };
   path: SectionBase & { paragraphs: string[]; facts: Fact[] };
   who: SectionBase & { highlights: string[]; paragraphs: string[] };
@@ -84,7 +83,7 @@ export interface SiteContent {
     venue: Venue;
   };
   organizer: { label: string; name: string; email: string };
-  closing: { headline: string; paragraphs: string[] };
+  closing: { id: string; headline: string; paragraphs: string[] };
   footer: {
     /** Name and place line. */
     line: string;

@@ -1,5 +1,5 @@
 export interface ScrollState {
-  /** 0 at the top of the page, 1 at the bottom. */
+  /** Journey position: 0 on the first section, 1 on the last, one even step per section. */
   progress: number;
   /** `id` of the section currently in view, or null above the first one. */
   activeSection: string | null;

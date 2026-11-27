@@ -2,6 +2,7 @@ import { deviceProfile, qualityTier, scrollState } from "@shared/state";
 import { startDeviceProfile } from "./device-profile";
 import { markScene } from "./fallback";
 import { startScrollTracker } from "./scroll-tracker";
+import { startSectionPager } from "./section-pager";
 
 export interface BootstrapOptions {
   /** Ids of the page sections, in document order. */
@@ -16,6 +17,7 @@ export interface BootstrapOptions {
 export async function bootstrap({ sectionIds, canvas }: BootstrapOptions): Promise<void> {
   startDeviceProfile();
   startScrollTracker(sectionIds);
+  startSectionPager(sectionIds);
 
   const profile = deviceProfile.get();
   if (!profile.webgl) {

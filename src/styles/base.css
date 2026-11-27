@@ -6,6 +6,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* One screen per section: a swipe or wheel turn moves to the next section, never by pixel. */
+  scroll-snap-type: y mandatory;
   /*
    * The warm candlelit ground. It is the whole background for visitors without WebGL
    * (the fallback) and sits behind the 3D scene for everyone else.

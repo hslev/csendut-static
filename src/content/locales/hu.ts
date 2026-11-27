@@ -8,17 +8,17 @@ export const hu: SiteContent = {
       "Hét állomás, egy körülbelül egyórás út a karácsony történetében. Budaörs, PostArt.",
     imageAlt: "A Csendút az Adventben plakátja: egy szalmakupac gyertyafényben.",
   },
-  brand: "CSENDÚT",
   nav: [
+    { id: "csendut", label: "Csendút" },
+    { id: "meghivas", label: "Meghívás" },
     { id: "megallas", label: "Megállás" },
     { id: "az-ut", label: "Az út" },
     { id: "kivel", label: "Kivel" },
     { id: "mikor", label: "Mikor és hol" },
+    { id: "varunk", label: "Várunk" },
   ],
   labels: {
-    menuOpen: "Menü megnyitása",
-    menuClose: "Menü bezárása",
-    navAria: "Szekciók",
+    navAria: "Az oldal részei",
     venue: "Helyszín",
     address: "Cím",
     openMap: "Megnyitás a térképen",
@@ -31,12 +31,15 @@ export const hu: SiteContent = {
       "Hét állomás, egy körülbelül egyórás út a karácsony történetében. Ingyenes, regisztráció nélkül. Érkezz bármikor a megadott időszakban.",
   },
   hero: {
+    id: "csendut",
     title: "CSENDÚT",
     tagline: "AZ ADVENTBEN",
     band: "Hét állomás. Egy történet.",
     scrollCue: "Görgess",
   },
   invitation: {
+    id: "meghivas",
+    eyebrow: "Meghívás",
     headline: "Mi lenne, ha idén adventben nem sietnél tovább?",
     paragraphs: [
       "Ha egy kicsit megállnál. Ha kiszakadnál a mindennapok zajából, a teendők és az ünnepi készülődés forgatagából. Ha lenne egy órád, ami csak a tiéd.",
@@ -104,6 +107,7 @@ export const hu: SiteContent = {
     email: "foris.laura@gmail.com",
   },
   closing: {
+    id: "varunk",
     headline: "Szeretettel hívunk egy különleges adventi sétára a budaörsi PostArtba!",
     paragraphs: ["Csak gyere, ajándékozz magadnak egy órát, és engedd, hogy megszólítson valami."],
   },

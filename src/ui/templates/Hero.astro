@@ -11,7 +11,7 @@ const { hero, when, lang } = content;
 const span = formatOccasionSpan(when.occasions, lang);
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" id={hero.id} aria-labelledby="hero-title">
   <div class="hero-space" aria-hidden="true"></div>
   <h1 id="hero-title">{hero.title}<span class="tagline">{hero.tagline}</span></h1>
   <p class="band"><span class="band-text">{hero.band}</span></p>

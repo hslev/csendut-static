@@ -8,8 +8,9 @@ interface Props {
 const { invitation } = Astro.props.content;
 ---
 
-<section class="unit" aria-labelledby="invitation-title">
+<section class="unit" id={invitation.id} aria-labelledby="invitation-title">
   <div>
+    <div class="eyebrow reveal">{invitation.eyebrow}</div>
     <h2 class="reveal" id="invitation-title">{invitation.headline}</h2>
   </div>
   <div class="body">

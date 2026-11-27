@@ -33,9 +33,11 @@ All copy lives in `content/locales/<lang>.ts` and must satisfy `SiteContent`. To
 
 ## Scroll, calendar and metadata
 
-- `app/scroll-tracker.ts` publishes `ScrollState`. Once the visitor passes the opening view (`passedHero`), the top bar and progress rail show and stay, including when the visitor scrolls back up.
+- `app/scroll-tracker.ts` publishes `ScrollState`. Once the visitor passes the opening view (`passedHero`), the section rail (`ui/islands/SectionRail.svelte`, the only navigation) appears and stays, including when the visitor scrolls back up. Its seven stops are the page sections listed in `content.nav`: hover or focus slides a title in, and on phones a tap opens all titles.
 - Calendar files are static endpoints (`pages/naptar/[slug].ics.ts`) built from the content by `content/calendar.ts`. Event structured data comes from `content/structured-data.ts`.
 - Set `SITE_URL` (the live address) for the canonical link, Open Graph and Twitter tags. Without it they are left out, and `bun run build:release` fails.
+
+- Every section is one full-screen page. CSS scroll snapping (`base.css`) provides the baseline, and `app/section-pager.ts` makes one wheel gesture, swipe or key press move exactly one section. A section taller than the screen scrolls normally until its edge. The journey `progress` steps once per section, and the scene eases to each step.
 
 ## Commands
 
