@@ -20,6 +20,14 @@
   --ink-dim: #d2c1a6;
   --line: rgb(244 234 217 / 0.16);
   --line-gold: rgb(219 166 101 / 0.32);
+  /* A divider: a fine gold rule that fades out at both ends, as in the hero band. */
+  --rule: linear-gradient(
+    90deg,
+    transparent,
+    rgb(219 166 101 / 0.6) 20%,
+    rgb(219 166 101 / 0.6) 80%,
+    transparent
+  );
 
   --font-display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
   --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;

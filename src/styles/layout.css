@@ -263,8 +263,31 @@ section.unit h2 {
 }
 
 .fact {
-  border-top: 1px solid var(--accent);
-  padding-top: 12px;
+  position: relative;
+  padding-top: 14px;
+}
+
+/* A rule that starts at a small diamond and fades out, like the band's. */
+.fact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 4px;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.fact::after {
+  content: "";
+  position: absolute;
+  top: -2.5px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-soft);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgb(var(--ember-rgb) / 0.6);
 }
 
 .fact b {
@@ -284,7 +307,8 @@ section.unit h2 {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line-gold);
+  border-top: 1px solid;
+  border-image: var(--rule) 1;
 }
 
 .occasions li {
@@ -293,7 +317,8 @@ section.unit h2 {
   gap: 8px 20px;
   align-items: baseline;
   padding: 18px 0;
-  border-bottom: 1px solid var(--line-gold);
+  border-bottom: 1px solid;
+  border-image: var(--rule) 1;
 }
 
 .occasions .day {
@@ -419,11 +444,35 @@ section.closing h2 {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  padding: 28px 0 56px;
-  border-top: 1px solid var(--line-gold);
+  position: relative;
+  padding: 32px 0 56px;
   text-align: center;
   font-size: 15px;
   color: var(--ink-dim);
+}
+
+/* A centred rule that fades out on both sides, with a diamond in the middle. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(440px, 80%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--rule);
+}
+
+.site-footer::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--accent-soft);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgb(var(--ember-rgb) / 0.7);
 }
 
 .site-footer p {
@@ -467,14 +516,22 @@ html[data-nav="off"] .rail:not(:focus-within) {
   padding: 0;
 }
 
+/* The rail's line fades out at both ends, like the band's rules. */
 .rail::before {
   content: "";
   position: absolute;
-  top: 14px;
-  bottom: 14px;
+  top: 6px;
+  bottom: 6px;
   right: 13.5px;
   width: 1px;
-  background: var(--line-gold);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--accent) 18%,
+    var(--accent) 82%,
+    transparent
+  );
+  opacity: 0.55;
 }
 
 .rail a {
@@ -482,21 +539,23 @@ html[data-nav="off"] .rail:not(:focus-within) {
   display: block;
   width: 28px;
   height: 28px;
-  text-shadow: none;
+  text-decoration: none;
 }
 
+/* Each stop is a small gold diamond: open ahead, filled once passed, glowing where you are. */
 .rail .dot {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 7px;
+  height: 7px;
   border: 1px solid var(--accent);
-  background: var(--ground);
+  background: var(--ground-deep);
+  transform: rotate(45deg);
   transition:
     background 0.4s var(--ease),
-    transform 0.4s var(--ease);
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
 }
 
 .rail a.lit .dot {
@@ -506,32 +565,51 @@ html[data-nav="off"] .rail:not(:focus-within) {
 .rail a[aria-current="true"] .dot {
   background: var(--accent-soft);
   border-color: var(--accent-soft);
-  transform: scale(1.45);
+  transform: rotate(45deg) scale(1.45);
+  box-shadow: 0 0 10px rgb(var(--ember-rgb) / 0.8);
 }
 
 .rail a:hover .dot,
 .rail a:focus-visible .dot {
   background: var(--accent-light);
-  transform: scale(1.7);
+  transform: rotate(45deg) scale(1.7);
+  box-shadow: 0 0 12px rgb(var(--ember-rgb) / 0.9);
 }
 
+/*
+ * The title: warm italic type with a candle glow, joined to its diamond by a short rule that
+ * fades in from the left. It slides in from the rail and fades, with no box around it.
+ */
 .rail .label {
   position: absolute;
   top: 50%;
-  right: calc(100% + 8px);
-  padding: 6px 14px;
-  border: 1px solid var(--line-gold);
-  border-radius: 999px;
-  background: rgb(26 19 13 / 0.94);
-  color: var(--ink);
-  font-size: 14px;
+  right: calc(100% - 4px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--accent-light);
   white-space: nowrap;
+  text-shadow:
+    0 0 16px rgb(var(--ember-rgb) / 0.5),
+    0 1px 10px rgb(var(--shadow-rgb) / 0.9);
   opacity: 0;
-  transform: translate(12px, -50%);
+  transform: translate(14px, -50%);
   pointer-events: none;
   transition:
-    opacity 0.3s var(--ease),
-    transform 0.4s var(--ease);
+    opacity 0.35s var(--ease),
+    transform 0.5s var(--ease);
+}
+
+.rail .label::after {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
 }
 
 .rail a:hover .label,
@@ -540,8 +618,7 @@ html[data-nav="off"] .rail:not(:focus-within) {
   transform: translate(0, -50%);
 }
 
-.rail a[aria-current="true"]:hover .label,
-.rail a[aria-current="true"]:focus-visible .label {
+.rail a[aria-current="true"] .label {
   color: var(--accent-soft);
 }
 
@@ -622,8 +699,8 @@ html[data-nav="off"] .rail:not(:focus-within) {
   }
 
   .rail::before {
-    top: 22px;
-    bottom: 22px;
+    top: 12px;
+    bottom: 12px;
     right: 21.5px;
   }
 
@@ -650,14 +727,8 @@ html[data-nav="off"] .rail:not(:focus-within) {
   .rail.open .label {
     opacity: 1;
     transform: translate(0, -50%);
-    padding: 10px 18px;
-    font-size: 16px;
-    transition-delay: calc(var(--i) * 40ms);
-  }
-
-  .rail.open a[aria-current="true"] .label {
-    color: var(--accent-soft);
-    border-color: var(--accent-soft);
+    font-size: 23px;
+    transition-delay: calc(var(--i) * 45ms);
   }
 
   .rail-backdrop {
@@ -667,7 +738,7 @@ html[data-nav="off"] .rail:not(:focus-within) {
     z-index: 10;
     padding: 0;
     border: 0;
-    background: rgb(18 12 8 / 0.62);
+    background: rgb(18 12 8 / 0.8);
     animation: backdrop-in 0.35s var(--ease);
   }
 }
