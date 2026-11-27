@@ -8,7 +8,7 @@ const RING_RADIUS = 6;
 const START_DEGREES = 150;
 const STEP_DEGREES = 40;
 
-/** Height of each flame above the ground. */
+/** Height of each light above the ground. */
 export const LIGHT_HEIGHT = 0.6;
 
 const radians = (degrees: number): number => (degrees * Math.PI) / 180;
