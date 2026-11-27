@@ -7,8 +7,6 @@ import {
   MeshBasicMaterial,
   PlaneGeometry,
   PointLight,
-  Sprite,
-  SpriteMaterial,
   type Vector3,
 } from "three";
 import { LIGHT_COUNT, LIGHT_HEIGHT, lightPosition, lightProgress } from "./layout";
@@ -41,15 +39,12 @@ function createGlowTexture(): CanvasTexture {
   return new CanvasTexture(canvas);
 }
 
-const HALO_SIZE = 1.8;
 const POOL_SIZE = 3.4;
-/** Height of each glow above the ground. */
-const HALO_HEIGHT = 0.7;
 /** Amber at low opacity. Strong or pale glow looks neon or grey on the brown ground. */
 const GLOW_COLOR = 0xffb25e;
 /**
- * Seven lights on a ring around the pile. Each is a soft halo and a pool of warm light on the
- * ground. One real point light follows the camera's focus, so only the light
+ * Seven lights on a ring around the pile. Each is a soft pool of warm light on the ground, with
+ * nothing floating above it. One real point light follows the camera's focus, so only the light
  * being passed actually lights the straw and ground.
  */
 export function createLights(): Lights {
@@ -67,10 +62,6 @@ export function createLights(): Lights {
   const lights = Array.from({ length: LIGHT_COUNT }, (_, index) => {
     const position = lightPosition(index);
 
-    const halo = new Sprite(new SpriteMaterial({ map: dot, color: GLOW_COLOR, ...additive }));
-    halo.scale.set(HALO_SIZE, HALO_SIZE, 1);
-    halo.position.set(position.x, HALO_HEIGHT, position.z);
-
     const pool = new Mesh(
       poolGeometry,
       new MeshBasicMaterial({ map: dot, color: GLOW_COLOR, ...additive }),
@@ -78,8 +69,8 @@ export function createLights(): Lights {
     pool.rotation.x = -Math.PI / 2;
     pool.position.set(position.x, 0.03, position.z);
 
-    object.add(pool, halo);
-    return { halo, pool, phase: index * 1.7 + 0.4 };
+    object.add(pool);
+    return { pool, phase: index * 1.7 + 0.4 };
   });
 
   // One real light, parked on whatever the camera is looking at.
@@ -102,8 +93,6 @@ export function createLights(): Lights {
           0.04 * Math.sin(elapsed * 11.3 + light.phase * 2);
         const strength = reveal * lerp(0.55, 1, near);
 
-        light.halo.material.opacity = clamp(strength * 0.55 * flicker, 0, 1);
-        light.halo.scale.setScalar(HALO_SIZE * lerp(0.8, 1.25, near) * (0.95 + 0.05 * flicker));
         light.pool.material.opacity = clamp(strength * 0.3 * flicker, 0, 1);
       }
 
@@ -114,7 +103,6 @@ export function createLights(): Lights {
       dot.dispose();
       poolGeometry.dispose();
       for (const light of lights) {
-        light.halo.material.dispose();
         light.pool.material.dispose();
       }
     },

@@ -10,8 +10,13 @@ for (const [lang, content] of Object.entries(locales)) {
   }
 }
 
+if (!process.env.SITE_URL) {
+  console.error("SITE_URL is not set. The canonical link and link previews need the live address.");
+  failed = true;
+}
+
 if (failed) {
-  console.error("\nUnresolved content markers remain. Fill them in before a release build.");
+  console.error("\nFix the problems above before a release build.");
   process.exit(1);
 }
 console.log("Content check passed: no unresolved Todo markers.");

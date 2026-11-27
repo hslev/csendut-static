@@ -5,10 +5,13 @@ export interface ScrollState {
   activeSection: string | null;
   /** Viewport height in CSS pixels, used for hero-relative effects. */
   viewportHeight: number;
+  /** True once the visitor has scrolled from the opening view to the content. It never resets. */
+  passedHero: boolean;
 }
 
 export const INITIAL_SCROLL_STATE: ScrollState = {
   progress: 0,
   activeSection: null,
   viewportHeight: 0,
+  passedHero: false,
 };

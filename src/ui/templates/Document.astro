@@ -8,14 +8,26 @@ import "@fontsource/source-sans-3/600.css";
 import "@styles/tokens.css";
 import "@styles/base.css";
 import "@styles/layout.css";
+import type { SiteContent } from "@content/index";
+import { buildStructuredData } from "@content/structured-data";
 
 interface Props {
   lang: string;
   title: string;
   description: string;
+  imageAlt: string;
+  /** Used for the structured data. */
+  content: SiteContent;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, imageAlt, content } = Astro.props;
+
+// Absolute addresses need the live site address (`site` in the Astro config). Until it is set,
+// the canonical link and the absolute link-preview tags are left out rather than guessed.
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const image = site ? new URL("/share.jpg", site).href : undefined;
+const structuredData = buildStructuredData(content, { url: canonical, image });
 ---
 
 <!doctype html>
@@ -25,15 +37,65 @@ const { lang, title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#2a1e15" />
+    <!-- With scripts on, the top bar waits for the content. Without them it simply stays visible. -->
+    <script is:inline>
+      document.documentElement.dataset.nav = "off";
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "hu" ? "hu_HU" : lang} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#2a1e15" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {
+      image && (
+        <>
+          <meta property="og:image" content={image} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={imageAlt} />
+        </>
+      )
+    }
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image} />}
+    {image && <meta name="twitter:image:alt" content={imageAlt} />}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <canvas id="stage" aria-hidden="true"></canvas>
     <div class="page">
       <slot />
     </div>
+    <!--
+      Reveals: marked on before first paint so nothing flashes. Without this script, or with reduced
+      motion (handled in CSS), every block is simply visible.
+    -->
+    <script is:inline>
+      (() => {
+        if (!("IntersectionObserver" in window)) return;
+        const blocks = document.querySelectorAll(".reveal");
+        document.documentElement.dataset.reveal = "on";
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                entry.target.classList.add("is-in");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+        );
+        for (const block of blocks) observer.observe(block);
+      })();
+    </script>
     <script>
       import "../../main";
     </script>

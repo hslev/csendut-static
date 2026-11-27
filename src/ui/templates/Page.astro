@@ -8,6 +8,8 @@ import PathSection from "./PathSection.astro";
 import PauseSection from "./PauseSection.astro";
 import WhenSection from "./WhenSection.astro";
 import WhoSection from "./WhoSection.astro";
+import SiteFooter from "./SiteFooter.astro";
+import ProgressRail from "../islands/ProgressRail.svelte";
 import Topbar from "../islands/Topbar.svelte";
 
 interface Props {
@@ -17,7 +19,13 @@ interface Props {
 const { content } = Astro.props;
 ---
 
-<Document lang={content.lang} title={content.meta.title} description={content.meta.description}>
+<Document
+  lang={content.lang}
+  title={content.meta.title}
+  description={content.meta.description}
+  imageAlt={content.meta.imageAlt}
+  content={content}
+>
   <Topbar
     client:load
     brand={content.brand}
@@ -26,6 +34,7 @@ const { content } = Astro.props;
     openLabel={content.labels.menuOpen}
     closeLabel={content.labels.menuClose}
   />
+  <ProgressRail client:load />
   <Hero content={content} />
   <div class="wrap">
     <main>
@@ -36,5 +45,6 @@ const { content } = Astro.props;
       <WhenSection content={content} />
     </main>
     <Closing content={content} />
+    <SiteFooter content={content} />
   </div>
 </Document>

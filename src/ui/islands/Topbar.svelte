@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { NavItem } from "@content/index";
   import { deviceProfile, scrollState } from "@shared/state";
+  import { icons } from "../icons";
 
   interface Props {
     brand: string;
@@ -13,7 +14,8 @@
   let { brand, items, navLabel, openLabel, closeLabel }: Props = $props();
 
   let open = $state(false);
-  let scrolled = $state(false);
+  /** Once the content has been reached the bar stays: the scroll state never resets this. */
+  let shown = $state(false);
   let activeSection = $state<string | null>(null);
 
   // Behavior (not layout) follows the device profile: leaving the compact viewport closes the menu.
@@ -25,7 +27,7 @@
 
   $effect(() =>
     scrollState.subscribe((state) => {
-      scrolled = state.progress > 0 && window.scrollY > 40;
+      shown = state.passedHero;
       activeSection = state.activeSection;
     }),
   );
@@ -37,7 +39,7 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<div class="topbar" class:scrolled class:open>
+<header class="topbar scrolled" class:shown class:open>
   <div class="inner">
     <span class="brand">{brand}</span>
     <button
@@ -48,7 +50,21 @@
       aria-label={open ? closeLabel : openLabel}
       onclick={() => (open = !open)}
     >
-      {open ? "×" : "≡"}
+      <svg
+        class="icon"
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        {@html open ? icons.close : icons.menu}
+      </svg>
     </button>
     <nav id="site-nav" aria-label={navLabel}>
       {#each items as item (item.id)}
@@ -60,4 +76,4 @@
       {/each}
     </nav>
   </div>
-</div>
+</header>

@@ -1,7 +1,8 @@
+import { JOURNEY_STOPS, stopProgress } from "@shared/journey";
 import { Vector3 } from "three";
 
 /** One light per Station. This is a count of lights, not a description of any Station. */
-export const LIGHT_COUNT = 7;
+export const LIGHT_COUNT = JOURNEY_STOPS;
 
 const RING_RADIUS = 6;
 /** The first light sits front-left of the pile. The rest follow clockwise around it. */
@@ -26,4 +27,4 @@ export function lightPosition(index: number): Vector3 {
  * opening view, then one control point per light, then the closing view, and is sampled evenly
  * by control point, so light i sits at (i + 1) / (LIGHT_COUNT + 1).
  */
-export const lightProgress = (index: number): number => (index + 1) / (LIGHT_COUNT + 1);
+export const lightProgress = stopProgress;

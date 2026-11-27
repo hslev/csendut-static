@@ -1,6 +1,7 @@
 ---
 import type { SiteContent } from "@content/index";
-import { formatDate, formatTimeRange } from "@content/index";
+import { formatDate, formatTimeRange, occasionCalendarPath } from "@content/index";
+import Icon from "./Icon.astro";
 import VenueMap from "./VenueMap.astro";
 
 interface Props {
@@ -13,12 +14,12 @@ const { when, labels, lang } = content;
 
 <section class="unit" id={when.id} aria-labelledby={`${when.id}-title`}>
   <div>
-    <div class="eyebrow">{when.eyebrow}</div>
-    <h2 id={`${when.id}-title`}>{when.title}</h2>
+    <div class="eyebrow reveal">{when.eyebrow}</div>
+    <h2 class="reveal" id={`${when.id}-title`}>{when.title}</h2>
   </div>
   <div>
-    <p class="body">{when.intro}</p>
-    <ul class="occasions">
+    <p class="body reveal late">{when.intro}</p>
+    <ul class="occasions reveal late">
       {
         when.occasions.map((occasion) => {
           const date = formatDate(occasion.date, lang);
@@ -31,12 +32,21 @@ const { when, labels, lang } = content;
                 </time>
               </span>
               <span class="time">{formatTimeRange(occasion.from, occasion.to)}</span>
+              <a class="cal-link" href={occasionCalendarPath(occasion)} download>
+                <Icon name="calendarPlus" />
+                <span>
+                  {labels.addToCalendar}
+                  <span class="sr-only">
+                    ({date.month} {date.day}., {date.weekday})
+                  </span>
+                </span>
+              </a>
             </li>
           );
         })
       }
     </ul>
-    <p class="entry">{when.entry}</p>
+    <p class="entry reveal late">{when.entry}</p>
     <VenueMap venue={when.venue} labels={labels} />
   </div>
 </section>

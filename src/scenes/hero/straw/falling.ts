@@ -14,6 +14,8 @@ const SPAWN_LOW = 6;
 const SPAWN_HIGH = 9;
 /** How fast a landing strand eases into its resting pose, in 1/seconds. */
 const SETTLE_RATE = 3.2;
+/** Falling strands are dimmed by this much until they land, so they stay quiet behind the text. */
+const FALLING_DIM = 0.3;
 const SEED = 0x57a3;
 
 export interface FallingStraw {
@@ -60,20 +62,26 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
   const variants = kit.geometries.length;
   const perVariant = Math.ceil(MAX_FALLING / variants);
   const tints = STRAW_TINTS.map((hex) => new Color(hex));
+  const dimmed = new Color();
   const object = new Group();
   object.visible = false;
 
-  const meshes = kit.geometries.map((geometry) => {
+  /** Each instance's resting colour, so a landing strand can be brought back to full brightness. */
+  const baseColors: Color[][] = [];
+  const meshes = kit.geometries.map((geometry, variant) => {
     const mesh = new InstancedMesh(geometry, kit.material, perVariant);
     mesh.frustumCulled = false;
     mesh.castShadow = false;
     mesh.receiveShadow = false;
-    const color = new Color();
+    const colors: Color[] = [];
     for (let slot = 0; slot < perVariant; slot++) {
       mesh.setMatrixAt(slot, HIDDEN);
       const tint = tints[Math.floor(rng.next() * tints.length)] ?? new Color(0xffffff);
-      mesh.setColorAt(slot, color.copy(tint).multiplyScalar(0.9 + 0.2 * rng.next()));
+      const base = tint.clone().multiplyScalar(0.9 + 0.2 * rng.next());
+      colors.push(base);
+      mesh.setColorAt(slot, dimmed.copy(base).multiplyScalar(1 - FALLING_DIM));
     }
+    baseColors[variant] = colors;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     object.add(mesh);
     return mesh;
@@ -130,6 +138,7 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
     );
     faller.spin.set(rng.range(-2, 2), rng.range(-1.5, 1.5), rng.range(-2, 2));
     faller.rest = null;
+    paint(faller, true);
   }
 
   function writeMatrix(faller: Faller): void {
@@ -137,6 +146,15 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
     if (!mesh) return;
     scale.set(faller.radius, faller.length, faller.radius);
     mesh.setMatrixAt(faller.slot, matrix.compose(position, rotation, scale));
+  }
+
+  /** Dim a strand while it falls, and give it its full colour once it lands. */
+  function paint(faller: Faller, dim: boolean): void {
+    const mesh = meshes[faller.variant];
+    const base = baseColors[faller.variant]?.[faller.slot];
+    if (!mesh || !base) return;
+    mesh.setColorAt(faller.slot, dimmed.copy(base).multiplyScalar(dim ? 1 - FALLING_DIM : 1));
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   }
 
   function hide(faller: Faller): void {
@@ -165,6 +183,7 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
         );
         faller.rest = rest;
         faller.state = "settling";
+        paint(faller, false);
         faller.progress = 0;
         faller.fromRotation.copy(rotation);
         faller.fromPosition.copy(faller.position);

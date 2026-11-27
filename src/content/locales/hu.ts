@@ -6,6 +6,7 @@ export const hu: SiteContent = {
     title: "Csendút az Adventben",
     description:
       "Hét állomás, egy körülbelül egyórás út a karácsony történetében. Budaörs, PostArt.",
+    imageAlt: "A Csendút az Adventben plakátja: egy szalmakupac gyertyafényben.",
   },
   brand: "CSENDÚT",
   nav: [
@@ -21,14 +22,19 @@ export const hu: SiteContent = {
     venue: "Helyszín",
     address: "Cím",
     openMap: "Megnyitás a térképen",
+    addToCalendar: "Naptárba",
+    addAllToCalendar: "Mind a négy alkalom a naptárba",
+  },
+  calendar: {
+    eventTitle: "Csendút az Adventben",
+    eventDescription:
+      "Hét állomás, egy körülbelül egyórás út a karácsony történetében. Ingyenes, regisztráció nélkül. Érkezz bármikor a megadott időszakban.",
   },
   hero: {
-    kicker: "Egy ismert történet,",
-    kickerEmphasis: "új nézőpontból.",
-    subtitle: "Meghittség, közhelyek nélkül.",
     title: "CSENDÚT",
     tagline: "AZ ADVENTBEN",
     band: "Hét állomás. Egy történet.",
+    scrollCue: "Görgess",
   },
   invitation: {
     headline: "Mi lenne, ha idén adventben nem sietnél tovább?",
@@ -83,6 +89,7 @@ export const hu: SiteContent = {
       { date: "2026-12-19", from: "12:00", to: "19:00" },
     ],
     entry: "Ingyenes, regisztráció nélkül.",
+    freeEntryConfirmed: true,
     venue: {
       name: "PostArt",
       city: "Budaörs",
@@ -99,5 +106,9 @@ export const hu: SiteContent = {
   closing: {
     headline: "Szeretettel hívunk egy különleges adventi sétára a budaörsi PostArtba!",
     paragraphs: ["Csak gyere, ajándékozz magadnak egy órát, és engedd, hogy megszólítson valami."],
+  },
+  footer: {
+    line: "Csendút az Adventben · Budaörs, PostArt",
+    privacy: "Ez az oldal nem használ sütiket, és nem követ téged.",
   },
 };

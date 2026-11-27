@@ -14,8 +14,9 @@
 }
 
 /*
- * Readability scrim: a soft dark panel behind the content column, fading out at the sides.
- * It keeps text contrast independent of whatever the 3D scene shows behind it.
+ * Readability panel: a nearly opaque dark panel behind the content column, fading out at the
+ * sides, so no straw shows behind the text. It uses no backdrop blur, which costs frame time on
+ * phones. The scene stays visible at the sides and in the opening above it.
  */
 .wrap::before {
   content: "";
@@ -26,64 +27,43 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgb(26 19 13 / 0.62) 56px,
-    rgb(26 19 13 / 0.62) calc(100% - 56px),
+    rgb(26 19 13 / 0.96) 56px,
+    rgb(26 19 13 / 0.96) calc(100% - 56px),
     transparent
   );
 }
 
 /* ---------- Hero ---------- */
 
+/*
+ * The hero's spacing and type scale with the viewport height as well as the width, so the date
+ * line stays in the first view on a laptop screen. The compact block below restores the phone
+ * layout.
+ */
 .hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   text-align: center;
-  padding: 56px var(--page-pad) 56px;
+  padding: clamp(20px, 5vh, 56px) var(--page-pad) clamp(16px, 3vh, 32px);
 }
 
-.hero .kicker {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(30px, 5.4vw, 58px);
-  line-height: 1.1;
-  margin: 0;
-  text-wrap: balance;
-}
-
-.hero .kicker em {
-  display: block;
-  font-style: italic;
-  font-weight: 500;
-  color: var(--accent-soft);
-}
-
-.hero .rule {
-  width: min(360px, 55%);
-  height: 1px;
-  margin: 24px auto;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-}
-
-.hero .subtitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(21px, 3.2vw, 31px);
-  color: var(--ink);
-}
-
-/* Room for the candlelit scene between the subtitle and the title. Short when there is no scene. */
+/* Room for the candlelit scene above the title. Short when there is no scene. */
 .hero .hero-space {
-  height: clamp(36px, 8vh, 72px);
+  flex: 1 0 auto;
+  min-height: clamp(36px, 8vh, 72px);
 }
 
 html[data-scene="on"] .hero .hero-space {
-  height: clamp(260px, 44vh, 520px);
+  min-height: clamp(96px, 22vh, 300px);
 }
 
 .hero h1 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(50px, 12vw, 128px);
+  font-size: clamp(50px, min(12vw, 14vh), 128px);
   letter-spacing: 0.14em;
   /* Letter-spacing leaves a trailing gap; equal padding on the left centers the glyphs. */
   padding-left: 0.14em;
@@ -92,25 +72,25 @@ html[data-scene="on"] .hero .hero-space {
 
 .hero .tagline {
   display: block;
-  font-size: clamp(17px, 3.2vw, 32px);
+  font-size: clamp(17px, min(3.2vw, 3.6vh), 32px);
   letter-spacing: 0.42em;
   padding-left: 0.42em;
-  margin-top: 14px;
+  margin-top: clamp(8px, 2vh, 14px);
 }
 
 /* Gold brush-stroke band, after the poster. */
 .hero .band {
-  margin: 26px 0 0;
+  margin: clamp(14px, 3vh, 26px) 0 0;
 }
 
 .band-text {
   display: inline-block;
   max-width: calc(100% - 24px);
-  padding: 18px clamp(34px, 8vw, 90px);
+  padding: clamp(10px, 2.4vh, 18px) clamp(34px, 8vw, 90px);
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(20px, 3.2vw, 32px);
+  font-size: clamp(20px, min(3.2vw, 3.6vh), 32px);
   color: #2a1608;
   text-shadow: none;
   background: linear-gradient(
@@ -149,10 +129,51 @@ html[data-scene="on"] .hero .hero-space {
 }
 
 .hero .when {
-  margin: 22px 0 0;
+  margin: clamp(12px, 2.4vh, 22px) 0 0;
   letter-spacing: 0.06em;
   font-size: 17px;
   color: var(--ink-dim);
+}
+
+/* A quiet cue under the first view. Decoration only, and still under reduced motion. */
+.scroll-cue {
+  margin: clamp(14px, 3vh, 28px) 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.scroll-cue-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, var(--accent), transparent);
+  transform-origin: top;
+  animation: cue 2.4s var(--ease) infinite;
+}
+
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue {
+    display: none;
+  }
 }
 
 /* ---------- Sections ---------- */
@@ -261,6 +282,22 @@ section.unit h2 {
   white-space: nowrap;
 }
 
+.cal-link {
+  grid-column: 2 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  margin-top: -8px;
+  color: var(--accent-soft);
+  text-underline-offset: 4px;
+}
+
+.cal-link:hover {
+  color: var(--accent-light);
+}
+
 .entry {
   margin: 14px 0 0;
   color: var(--ink-dim);
@@ -287,13 +324,15 @@ section.unit h2 {
   color: var(--accent-soft);
 }
 
-.venue .map-link {
+.venue .map-link,
+.button {
   justify-self: start;
   margin-top: 8px;
   min-height: var(--tap);
   display: inline-flex;
   align-items: center;
-  padding: 0 18px;
+  gap: 10px;
+  padding: 0 20px;
   border: 1px solid var(--accent-soft);
   border-radius: 999px;
   color: var(--accent-soft);
@@ -303,7 +342,8 @@ section.unit h2 {
     color 0.25s var(--ease);
 }
 
-.venue .map-link:hover {
+.venue .map-link:hover,
+.button:hover {
   background: var(--accent-soft);
   color: #2a1608;
   text-shadow: none;
@@ -317,7 +357,7 @@ section.unit h2 {
   text-align: center;
 }
 
-footer.closing h2 {
+section.closing h2 {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 500;
@@ -334,22 +374,132 @@ footer.closing h2 {
   font-size: 18px;
 }
 
-.closing .organizer {
-  margin-top: 36px;
+.closing .button {
+  margin-top: 32px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: 28px 0 56px;
+  border-top: 1px solid var(--line-gold);
+  text-align: center;
   font-size: 15px;
+  color: var(--ink-dim);
 }
 
-.organizer-link {
+.site-footer p {
+  margin: 0 0 6px;
+}
+
+.site-footer a {
   color: var(--accent-soft);
+  text-underline-offset: 4px;
 }
 
+.site-footer .privacy {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+/* ---------- Progress rail ---------- */
+
+/* Seven dots that light up with the scroll. Decoration, so it never takes pointer or focus. */
+.rail {
+  transition: opacity 0.5s var(--ease);
+  position: fixed;
+  z-index: 11;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px 0;
+  pointer-events: none;
+}
+
+.rail::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 1px;
+  background: var(--line-gold);
+}
+
+html:not([data-nav="on"]) .rail {
+  opacity: 0;
+}
+
+.rail .dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: var(--ground);
+  transition:
+    background 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.rail .dot.lit {
+  background: var(--accent);
+}
+
+.rail .dot.current {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  transform: scale(1.45);
+}
+
+/* ---------- Reveals ---------- */
+
+/*
+ * Headings rise and fade in, paragraphs follow. Only transform and opacity change, so nothing
+ * shifts. Without the script (no data-reveal) or with reduced motion, everything is visible.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-reveal="on"] .reveal {
+    transition:
+      opacity 0.9s var(--ease),
+      transform 0.9s var(--ease);
+  }
+
+  html[data-reveal="on"] .reveal.late {
+    transition-delay: 0.14s;
+  }
+
+  html[data-reveal="on"] .reveal:not(.is-in) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
 /* ---------- Top bar ---------- */
 
+/*
+ * Hidden over the opening view so only the hero shows. Once the visitor reaches the content the
+ * bar slides in and stays. It is moved, not removed, so keyboard focus can still reach it and
+ * brings it into view.
+ */
 .topbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 10;
-  transition: background 0.3s;
+  transition:
+    background 0.3s,
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease);
+}
+
+html[data-nav="off"] .topbar:not(.shown):not(:focus-within) {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 
 .topbar.scrolled,
@@ -407,7 +557,6 @@ footer.closing h2 {
   align-items: center;
   justify-content: center;
   padding: 0;
-  font-size: 20px;
 }
 
 /* ---------- Responsive ---------- */
@@ -426,8 +575,51 @@ footer.closing h2 {
     padding: 40px 0;
   }
 
+  /* Phones keep the original hero spacing. */
   .hero {
-    padding-top: 36px;
+    padding: 36px var(--page-pad) 24px;
+  }
+
+  html[data-scene="on"] .hero .hero-space {
+    min-height: clamp(260px, 44vh, 520px);
+  }
+
+  .hero .tagline {
+    margin-top: 14px;
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+  }
+
+  .hero .band {
+    margin-top: 26px;
+  }
+
+  .band-text {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .hero .when {
+    margin-top: 22px;
+  }
+
+  .rail {
+    top: 5px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 16px;
+    padding: 0 10px;
+  }
+
+  .rail::before {
+    top: 50%;
+    bottom: auto;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    height: 1px;
   }
 
   .menu-btn {
@@ -450,11 +642,6 @@ footer.closing h2 {
     border-top: 1px solid var(--line);
     min-height: 52px;
   }
-
-  .hero .tagline {
-    letter-spacing: 0.3em;
-    padding-left: 0.3em;
-  }
 }
 
 @media (max-width: 480px) {
@@ -467,6 +654,10 @@ footer.closing h2 {
   }
 
   .occasions .time {
+    grid-column: 2;
+  }
+
+  .cal-link {
     grid-column: 2;
   }
 

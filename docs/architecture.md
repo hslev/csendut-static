@@ -31,6 +31,12 @@ Render quality is separate. The scene starts at the middle tier and `engine/qual
 
 All copy lives in `content/locales/<lang>.ts` and must satisfy `SiteContent`. To add a language: add the file, register it in `content/index.ts`, add a page under `src/pages/`. Unknown facts use `Todo('label')`. `bun run build:release` fails while any remain.
 
+## Scroll, calendar and metadata
+
+- `app/scroll-tracker.ts` publishes `ScrollState`. Once the visitor passes the opening view (`passedHero`), the top bar and progress rail show and stay, including when the visitor scrolls back up.
+- Calendar files are static endpoints (`pages/naptar/[slug].ics.ts`) built from the content by `content/calendar.ts`. Event structured data comes from `content/structured-data.ts`.
+- Set `SITE_URL` (the live address) for the canonical link, Open Graph and Twitter tags. Without it they are left out, and `bun run build:release` fails.
+
 ## Commands
 
 - `bun run dev`, `bun run build`, `bun run preview`

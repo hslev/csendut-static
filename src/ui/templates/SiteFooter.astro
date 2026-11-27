@@ -1,0 +1,30 @@
+---
+import type { SiteContent } from "@content/index";
+import { isTodo } from "@content/index";
+import Copy from "./Copy.astro";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { footer, organizer, when } = Astro.props.content;
+const { venue } = when;
+const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
+---
+
+<footer class="site-footer">
+  <p>{footer.line}</p>
+  <p>
+    {
+      mapUrl ? (
+        <a href={mapUrl} rel="noopener">
+          <Copy value={venue.address} />
+        </a>
+      ) : (
+        <Copy value={venue.address} />
+      )
+    }
+  </p>
+  <p>{organizer.label}: {organizer.name}{" · "}<a href={`mailto:${organizer.email}`}>{organizer.email}</a></p>
+  <p class="privacy">{footer.privacy}</p>
+</footer>

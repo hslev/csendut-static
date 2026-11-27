@@ -56,7 +56,7 @@ export function createCameraRig(camera: PerspectiveCamera) {
     /** Frames for the viewport shape: pass width / height. */
     setAspect(aspect: number): void {
       pullBack = aspect < 1 ? 1.35 : aspect < 1.4 ? 1.1 : 1;
-      openingAim = aspect < 1 ? -0.85 : aspect < 1.4 ? -0.3 : 0;
+      openingAim = aspect < 1 ? -0.85 : aspect < 1.4 ? -1.1 : -1.35;
       focusCurve = buildFocus(aspect < 1 ? 0.8 : aspect < 1.4 ? 0.6 : 0.5);
     },
     apply(progress: number): void {

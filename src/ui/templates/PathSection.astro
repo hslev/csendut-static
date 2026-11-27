@@ -10,12 +10,12 @@ const { path } = Astro.props.content;
 
 <section class="unit" id={path.id} aria-labelledby={`${path.id}-title`}>
   <div>
-    <div class="eyebrow">{path.eyebrow}</div>
-    <h2 id={`${path.id}-title`}>{path.title}</h2>
+    <div class="eyebrow reveal">{path.eyebrow}</div>
+    <h2 class="reveal" id={`${path.id}-title`}>{path.title}</h2>
   </div>
   <div class="body">
-    {path.paragraphs.map((text) => <p>{text}</p>)}
-    <div class="facts">
+    {path.paragraphs.map((text) => <p class="reveal late">{text}</p>)}
+    <div class="facts reveal late">
       {
         path.facts.map((fact) => (
           <div class="fact">

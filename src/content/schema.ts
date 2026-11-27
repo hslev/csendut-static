@@ -41,7 +41,12 @@ interface SectionBase {
 
 export interface SiteContent {
   lang: string;
-  meta: { title: string; description: string };
+  meta: {
+    title: string;
+    description: string;
+    /** Alt text of the link-preview image. */
+    imageAlt: string;
+  };
   brand: string;
   nav: NavItem[];
   labels: {
@@ -51,14 +56,19 @@ export interface SiteContent {
     venue: string;
     address: string;
     openMap: string;
+    /** Link on each date row that downloads that Occasion as a calendar file. */
+    addToCalendar: string;
+    /** Button that downloads every Occasion in one calendar file. */
+    addAllToCalendar: string;
   };
+  /** Text of the generated calendar events. Dates and Venue come from `when`. */
+  calendar: { eventTitle: string; eventDescription: string };
   hero: {
-    kicker: string;
-    kickerEmphasis: string;
-    subtitle: string;
     title: string;
     tagline: string;
     band: string;
+    /** Quiet cue under the first view. Decoration only. */
+    scrollCue: string;
   };
   invitation: { headline: string; paragraphs: string[] };
   pause: SectionBase & { paragraphs: string[]; highlight: string; note: string };
@@ -69,8 +79,15 @@ export interface SiteContent {
     occasions: Occasion[];
     /** Registration and price line shown with the dates. Never claim "free" unless confirmed. */
     entry: string;
+    /** True only once the organizer has confirmed that entry is free. Gates the zero price in the structured data. */
+    freeEntryConfirmed: boolean;
     venue: Venue;
   };
   organizer: { label: string; name: string; email: string };
   closing: { headline: string; paragraphs: string[] };
+  footer: {
+    /** Name and place line. */
+    line: string;
+    privacy: string;
+  };
 }

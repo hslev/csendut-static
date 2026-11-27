@@ -1,12 +1,28 @@
 import { clamp } from "@shared/math";
 import { scrollState } from "@shared/state";
 
-/** Publishes scroll progress and the active section into the shared `scrollState` store. */
+/** The content counts as reached when its top has come this far up the viewport. */
+const REACHED_AT = 0.6;
+
+/**
+ * Publishes scroll progress and the active section into the shared `scrollState` store.
+ * `passedHero` latches once the visitor has reached the content, so the menu stays after that.
+ */
 export function startScrollTracker(sectionIds: string[]): () => void {
   let frame = 0;
+  let passedHero = false;
 
   const compute = (): void => {
     frame = 0;
+    const content = document.querySelector("main");
+    if (
+      !passedHero &&
+      content &&
+      content.getBoundingClientRect().top <= window.innerHeight * REACHED_AT
+    ) {
+      passedHero = true;
+      document.documentElement.dataset.nav = "on";
+    }
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const probe = window.innerHeight * 0.35;
     let active: string | null = null;
@@ -18,6 +34,7 @@ export function startScrollTracker(sectionIds: string[]): () => void {
       progress: clamp(window.scrollY / max, 0, 1),
       activeSection: active,
       viewportHeight: window.innerHeight,
+      passedHero,
     });
   };
 

@@ -2,6 +2,7 @@
 import type { SiteContent } from "@content/index";
 import { isTodo } from "@content/index";
 import Copy from "./Copy.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
   venue: SiteContent["when"]["venue"];
@@ -16,12 +17,13 @@ const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
   Palette-styled venue panel instead of a third-party embed: no external requests, no consent banner.
   A custom illustrated or tile-based map can replace the body of this component later.
 -->
-<div class="venue">
+<div class="venue reveal late">
   <div class="name">{venue.name}, {venue.city}</div>
   <div>{labels.address}: <Copy value={venue.address} /></div>
   {
     mapUrl ? (
       <a class="map-link" href={mapUrl} rel="noopener">
+        <Icon name="mapPin" />
         {labels.openMap}
       </a>
     ) : (
