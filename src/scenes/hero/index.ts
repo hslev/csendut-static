@@ -2,7 +2,7 @@ import { disposeObject } from "@engine/dispose";
 import { QUALITY_BUDGETS } from "@engine/quality";
 import type { EngineScene } from "@engine/scene";
 import type { QualityTier } from "@shared/contracts/quality-tier";
-import { damp } from "@shared/math";
+import { damp, smoothstep } from "@shared/math";
 import { createRng } from "@shared/rng";
 import { Color, Fog, PerspectiveCamera, Scene } from "three";
 import { createMotes } from "./ambient/motes";
@@ -72,6 +72,8 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
       scene.fog.far = distance + FOG_END;
     }
     lights.update(smoothed, elapsed, rig.focus);
+    // Once the page content covers the scene, a warm side light keeps the pile in focus.
+    lighting.follow(camera, smoothstep(0.02, 0.16, smoothed));
     lighting.update(elapsed);
   };
 

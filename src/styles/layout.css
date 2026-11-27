@@ -14,17 +14,23 @@
 }
 
 /*
- * Readability panel: a dark, slightly see-through layer across the full width of the page behind
- * the content, so no straw shows behind the text. It uses no backdrop blur, which costs frame
+ * Readability panel: a dark, slightly see-through layer over the whole screen behind the content,
+ * so no straw shows behind the text. It uses no backdrop blur, which costs frame
  * time on phones. The hero above it has no panel, so the scene shows there.
  */
 .wrap::before {
   content: "";
-  position: absolute;
-  inset: 0 calc(50% - 50vw);
+  position: fixed;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: rgb(26 19 13 / 0.93);
+  background: rgb(26 19 13 / 0.86);
+  transition: opacity 0.9s var(--ease);
+}
+
+/* Over the hero the panel is gone, so the scene shows. It fades in as the title fades out. */
+html[data-section="csendut"] .wrap::before {
+  opacity: 0;
 }
 
 /* ---------- Hero ---------- */

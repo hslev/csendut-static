@@ -83,8 +83,8 @@ export const hu: SiteContent = {
   when: {
     id: "mikor",
     eyebrow: "Mikor és hol",
-    title: "Találkozzunk Budaörsön, advent idején.",
-    intro: "Válaszd ki a számodra megfelelő alkalmat, és engedj meg magadnak ezt a sétát.",
+    title: "Találkozzunk Budaörsön, a PostArtban.",
+    intro: "Válaszd ki egy számodra megfelelő alkalmat, és engedd meg magadnak ezt a sétát.",
     occasions: [
       { date: "2026-12-14", from: "16:00", to: "22:30" },
       { date: "2026-12-15", from: "16:00", to: "22:30" },
