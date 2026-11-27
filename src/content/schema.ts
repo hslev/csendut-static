@@ -81,7 +81,10 @@ export interface SiteContent {
     freeEntryConfirmed: boolean;
     venue: Venue;
   };
-  organizer: { label: string; name: string; email: string };
+  /** The organisation that runs the Csendút. Its logo is public/organizer-logo.png. */
+  organizer: { label: string; name: string; url: string };
+  /** The person to write to with questions. */
+  contact: { label: string; name: string; email: string };
   closing: { id: string; headline: string; paragraphs: string[] };
   footer: {
     /** Name and place line. */

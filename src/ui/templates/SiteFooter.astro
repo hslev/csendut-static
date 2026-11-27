@@ -7,12 +7,20 @@ interface Props {
   content: SiteContent;
 }
 
-const { footer, organizer, when } = Astro.props.content;
+const { footer, organizer, contact, when } = Astro.props.content;
 const { venue } = when;
 const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
 ---
 
 <footer class="site-footer">
+  <!-- The organizer's logo, in the site's gold, beside the facts and the contact. -->
+  <div class="footer-organizer">
+    <p class="organizer-label">{organizer.label}</p>
+    <a class="organizer" href={organizer.url} rel="noopener">
+      <img src="/organizer-logo.png" alt={organizer.name} width="181" height="124" loading="lazy" />
+    </a>
+  </div>
+  <div class="footer-facts">
   <p>{footer.line}</p>
   <p>
     {
@@ -25,6 +33,9 @@ const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
       )
     }
   </p>
-  <p>{organizer.label}: {organizer.name}{" · "}<a href={`mailto:${organizer.email}`}>{organizer.email}</a></p>
+  <p class="contact">
+    {contact.label}: {contact.name}{" · "}<a href={`mailto:${contact.email}`}>{contact.email}</a>
+  </p>
   <p class="privacy">{footer.privacy}</p>
+  </div>
 </footer>

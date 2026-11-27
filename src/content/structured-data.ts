@@ -20,6 +20,8 @@ export interface StructuredDataOptions {
   url?: string | undefined;
   /** Absolute address of the share image, when known. */
   image?: string | undefined;
+  /** Absolute address of the organizer's logo, when known. */
+  logo?: string | undefined;
 }
 
 function event(content: SiteContent, occasion: Occasion, options: StructuredDataOptions) {
@@ -39,7 +41,12 @@ function event(content: SiteContent, occasion: Occasion, options: StructuredData
       name: venue.name,
       ...(address ? { address } : {}),
     },
-    organizer: { "@type": "Person", name: content.organizer.name },
+    organizer: {
+      "@type": "Organization",
+      name: content.organizer.name,
+      url: content.organizer.url,
+      ...(options.logo ? { logo: options.logo } : {}),
+    },
     ...(options.image ? { image: [options.image] } : {}),
     // A price is only declared once the organizer has confirmed it.
     ...(freeEntryConfirmed

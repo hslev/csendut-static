@@ -598,10 +598,14 @@ section.closing h2 {
 
 /* ---------- Footer ---------- */
 
+/* The organizer's logo on the left, the facts beside it, joined by a fading gold rule. */
 .site-footer {
   position: relative;
-  padding: 32px 0 56px;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 36px 0 56px;
   font-size: 15px;
   color: var(--ink-dim);
 }
@@ -628,6 +632,51 @@ section.closing h2 {
   background: var(--accent-soft);
   transform: rotate(45deg);
   box-shadow: 0 0 10px rgb(var(--ember-rgb) / 0.7);
+}
+
+.footer-organizer {
+  flex: none;
+  text-align: center;
+}
+
+.footer-facts {
+  padding-left: 32px;
+  border-left: 1px solid;
+  border-image: linear-gradient(180deg, transparent, rgb(219 166 101 / 0.6), transparent) 1;
+  text-align: left;
+}
+
+.site-footer .organizer-label {
+  margin-bottom: 10px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* The organizer's logo, recoloured to the site's gold and kept quiet. */
+.site-footer .organizer {
+  display: inline-block;
+  border-radius: 4px;
+  opacity: 0.76;
+  transition: opacity 0.3s var(--ease);
+}
+
+.site-footer .organizer:hover,
+.site-footer .organizer:focus-visible {
+  opacity: 0.92;
+}
+
+.site-footer .organizer img {
+  display: block;
+  width: clamp(96px, 9vw, 124px);
+  height: auto;
+  /* Softly lit: a faint glow, quieter than the band's. */
+  filter: saturate(0.85) drop-shadow(0 0 10px rgb(var(--ember-rgb) / 0.16));
+}
+
+.site-footer .contact {
+  font-size: 13px;
 }
 
 .site-footer p {
@@ -841,6 +890,18 @@ html[data-nav="off"] .rail:not(:focus-within) {
 
   .hero .when {
     margin-top: 22px;
+  }
+
+  /* The footer stacks: logo above, facts centred below. */
+  .site-footer {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-facts {
+    padding-left: 0;
+    border-left: 0;
+    text-align: center;
   }
 
   /* Keep the text clear of the rail dots. */

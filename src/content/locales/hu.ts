@@ -101,8 +101,13 @@ export const hu: SiteContent = {
   },
   organizer: {
     label: "Szervező",
-    name: "Fóris Laura",
-    email: "foris.laura@gmail.com",
+    name: "Kőszikla Baptista Gyülekezet Budaörs",
+    url: "https://www.kosziklagyulekezet.hu",
+  },
+  contact: {
+    label: "Kapcsolattartó",
+    name: "Szabados Zsófia",
+    email: "szabados.zsofia@kosziklagyulekezet.hu",
   },
   closing: {
     id: "varunk",
