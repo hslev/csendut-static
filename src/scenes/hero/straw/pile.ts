@@ -29,6 +29,31 @@ export interface PileOptions {
   variants: number;
 }
 
+/**
+ * What the pile shows the falling layer: where the heap is, and how a straw comes to rest on it.
+ * A redesigned pile only has to keep this interface. None of these change the pile.
+ */
+export interface PileSurface {
+  /** Height of the heap's surface at a point. */
+  height(x: number, z: number): number;
+  /** A random point over the heap for a straw to fall toward. */
+  target(rng: Rng): { x: number; z: number };
+  /** A random straw size drawn from the same mix as the pile's stems. */
+  size(rng: Rng): { length: number; radius: number };
+  /** The pose of a straw that lands at `target` and rests on top of what is already there. */
+  lay(
+    rng: Rng,
+    target: { x: number; z: number },
+    size: { length: number; radius: number },
+    variant: number,
+  ): StrawPiece;
+}
+
+export interface SettledPile {
+  pieces: StrawPiece[];
+  surface: PileSurface;
+}
+
 const HALF = 3.6;
 const RES = 160;
 const CELL = (2 * HALF) / RES;
@@ -43,7 +68,7 @@ const SPILL = 0.28;
  * few lean into the heap. A share of stems and chaff trail off in the spill direction.
  * Same seed in, same pile out.
  */
-export function settlePile(rng: Rng, options: PileOptions): StrawPiece[] {
+export function settlePile(rng: Rng, options: PileOptions): SettledPile {
   const field = new Float32Array(RES * RES);
 
   const index = (x: number, z: number): number => {
@@ -73,31 +98,31 @@ export function settlePile(rng: Rng, options: PileOptions): StrawPiece[] {
     return Math.max(0.02, PEAK * (1 - u * u) ** 0.8 + (u > 0.8 ? 0.03 * (1.15 - u) : 0));
   };
 
-  const stemSize = (): { length: number; radius: number } => {
-    const roll = rng.next();
+  const stemSize = (r: Rng = rng): { length: number; radius: number } => {
+    const roll = r.next();
     const length =
       roll < 0.5
-        ? rng.range(0.2, 0.46)
+        ? r.range(0.2, 0.46)
         : roll < 0.85
-          ? rng.range(0.46, 0.78)
+          ? r.range(0.46, 0.78)
           : roll < 0.97
-            ? rng.range(0.78, 1.15)
-            : rng.range(1.15, 1.55);
-    return { length, radius: 0.0125 + 0.008 * Math.sqrt(length) + rng.range(-0.002, 0.002) };
+            ? r.range(0.78, 1.15)
+            : r.range(1.15, 1.55);
+    return { length, radius: 0.0125 + 0.008 * Math.sqrt(length) + r.range(-0.002, 0.002) };
   };
 
-  const heading = (): number =>
-    rng.next() < 0.5 ? rng.range(0, Math.PI * 2) : SPILL + rng.gauss() * 0.75;
+  const heading = (r: Rng = rng): number =>
+    r.next() < 0.5 ? r.range(0, Math.PI * 2) : SPILL + r.gauss() * 0.75;
 
-  const bodyTarget = (): { x: number; z: number } => {
+  const bodyTarget = (r: Rng = rng): { x: number; z: number } => {
     for (let i = 0; i < 40; i++) {
-      const angle = rng.range(0, Math.PI * 2);
-      const r = outline(angle) * rng.next() ** 0.7;
-      const x = Math.cos(angle) * r;
-      const z = Math.sin(angle) * r;
-      if (rng.next() * PEAK < cap(x, z) + 0.06) return { x, z };
+      const angle = r.range(0, Math.PI * 2);
+      const radius = outline(angle) * r.next() ** 0.7;
+      const x = Math.cos(angle) * radius;
+      const z = Math.sin(angle) * radius;
+      if (r.next() * PEAK < cap(x, z) + 0.06) return { x, z };
     }
-    return { x: rng.gauss() * 0.4, z: rng.gauss() * 0.4 };
+    return { x: r.gauss() * 0.4, z: r.gauss() * 0.4 };
   };
 
   const tailTarget = (): { x: number; z: number } => {
@@ -210,5 +235,65 @@ export function settlePile(rng: Rng, options: PileOptions): StrawPiece[] {
     const length = rng.range(0.03, 0.16);
     return drop(chaffTarget(), { length, radius: rng.range(0.005, 0.011) }, false);
   });
-  return pieces;
+
+  /** One straw resting at (x, z) on the highest point under it, tilted a little with the slope. */
+  const poseAt = (
+    r: Rng,
+    x: number,
+    z: number,
+    size: { length: number; radius: number },
+    variant: number,
+  ): StrawPiece => {
+    const { length, radius } = size;
+    const yaw = heading(r);
+    const cx = Math.cos(yaw);
+    const cz = Math.sin(yaw);
+    const h0 = heightAt(x - (cx * length) / 2, z - (cz * length) / 2);
+    const h1 = heightAt(x + (cx * length) / 2, z + (cz * length) / 2);
+    const rise = clamp((h1 - h0) * 0.85 + r.range(-0.06, 0.06), -0.55 * length, 0.55 * length);
+    const samples = Math.max(3, Math.ceil(length / CELL));
+    let middle = 0;
+    for (let s = 0; s <= samples; s++) {
+      const t = s / samples;
+      const px = x + cx * length * (t - 0.5);
+      const pz = z + cz * length * (t - 0.5);
+      middle = Math.max(middle, heightAt(px, pz) + radius - (t - 0.5) * rise);
+    }
+    const y = middle + r.range(0, 0.04);
+    return {
+      x,
+      y,
+      z,
+      yaw,
+      pitch: Math.atan2(rise, length),
+      roll: r.range(0, Math.PI * 2),
+      length,
+      radius,
+      exposure: smoothstep(0, PEAK * 0.85, y),
+      variant,
+    };
+  };
+
+  /**
+   * Lays one straw on the finished heap without recording it, so the heap never grows. A straw
+   * that would stick out above the heap's outline rolls downhill, as in the pile itself, so the
+   * silhouette stays the same however many have landed.
+   */
+  const lay: PileSurface["lay"] = (r, target, size, variant) => {
+    let { x, z } = target;
+    let piece = poseAt(r, x, z, size, variant);
+    for (let attempt = 0; attempt < 16 && piece.y > cap(x, z) + 0.1; attempt++) {
+      const away = Math.atan2(z, x) + r.range(-0.9, 0.9);
+      const step = r.range(0.03, 0.12);
+      x += Math.cos(away) * step;
+      z += Math.sin(away) * step;
+      piece = poseAt(r, x, z, size, variant);
+    }
+    return piece;
+  };
+
+  return {
+    pieces,
+    surface: { height: heightAt, target: bodyTarget, size: stemSize, lay },
+  };
 }

@@ -12,6 +12,7 @@ import type { SceneInputs } from "./inputs";
 import { createLighting } from "./lighting";
 import { SCENE_COLORS } from "./palette";
 import { createLights } from "./path/lights";
+import { createFallingStraw } from "./straw/falling";
 import { createStrawPile } from "./straw/straw-pile";
 
 /** Fog starts this far beyond the straw and is complete this far beyond it. */
@@ -19,7 +20,8 @@ const FOG_START = 1.5;
 const FOG_END = 12;
 
 /**
- * The hero scene: a straw pile on dusty ground in low warm light, with dust drifting in the air.
+ * The hero scene: a straw pile on dusty ground in low warm light, with dust drifting in the air
+ * and straws falling onto the pile.
  * The camera follows scroll. Every part is built from a fixed seed, so the scene looks the same
  * on every load, and its detail follows the live quality tier.
  */
@@ -36,6 +38,8 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
   scene.add(ground);
   const straw = createStrawPile();
   scene.add(straw.object);
+  const falling = createFallingStraw(straw.kit);
+  straw.object.add(falling.object);
   const motes = createMotes(createRng(0x77e1));
   scene.add(motes.points);
   const lights = createLights();
@@ -49,6 +53,7 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
     const budget = QUALITY_BUDGETS[tier];
     lighting.setShadowSize(budget.shadowMapSize);
     straw.setDensity(budget.density);
+    falling.setDensity(budget.density);
     motes.setDensity(budget.density);
   };
   applyQuality(inputs.quality.get());
@@ -77,10 +82,12 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
       smoothed = damp(smoothed, inputs.scroll.get().progress, 2.2, dt);
       pose(elapsed);
       motes.update(dt, elapsed);
+      falling.update(dt, elapsed);
     },
     still() {
       smoothed = inputs.scroll.get().progress;
       pose(0);
+      falling.pause();
     },
     resize(width, height) {
       camera.aspect = width / height;
@@ -91,6 +98,7 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
     dispose() {
       stopQuality();
       lighting.dispose();
+      falling.dispose();
       straw.dispose();
       motes.dispose();
       lights.dispose();
