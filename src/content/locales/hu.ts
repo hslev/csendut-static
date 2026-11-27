@@ -19,9 +19,8 @@ export const hu: SiteContent = {
   ],
   labels: {
     navAria: "Az oldal részei",
-    venue: "Helyszín",
-    address: "Cím",
     openMap: "Megnyitás a térképen",
+    mapCredit: "Térképadatok: © OpenStreetMap-közreműködők",
     addToCalendar: "Naptárba",
   },
   calendar: {

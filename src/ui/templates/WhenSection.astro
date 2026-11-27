@@ -12,10 +12,11 @@ const { content } = Astro.props;
 const { when, labels, lang } = content;
 ---
 
-<section class="unit" id={when.id} aria-labelledby={`${when.id}-title`}>
+<section class="unit when" id={when.id} aria-labelledby={`${when.id}-title`}>
   <div>
     <div class="eyebrow reveal">{when.eyebrow}</div>
     <h2 class="reveal" id={`${when.id}-title`}>{when.title}</h2>
+    <VenueMap venue={when.venue} labels={labels} />
   </div>
   <div>
     <p class="body reveal late">{when.intro}</p>
@@ -47,6 +48,5 @@ const { when, labels, lang } = content;
       }
     </ul>
     <p class="entry reveal late">{when.entry}</p>
-    <VenueMap venue={when.venue} labels={labels} />
   </div>
 </section>

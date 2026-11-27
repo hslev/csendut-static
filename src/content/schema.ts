@@ -51,9 +51,9 @@ export interface SiteContent {
   nav: NavItem[];
   labels: {
     navAria: string;
-    venue: string;
-    address: string;
     openMap: string;
+    /** Credit for the map data, required by its licence. */
+    mapCredit: string;
     /** Link on each date row that downloads that Occasion as a calendar file. */
     addToCalendar: string;
     /** Button that downloads every Occasion in one calendar file. */

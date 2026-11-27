@@ -356,49 +356,208 @@ section.unit h2 {
   font-size: 17px;
 }
 
-/* Venue panel: styled with the palette, no third-party map embed. */
-.venue {
-  margin-top: 28px;
-  padding: 24px;
-  border: 1px solid var(--line-gold);
-  border-radius: 10px;
-  background:
-    radial-gradient(ellipse 80% 120% at 100% 0%, rgb(var(--ember-rgb) / 0.14), transparent 70%),
-    var(--card);
-  box-shadow: 0 10px 40px rgb(var(--shadow-rgb) / 0.4);
-  display: grid;
-  gap: 8px;
+/* ---------- Venue map ---------- */
+
+/*
+ * The Venue in a spotlight under the section title: the illustrated map shows in a soft pool of
+ * light that fades into the page, so the scene stays visible around it. One map pixel is a little
+ * more than a metre on every screen, so street names stay legible.
+ */
+.venue-spot {
+  position: relative;
+  height: clamp(300px, 44vh, 420px);
+  /* Bleeds left into the page margin, but never past the edge of the screen. */
+  margin: 18px -40px 0
+    calc(-1 * min(110px, max(0px, (100vw - var(--page-width)) / 2 + var(--page-pad) - 12px)));
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    #000 32%,
+    rgb(0 0 0 / 0.5) 58%,
+    rgb(0 0 0 / 0.14) 80%,
+    transparent 94%
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    #000 32%,
+    rgb(0 0 0 / 0.5) 58%,
+    rgb(0 0 0 / 0.14) 80%,
+    transparent 94%
+  );
 }
 
-.venue .name {
+.venue-spot-map {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1200px;
+  height: 1200px;
+  transform: translate(-50%, -50%);
+}
+
+.venue-spot-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Warm light pooled on the Venue. */
+.venue-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, rgb(var(--ember-rgb) / 0.22), transparent 55%);
+  pointer-events: none;
+}
+
+.map-ground {
+  fill: #17110b;
+}
+
+.map-green {
+  fill: #221d10;
+}
+
+.map-building {
+  fill: #2a2017;
+  stroke: rgb(219 166 101 / 0.16);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.road-main {
+  stroke: rgb(219 166 101 / 0.5);
+}
+
+.road {
+  stroke: rgb(219 166 101 / 0.3);
+}
+
+.road-minor {
+  stroke: rgb(219 166 101 / 0.16);
+}
+
+.road-path {
+  stroke: rgb(219 166 101 / 0.24);
+  stroke-dasharray: 3 4;
+}
+
+.map-stops circle {
+  fill: #17110b;
+  stroke: rgb(253 205 136 / 0.6);
+  stroke-width: 1.5;
+}
+
+.map-label {
   font-family: var(--font-display);
-  font-size: 28px;
-  color: var(--accent-soft);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  fill: rgb(244 234 217 / 0.6);
+  stroke: #17110b;
+  stroke-width: 3px;
+  paint-order: stroke;
 }
 
-.venue .map-link,
-.button {
-  justify-self: start;
-  margin-top: 8px;
-  min-height: var(--tap);
+.map-venue {
+  fill: var(--accent-soft);
+}
+
+/* The Venue: a glowing diamond with a slow ring of light, and its name above it. */
+.venue-marker {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-50%, calc(-100% + 8px));
+}
+
+.venue-marker-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--accent-light);
+  text-shadow:
+    0 0 18px rgb(var(--ember-rgb) / 0.6),
+    0 1px 10px rgb(var(--shadow-rgb) / 0.95);
+}
+
+.venue-pin {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  background: var(--accent-light);
+  transform: rotate(45deg);
+  box-shadow: 0 0 18px rgb(var(--ember-rgb) / 0.95);
+}
+
+.venue-pin::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1px solid var(--accent-soft);
+  animation: venue-ring 2.8s var(--ease) infinite;
+}
+
+@keyframes venue-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+/* The address and links: quiet lines under the spotlight, no box. */
+.venue-details {
+  margin-top: -6px;
+  text-align: center;
+}
+
+.venue-details p {
+  margin: 0;
+}
+
+.venue-address {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.venue-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 18px;
+}
+
+.venue-links a {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 20px;
-  border: 1px solid var(--accent-soft);
-  border-radius: 999px;
+  gap: 6px;
+  min-height: var(--tap);
   color: var(--accent-soft);
-  text-decoration: none;
-  transition:
-    background 0.25s var(--ease),
-    color 0.25s var(--ease);
+  text-underline-offset: 4px;
 }
 
-.venue .map-link:hover,
-.button:hover {
-  background: var(--accent-soft);
-  color: #2a1608;
-  text-shadow: none;
+.venue-links .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.venue-links .map-credit {
+  font-size: 12px;
+  color: var(--ink-dim);
 }
 
 /* ---------- Closing ---------- */
@@ -435,10 +594,6 @@ section.closing h2 {
   max-width: 34em;
   color: var(--ink-dim);
   font-size: 18px;
-}
-
-.closing .button {
-  margin-top: 32px;
 }
 
 /* ---------- Footer ---------- */
@@ -691,6 +846,12 @@ html[data-nav="off"] .rail:not(:focus-within) {
   /* Keep the text clear of the rail dots. */
   .wrap {
     padding-right: calc(var(--page-pad) + 20px);
+  }
+
+  /* Phones: the spotlight runs edge to edge between the title and the dates. */
+  .venue-spot {
+    height: 340px;
+    margin: 12px calc(-1 * (var(--page-pad) + 20px)) 0 calc(-1 * var(--page-pad));
   }
 
   /* Touch: bigger targets, and a tap on the rail opens every title. */

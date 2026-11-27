@@ -1,6 +1,7 @@
 ---
 import type { SiteContent } from "@content/index";
 import { isTodo } from "@content/index";
+import mapSvg from "../assets/venue-map.svg?raw";
 import Copy from "./Copy.astro";
 import Icon from "./Icon.astro";
 
@@ -14,20 +15,33 @@ const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
 ---
 
 <!--
-  Palette-styled venue panel instead of a third-party embed: no external requests, no consent banner.
-  A custom illustrated or tile-based map can replace the body of this component later.
+  The illustrated map, drawn from OpenStreetMap data at build time (tools/build-venue-map.ts) and
+  inlined, so it makes no request to a map service. It is shown as a soft spotlight around the
+  Venue that fades into the page. Decorative: the address and the link below are the real
+  information.
 -->
-<div class="venue reveal late">
-  <div class="name">{venue.name}, {venue.city}</div>
-  <div>{labels.address}: <Copy value={venue.address} /></div>
-  {
-    mapUrl ? (
-      <a class="map-link" href={mapUrl} rel="noopener">
-        <Icon name="mapPin" />
-        {labels.openMap}
-      </a>
-    ) : (
-      <Copy value={venue.mapUrl} />
-    )
-  }
+<div class="venue-spot reveal late" aria-hidden="true">
+  <div class="venue-spot-map"><Fragment set:html={mapSvg} /></div>
+  <div class="venue-marker">
+    <span class="venue-marker-label">{venue.name}</span>
+    <span class="venue-pin"></span>
+  </div>
+</div>
+<div class="venue-details reveal late">
+  <p class="venue-address"><Copy value={venue.address} /></p>
+  <p class="venue-links">
+    {
+      mapUrl ? (
+        <a href={mapUrl} rel="noopener">
+          <Icon name="mapPin" />
+          {labels.openMap}
+        </a>
+      ) : (
+        <Copy value={venue.mapUrl} />
+      )
+    }
+    <a class="map-credit" href="https://www.openstreetmap.org/copyright" rel="noopener">
+      {labels.mapCredit}
+    </a>
+  </p>
 </div>
