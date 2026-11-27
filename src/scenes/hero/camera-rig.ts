@@ -1,37 +1,72 @@
+import { clamp, smoothstep } from "@shared/math";
 import { CatmullRomCurve3, type PerspectiveCamera, Vector3 } from "three";
+import { LIGHT_COUNT, lightAngle, lightPosition } from "./path/layout";
 
-/** Maps scroll progress (0..1) to a camera position and look target along two curves. */
+const DEGREES = Math.PI / 180;
+
+/** The pile's focus point: a little above the ground, at its middle. */
+const PILE = new Vector3(0, 0.66, 0);
+
+/** The camera orbits outside the ring of lights, looking in, so lights pass through the
+ *  foreground while the pile glows in the middle. */
+const ORBIT_RADIUS = 9;
+const ORBIT_HEIGHT = 2.3;
+/** How far before each light the camera stops, so the light sits to one side of the frame. */
+const LEAD = 20 * DEGREES;
+
+/** Opening view (the pile between headline and title) and closing view, back at the pile. */
+const OPENING = { angle: 90 * DEGREES, radius: 9.6, height: 3.4 };
+const CLOSING = { angle: 90 * DEGREES + Math.PI * 2, radius: 7.6, height: 2.4 };
+
+const onOrbit = (angle: number, radius: number, height: number): Vector3 =>
+  new Vector3(Math.cos(angle) * radius, height, Math.sin(angle) * radius);
+
+/**
+ * The walk along the Path: the opening view, a stop beside each of the seven lights as the camera
+ * circles the pile, then the closing view. Scroll progress 0..1 moves along it, and light `i` is
+ * passed at progress (i + 1) / (LIGHT_COUNT + 1).
+ *
+ * Wide screens frame both the pile and the light. Narrow, tall ones pull back and favor the light,
+ * and at the top of the page they aim lower so the pile sits between the headline and the title.
+ */
 export function createCameraRig(camera: PerspectiveCamera) {
-  const path = new CatmullRomCurve3([
-    new Vector3(0, 3.4, 9.6),
-    new Vector3(4.2, 2.3, 6.6),
-    new Vector3(-3.6, 1.7, 5.2),
-    new Vector3(-1.2, 5.6, 5.4),
-  ]);
-  const focus = new CatmullRomCurve3([
-    new Vector3(0, 0.7, 0),
-    new Vector3(0.2, 0.62, 0),
-    new Vector3(-0.2, 0.6, 0),
-    new Vector3(0, 0.2, 0),
-  ]);
-  const target = new Vector3();
-  // Wide screens use the path as drawn. Narrow, tall ones pull back and aim lower so the
-  // subject still fits between the page's headline and title.
-  let distance = 1;
-  let aim = 0;
+  const stops = [onOrbit(OPENING.angle, OPENING.radius, OPENING.height)];
+  for (let i = 0; i < LIGHT_COUNT; i++) {
+    stops.push(onOrbit(lightAngle(i) - LEAD, ORBIT_RADIUS, ORBIT_HEIGHT));
+  }
+  stops.push(onOrbit(CLOSING.angle, CLOSING.radius, CLOSING.height));
+  const path = new CatmullRomCurve3(stops);
+
+  /** Look target for each stop: the pile blended toward the light being passed. */
+  const buildFocus = (mix: number): CatmullRomCurve3 => {
+    const targets = [PILE.clone()];
+    for (let i = 0; i < LIGHT_COUNT; i++) targets.push(PILE.clone().lerp(lightPosition(i), mix));
+    targets.push(PILE.clone());
+    return new CatmullRomCurve3(targets);
+  };
+
+  let focusCurve = buildFocus(0.5);
+  let pullBack = 1;
+  let openingAim = 0;
+  /** Where the camera is looking this frame. Read it after `apply`. */
+  const focus = new Vector3();
 
   return {
+    focus,
     /** Frames for the viewport shape: pass width / height. */
     setAspect(aspect: number): void {
-      distance = aspect < 1 ? 1.4 : aspect < 1.4 ? 1.12 : 1;
-      aim = aspect < 1 ? -0.85 : aspect < 1.4 ? -0.3 : 0;
+      pullBack = aspect < 1 ? 1.35 : aspect < 1.4 ? 1.1 : 1;
+      openingAim = aspect < 1 ? -0.85 : aspect < 1.4 ? -0.3 : 0;
+      focusCurve = buildFocus(aspect < 1 ? 0.8 : aspect < 1.4 ? 0.6 : 0.5);
     },
     apply(progress: number): void {
-      path.getPoint(progress, camera.position);
-      focus.getPoint(progress, target);
-      target.y += aim;
-      camera.position.sub(target).multiplyScalar(distance).add(target);
-      camera.lookAt(target);
+      const t = clamp(progress, 0, 1);
+      path.getPoint(t, camera.position);
+      focusCurve.getPoint(t, focus);
+      // The lower aim only matters at the top of the page, where the headline sits.
+      focus.y += openingAim * (1 - smoothstep(0, 0.1, t));
+      camera.position.sub(focus).multiplyScalar(pullBack).add(focus);
+      camera.lookAt(focus);
     },
   };
 }

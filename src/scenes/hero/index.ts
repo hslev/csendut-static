@@ -11,6 +11,7 @@ import { createGround } from "./ground/ground";
 import type { SceneInputs } from "./inputs";
 import { createLighting } from "./lighting";
 import { SCENE_COLORS } from "./palette";
+import { createLights } from "./path/lights";
 import { createStrawPile } from "./straw/straw-pile";
 
 /** Fog starts this far beyond the straw and is complete this far beyond it. */
@@ -37,6 +38,8 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
   scene.add(straw.object);
   const motes = createMotes(createRng(0x77e1));
   scene.add(motes.points);
+  const lights = createLights();
+  scene.add(lights.object);
 
   // Follow the live quality tier: shadow detail, straw count and dust count.
   let appliedTier: QualityTier | null = null;
@@ -66,6 +69,7 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
         scene.fog.near = distance + FOG_START;
         scene.fog.far = distance + FOG_END;
       }
+      lights.update(smoothed, elapsed, rig.focus);
       lighting.update(elapsed);
       motes.update(dt, elapsed);
     },
@@ -80,6 +84,7 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
       lighting.dispose();
       straw.dispose();
       motes.dispose();
+      lights.dispose();
       disposeObject(scene);
     },
   };

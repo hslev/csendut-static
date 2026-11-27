@@ -1,12 +1,6 @@
 import type { Rng } from "@shared/rng";
-import {
-  AdditiveBlending,
-  BufferAttribute,
-  BufferGeometry,
-  CanvasTexture,
-  Points,
-  PointsMaterial,
-} from "three";
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, PointsMaterial } from "three";
+import { createSoftDot } from "./soft-dot";
 
 const MAX = 260;
 
@@ -16,21 +10,6 @@ export interface Motes {
   setDensity(density: number): void;
   update(dt: number, elapsed: number): void;
   dispose(): void;
-}
-
-function softDot(): CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 64;
-  const g = canvas.getContext("2d");
-  if (g) {
-    const gradient = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gradient.addColorStop(0, "rgba(255,255,255,1)");
-    gradient.addColorStop(0.35, "rgba(255,255,255,0.35)");
-    gradient.addColorStop(1, "rgba(255,255,255,0)");
-    g.fillStyle = gradient;
-    g.fillRect(0, 0, 64, 64);
-  }
-  return new CanvasTexture(canvas);
 }
 
 /** Dust drifting in the light: tiny warm points that move on slow, individual paths. */
@@ -52,7 +31,7 @@ export function createMotes(rng: Rng): Motes {
   const positionAttribute = new BufferAttribute(positions, 3);
   geometry.setAttribute("position", positionAttribute);
   geometry.setAttribute("color", new BufferAttribute(colors, 3));
-  const texture = softDot();
+  const texture = createSoftDot();
   const material = new PointsMaterial({
     map: texture,
     size: 0.07,
