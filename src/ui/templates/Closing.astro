@@ -1,14 +1,11 @@
 ---
 import type { SiteContent } from "@content/index";
-import { allOccasionsCalendarPath } from "@content/index";
-import Icon from "./Icon.astro";
 
 interface Props {
   content: SiteContent;
 }
 
-const { content } = Astro.props;
-const { closing, labels } = content;
+const { closing } = Astro.props.content;
 ---
 
 <section class="closing" id={closing.id} aria-labelledby="closing-title">

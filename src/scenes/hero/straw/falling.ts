@@ -13,7 +13,7 @@ const MIN_FALLING = 12;
 const SPAWN_LOW = 6;
 const SPAWN_HIGH = 9;
 /** How fast a landing strand eases into its resting pose, in 1/seconds. */
-const SETTLE_RATE = 3.2;
+const SETTLE_RATE = 1.8;
 /** Falling strands are dimmed by this much until they land, so they stay quiet behind the text. */
 const FALLING_DIM = 0.3;
 const SEED = 0x57a3;
@@ -38,10 +38,19 @@ interface Faller {
   radius: number;
   position: Vector3;
   drift: Vector3;
+  /** Sink speed, slowest at the ends of each swing, when the air catches the strand. */
   fall: number;
   phase: number;
+  /** How fast the strand rocks from side to side, in radians per second. */
+  swing: number;
+  /** How far each swing carries it sideways, and in which direction. */
+  glide: number;
+  heading: number;
+  /** Lying almost flat, it turns slowly about the vertical and tips at each swing. */
+  yaw: number;
+  yawRate: number;
+  tilt: number;
   tumble: Euler;
-  spin: Vector3;
   /** While settling. */
   progress: number;
   rest: StrawPiece | null;
@@ -99,8 +108,13 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
     drift: new Vector3(),
     fall: 1,
     phase: 0,
-    tumble: new Euler(),
-    spin: new Vector3(),
+    swing: 1,
+    glide: 0,
+    heading: 0,
+    yaw: 0,
+    yawRate: 0,
+    tilt: 0,
+    tumble: new Euler(0, 0, 0, "YXZ"),
     progress: 0,
     rest: null,
     fromRotation: new Quaternion(),
@@ -128,15 +142,17 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
       spread ? rng.range(1.5, SPAWN_HIGH) : rng.range(SPAWN_LOW, SPAWN_HIGH),
       target.z + rng.range(-0.4, 0.4),
     );
-    faller.fall = rng.range(0.7, 1.2) * (size.length < 0.45 ? 0.75 : 1);
-    faller.drift.set(rng.range(-0.08, 0.08), 0, rng.range(-0.06, 0.06));
+    // Light as a feather: a slow sink, a wide rocking glide, and a lazy turn.
+    faller.fall = rng.range(0.2, 0.34) * (size.length < 0.45 ? 0.85 : 1);
+    faller.drift.set(rng.range(-0.04, 0.04), 0, rng.range(-0.03, 0.03));
     faller.phase = rng.range(0, Math.PI * 2);
-    faller.tumble.set(
-      rng.range(0, Math.PI * 2),
-      rng.range(0, Math.PI * 2),
-      rng.range(0, Math.PI * 2),
-    );
-    faller.spin.set(rng.range(-2, 2), rng.range(-1.5, 1.5), rng.range(-2, 2));
+    faller.swing = rng.range(1.1, 1.7);
+    faller.glide = rng.range(0.22, 0.45);
+    faller.heading = rng.range(0, Math.PI * 2);
+    faller.yaw = rng.range(0, Math.PI * 2);
+    faller.yawRate = rng.range(-0.4, 0.4);
+    faller.tilt = rng.range(-0.2, 0.2);
+    pose(faller, 0);
     faller.rest = null;
     paint(faller, true);
   }
@@ -161,15 +177,23 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
     meshes[faller.variant]?.setMatrixAt(faller.slot, HIDDEN);
   }
 
+  /** Lying nearly flat, tipped toward the side it is swinging to, like a falling feather. */
+  function pose(faller: Faller, elapsed: number): void {
+    const swing = Math.sin(elapsed * faller.swing + faller.phase);
+    faller.tumble.set(Math.PI / 2 + faller.tilt + 0.32 * swing, faller.yaw, 0.38 * swing, "YXZ");
+  }
+
   function step(faller: Faller, dt: number, elapsed: number): void {
     if (faller.state === "falling") {
-      const sway = Math.sin(elapsed * 1.1 + faller.phase) * 0.12;
-      faller.position.x += (faller.drift.x + sway) * dt;
-      faller.position.y -= faller.fall * dt;
-      faller.position.z += faller.drift.z * dt;
-      faller.tumble.x += faller.spin.x * dt;
-      faller.tumble.y += faller.spin.y * dt;
-      faller.tumble.z += faller.spin.z * dt;
+      const t = elapsed * faller.swing + faller.phase;
+      // Sideways speed peaks mid-swing; the sink slows at each end, where the air holds it.
+      const glide = Math.cos(t) * faller.glide;
+      const hold = Math.cos(t) ** 2;
+      faller.position.x += (faller.drift.x + Math.cos(faller.heading) * glide) * dt;
+      faller.position.z += (faller.drift.z + Math.sin(faller.heading) * glide) * dt;
+      faller.position.y -= faller.fall * (0.35 + 0.65 * hold) * dt;
+      faller.yaw += faller.yawRate * dt;
+      pose(faller, elapsed);
       rotation.setFromEuler(faller.tumble);
       position.copy(faller.position);
 

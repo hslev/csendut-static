@@ -16,5 +16,7 @@ export const SCENE_COLORS = {
   ember: 0xea9f4a,
 } as const;
 
-/** Straw colors from pale cut ends to deep amber shade. */
-export const STRAW_TINTS = [0xfdf0c8, 0xfae6b4, 0xf3d9a0, 0xebcb8a, 0xe0b872, 0xd1a35c] as const;
+/** Straw colors from pale cut ends to deep amber shade, with a few dull, weathered stems. */
+export const STRAW_TINTS = [
+  0xfdf0c8, 0xfae6b4, 0xf3d9a0, 0xebcb8a, 0xe0b872, 0xd1a35c, 0xd4c194, 0xc49052,
+] as const;

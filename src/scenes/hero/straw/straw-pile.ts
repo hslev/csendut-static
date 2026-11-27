@@ -50,9 +50,12 @@ export function createStrawPile(): StrawPile {
     createStemGeometry(randomStemShape(shapeRng)),
   );
   const texture = createStrawTexture(createRng(SEED ^ 0x85ebca6b));
+  // Dry straw is mostly matte with a soft waxy sheen, and its fibres give it a fine relief.
   const material = new MeshStandardMaterial({
     map: texture,
-    roughness: 0.42,
+    bumpMap: texture,
+    bumpScale: 1.2,
+    roughness: 0.64,
     metalness: 0,
     side: DoubleSide,
   });

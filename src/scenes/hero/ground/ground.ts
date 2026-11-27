@@ -1,5 +1,6 @@
 import type { Rng } from "@shared/rng";
 import {
+  BufferAttribute,
   CanvasTexture,
   Mesh,
   MeshStandardMaterial,
@@ -9,7 +10,10 @@ import {
   Vector2,
 } from "three";
 
-const SIZE = 256;
+const SIZE = 512;
+/** The ground plane and how often its texture repeats across it. */
+const GROUND_SIZE = 60;
+const REPEAT = 8;
 
 /** Tileable value noise: a lattice of random values, smoothly interpolated. */
 function valueNoise(rng: Rng, period: number): (x: number, y: number) => number {
@@ -90,19 +94,20 @@ function createDustMaps(rng: Rng): { map: CanvasTexture; normal: CanvasTexture }
       normalImage.data[i * 4 + 2] = (1 / len) * 127.5 + 127.5;
       normalImage.data[i * 4 + 3] = 255;
 
+      // Soft grains rather than hard flecks: a few pale and dark ones, at low contrast.
       const t = Math.max(0, Math.min(1, (h - 0.25) * 1.15));
       const fleck = rng.next();
       let r = 46 + t * 40;
       let g = 33 + t * 28;
       let b = 23 + t * 20;
-      if (fleck < 0.05) {
-        r += 40;
-        g += 32;
-        b += 24;
-      } else if (fleck < 0.1) {
-        r -= 24;
-        g -= 20;
-        b -= 16;
+      if (fleck < 0.025) {
+        r += 22;
+        g += 18;
+        b += 12;
+      } else if (fleck < 0.06) {
+        r -= 12;
+        g -= 10;
+        b -= 8;
       }
       colorImage.data[i * 4] = r;
       colorImage.data[i * 4 + 1] = g;
@@ -118,22 +123,51 @@ function createDustMaps(rng: Rng): { map: CanvasTexture; normal: CanvasTexture }
   for (const texture of [map, normal]) {
     texture.wrapS = RepeatWrapping;
     texture.wrapT = RepeatWrapping;
-    texture.repeat.set(10, 10);
+    texture.repeat.set(REPEAT, REPEAT);
     texture.anisotropy = 4;
   }
   map.colorSpace = SRGBColorSpace;
   return { map, normal };
 }
 
+/**
+ * Broad, gentle patches of lighter and darker earth, painted into vertex colours so the repeating
+ * dust texture never reads as a pattern. The ground darkens a little under and around the pile,
+ * where chaff and shade gather.
+ */
+function createGroundGeometry(rng: Rng): PlaneGeometry {
+  const geometry = new PlaneGeometry(GROUND_SIZE, GROUND_SIZE, 64, 64);
+  const position = geometry.attributes.position;
+  if (!position) return geometry;
+  const broad = valueNoise(rng, 6);
+  const fine = valueNoise(rng, 16);
+  const colors = new Float32Array(position.count * 3);
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const y = position.getY(i);
+    const u = x / GROUND_SIZE + 0.5;
+    const v = y / GROUND_SIZE + 0.5;
+    const patch = broad(u * 6, v * 6) * 0.7 + fine(u * 16, v * 16) * 0.3;
+    const nearPile = Math.exp(-(x * x + y * y) / 9);
+    const shade = (0.78 + 0.4 * patch) * (1 - 0.22 * nearPile);
+    colors[i * 3] = shade;
+    colors[i * 3 + 1] = shade * 0.97;
+    colors[i * 3 + 2] = shade * 0.93;
+  }
+  geometry.setAttribute("color", new BufferAttribute(colors, 3));
+  return geometry;
+}
+
 /** Dusty ground that fades into the page background through the scene's fog. */
 export function createGround(rng: Rng): Mesh {
   const { map, normal } = createDustMaps(rng);
   const ground = new Mesh(
-    new PlaneGeometry(60, 60),
+    createGroundGeometry(rng),
     new MeshStandardMaterial({
       map,
       normalMap: normal,
-      normalScale: new Vector2(1.4, 1.4),
+      normalScale: new Vector2(1.2, 1.2),
+      vertexColors: true,
       roughness: 1,
       metalness: 0,
     }),
