@@ -1,0 +1,41 @@
+name: Deploy to Netlify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer run waits for the running one instead of cancelling it.
+concurrency:
+  group: netlify
+  cancel-in-progress: false
+
+env:
+  # The live address, baked into the canonical link and link previews.
+  SITE_URL: https://csendut.hu
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      # The Netlify CLI needs a recent Node.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bunx --bun astro check
+      # Fails while any Todo marker remains or SITE_URL is missing.
+      - run: bun run build:release
+      # Netlify does not build a manual deploy: it publishes the folder as it is.
+      - run: npx --yes netlify-cli@27.20.1 deploy --prod --dir=dist --message "${{ github.sha }}"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}

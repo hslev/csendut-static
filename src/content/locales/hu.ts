@@ -277,33 +277,32 @@ export const hu: SiteContent = {
             p: "Ahhoz, hogy az oldal megjelenjen, a böngésződ a tárhelyszolgáltatónk szerveréhez kapcsolódik, és ilyenkor – mint minden weboldal megnyitásakor – technikai adatokat küld: az IP-címedet, a megnyitás idejét, a kért oldal címét és a böngésződ típusát.",
           },
           {
-            p: "Az oldalt a GitHub Pages szolgáltatás tárolja. A GitHub saját tájékoztatása szerint a látogatók IP-címét biztonsági célból naplózza és tárolja, és ezeket a naplókat a saját adatvédelmi nyilatkozata szerint kezeli. Azért választottuk ezt a tárhelyet, hogy az oldal biztonságosan és megbízhatóan elérhető legyen; ennek jogalapja a jogos érdekünk (GDPR 6. cikk (1) bekezdés f) pont). Mi a naplókhoz nem férünk hozzá, és nem készítünk belőlük statisztikát.",
+            p: "Az oldalt a Netlify szolgáltatás tárolja. Mint minden tárhely, a Netlify kiszolgálói is megkapják az IP-címedet és a fenti technikai adatokat, amikor megnyitod az oldalt, és ezeket a saját adatvédelmi nyilatkozata szerint kezeli. Azért ezt a tárhelyet választottuk, hogy az oldal biztonságosan és megbízhatóan elérhető legyen; ennek jogalapja a jogos érdekünk (GDPR 6. cikk (1) bekezdés f) pont). Nem kapcsoltunk be a Netlifynél látogatottságmérést, és semmilyen statisztikát nem készítünk a látogatókról.",
           },
           {
-            p: "A GitHub az adatokat az Amerikai Egyesült Államokban is tárolhatja. A GitHub tanúsította, hogy megfelel az EU–USA adatvédelmi keretrendszer elveinek, így az adatok továbbítása az Európai Bizottság megfelelőségi határozatán alapul (GDPR 45. cikk).",
+            p: "A Netlify, Inc. az Amerikai Egyesült Államokban működik, ezért az adataid az Európai Unión kívülre is kerülhetnek. A Netlify tanúsította, hogy megfelel az EU–USA adatvédelmi keretrendszer (EU–U.S. Data Privacy Framework) elveinek, így az adatok továbbítása az Európai Bizottság megfelelőségi határozatán alapul (GDPR 45. cikk). Ahol ez szükséges, a Netlify az Európai Bizottság általános szerződési feltételeit is alkalmazza.",
           },
           {
             facts: [
-              { term: "Tárhelyszolgáltató", value: "GitHub, Inc. (GitHub Pages)" },
+              { term: "Tárhelyszolgáltató", value: "Netlify, Inc." },
               {
                 term: "Címe",
-                value:
-                  "88 Colin P. Kelly Jr. St., San Francisco, CA 94107, Amerikai Egyesült Államok",
+                value: "101 2nd Street, San Francisco, CA 94105, Amerikai Egyesült Államok",
               },
               {
                 term: "Elérhetősége",
-                value: "privacy@github.com",
-                href: "mailto:privacy@github.com",
+                value: "privacy@netlify.com",
+                href: "mailto:privacy@netlify.com",
               },
               {
                 term: "A naplók megőrzése",
                 value:
-                  "A GitHub nem ad meg pontos időtartamot: adatvédelmi nyilatkozata szerint addig őrzi az adatokat, ameddig a céljuk megkívánja.",
+                  "A Netlify nem ad meg pontos időtartamot: adatvédelmi nyilatkozata szerint addig őrzi az adatokat, ameddig az adatgyűjtés céljához szükséges, vagy ameddig jogszabály megköveteli.",
               },
               {
                 term: "Adatvédelmi nyilatkozata",
-                value: "docs.github.com",
-                href: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+                value: "netlify.com/privacy",
+                href: "https://www.netlify.com/privacy/",
               },
             ],
           },
