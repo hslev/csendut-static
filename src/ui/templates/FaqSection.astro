@@ -7,10 +7,9 @@ interface Props {
   content: SiteContent;
 }
 
-const { faq, when, organizer, contact, labels, lang } = Astro.props.content;
+const { faq, when, organizer, contact, lang } = Astro.props.content;
 const { venue } = when;
 const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
-const organizerHost = new URL(organizer.url).hostname.replace(/^www\./, "");
 ---
 
 <!-- Short questions and answers, all open: they are brief, so nothing hides behind a click. -->
@@ -56,24 +55,21 @@ const organizerHost = new URL(organizer.url).hostname.replace(/^www\./, "");
     <div class="faq-item reveal">
       <dt>{faq.venueQuestion}</dt>
       <dd>
-        {venue.name}, <Copy value={venue.address} />. {faq.venueNote}
-        {
-          mapUrl && (
-            <>
-              {" · "}
-              <a href={mapUrl} rel="noopener">
-                {labels.openMap}
-              </a>
-            </>
+        {venue.name}, {
+          mapUrl ? (
+            <a href={mapUrl} rel="noopener">
+              <Copy value={venue.address} />
+            </a>
+          ) : (
+            <Copy value={venue.address} />
           )
-        }
+        }. {faq.venueNote}
       </dd>
     </div>
     <div class="faq-item reveal">
       <dt>{faq.organizerQuestion}</dt>
       <dd>
-        {faq.organizerAnswer}{" "}
-        <a href={organizer.url} rel="noopener">{organizerHost}</a>
+        {faq.organizerAnswer.before}<a href={organizer.url} rel="noopener">{faq.organizerAnswer.linked}</a>{faq.organizerAnswer.after}
         <figure class="faq-mission">
           <blockquote>{organizer.mission}</blockquote>
           <figcaption>{organizer.missionCredit}</figcaption>

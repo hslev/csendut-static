@@ -155,8 +155,11 @@ export interface SiteContent {
     /** How to find the Venue, shown after its name and address. */
     venueNote: string;
     organizerQuestion: string;
-    /** One sentence naming who runs the Csendút. Followed by a link to their site. */
-    organizerAnswer: string;
+    /**
+     * One sentence naming who runs the Csendút. The middle part is the congregation's name and
+     * links to its site, so the sentence reads on without a separate link after it.
+     */
+    organizerAnswer: { before: string; linked: string; after: string };
     /** Leads in to the contact person's name and email. */
     contactPrompt: string;
   };

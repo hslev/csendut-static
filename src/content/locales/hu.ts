@@ -17,7 +17,7 @@ export const hu: SiteContent = {
   meta: {
     title: "Csendút az Adventben",
     description:
-      "Hét állomás, egy nagyjából egyórás csendes séta a karácsony történetén át. Ingyenes, Budaörs, PostArt.",
+      "Hét állomás, nagyjából egy óra csend és a karácsony története. Ingyenes adventi séta Budaörsön, a PostArtban.",
     imageAlt: "A Csendút az Adventben plakátja: egy szalmakupac gyertyafényben.",
   },
   nav: [
@@ -39,14 +39,14 @@ export const hu: SiteContent = {
   calendar: {
     eventTitle: "Csendút az Adventben",
     eventDescription:
-      "Hét állomás, egy körülbelül egyórás út a karácsony történetében. Ingyenes, regisztráció nélkül. Érkezz bármikor a megadott időszakban.",
+      "Hét állomás, nagyjából egy óra csendes séta a karácsony történetén át. Ingyenes, regisztráció nélkül. Érkezz bármikor a nyitvatartási időn belül.",
   },
   hero: {
     id: "csendut",
     title: "CSENDÚT",
     tagline: "AZ ADVENTBEN",
     band: "Hét állomás. Egy történet.",
-    scrollCue: "Görgess",
+    scrollCue: "Indulj el",
   },
   invitation: {
     id: "meghivas",
@@ -62,16 +62,16 @@ export const hu: SiteContent = {
   pause: {
     id: "megallas",
     eyebrow: "Megállás",
-    title: "Van, amikor a legjobb, amit tehetünk, hogy megállunk.",
+    title: "Van, amikor megállni a legjobb, amit tehetünk.",
     paragraphs: [
-      "Az év vége sokszor csupa rohanás: teendők, találkozások, elvárások. Adventben könnyű úgy készülődni, hogy éppen nem marad idő pont arra, amiről ez az ünnep szól. A Csendút erre egy szelíd meghívás: lassíts le, és maradj egy kicsit.",
+      "Az év vége sokszor csupa rohanás: teendők, találkozások, elvárások. Adventben könnyű úgy készülődni, hogy pont arra nem marad idő, amiről ez az ünnep szól. A Csendút szelíd meghívás: lassíts le, és maradj egy kicsit.",
     ],
     highlight: "Hét állomás, egy út, és valami, ami veled marad.",
   },
   path: {
     id: "az-ut",
     eyebrow: "Az út",
-    title: "Hét állomáson át, egy út befelé, amely tovább kísér.",
+    title: "Hét állomáson át vezet egy út befelé, amely tovább kísér.",
     paragraphs: [
       "Az állomások egymás után következnek, és mindegyik a karácsonyi történet egy-egy pillanatát, kérdését vagy gondolatát tárja eléd. Olvashatsz, nézelődhetsz, elidőzhetsz, és ha készen állsz, továbbindulhatsz.",
     ],
@@ -115,7 +115,7 @@ export const hu: SiteContent = {
       "Van, aki szívesebben megy végig csendben, és van, aki egy-egy gondolatot megoszt a mellette lévővel. Mindkettő pont jó így. Úgy légy jelen, ahogy neked természetes. Csak arra kérünk, vigyázz mások csendjére is.",
     ],
     guidesIntro:
-      "Az út mindenkinek ugyanaz, a hét állomás is, mégis háromféleképpen járhatod végig. Válaszd azt, amelyik a legközelebb áll hozzád:",
+      "Az út és a hét állomás mindenkinek ugyanaz, de háromféleképpen járhatod végig. Válaszd azt, amelyik a legközelebb áll hozzád:",
     guidesLabel: "Háromféleképpen járhatod végig",
     guides: [
       {
@@ -137,7 +137,7 @@ export const hu: SiteContent = {
     eyebrow: "Mikor és hol",
     title: "Találkozzunk Budaörsön, a PostArtban.",
     intro:
-      "Válaszd ki a számodra kedves alkalmat, és ajándékozd meg magad ezzel a sétával. A nyitvatartási időn belül bármikor érkezhetsz.",
+      "Válassz egy neked megfelelő alkalmat, és ajándékozd meg magad ezzel a sétával. A nyitvatartási időn belül bármikor érkezhetsz.",
     occasions: [
       { date: "2026-12-14", from: "16:00", to: "22:30" },
       { date: "2026-12-15", from: "16:00", to: "22:30" },
@@ -171,9 +171,14 @@ export const hu: SiteContent = {
     title: "Amit előre érdemes tudni",
     items: [
       {
+        question: "Mi az az imaséta?",
+        answer:
+          "Az imaséta egy lassú út Isten társaságában: lépésről lépésre haladsz, minden megállónál elcsendesedsz, és beszélgetsz Vele, szavakkal vagy szavak nélkül. Egy kép, egy rövid szöveg vagy egy kérdés segít elindulni, aztán addig maradsz, ameddig jólesik. Nem kellenek hozzá szép szavak vagy kész imák, elég, ha jelen vagy. Ilyen a Csendút az Adventben is: hét állomás a Bárány útján, a jászoltól a keresztig, majd újra vissza a jászolhoz.",
+      },
+      {
         question: "Kell hozzá vallási vagy teológiai háttér?",
         answer:
-          "Nem. Nem szükséges hozzá sem vallási, sem teológiai tudás. Az állomások a karácsony jól ismert történetét járják körül, és mindenkit szeretettel várunk, bárhonnan érkezik is. Ha most ismerkedsz a keresztény hittel, vagy egyszerűen kíváncsi vagy, válaszd a Felfedezőt: kifejezetten neked szól.",
+          "Nem. Sem vallási, sem teológiai tudás nem szükséges hozzá. Az állomások a karácsony jól ismert történetét járják körül, és mindenkit szeretettel várunk, bárhonnan érkezik is. Ha most ismerkedsz a keresztény hittel, vagy egyszerűen kíváncsi vagy, válaszd a Felfedezőt: kifejezetten neked szól.",
       },
       {
         question: "Mennyibe kerül? Kell előre jelentkezni?",
@@ -183,7 +188,7 @@ export const hu: SiteContent = {
       {
         question: "Mennyi ideig tart?",
         answer:
-          "Nagyjából egy órát vesz igénybe, de ez csak irány. Mindenki a saját tempójában halad: van, aki tovább időzik egy-egy állomásnál, és van, aki hamarabb továbbindul.",
+          "Nagyjából egy órát, de nem kell az órát nézned. Mindenki a saját tempójában halad: van, aki tovább időzik egy-egy állomásnál, és van, aki hamarabb továbbindul.",
       },
       {
         question: "Mi vár az állomásokon?",
@@ -203,17 +208,20 @@ export const hu: SiteContent = {
     ],
     datesQuestion: "Mikor jöhetek?",
     datesAnswer:
-      "Négy alkalommal várunk. A nyitvatartási időn belül bármikor érkezhetsz. Mivel a séta nagyjából egy óra, érdemes legalább egy órával zárás előtt megérkezni.",
+      "Négy alkalommal várunk. A nyitvatartási időn belül bármikor érkezhetsz. Mivel a séta nagyjából egy óra, zárás előtt legalább egy órával érdemes megérkezni.",
     venueQuestion: "Hol van a helyszín?",
     venueNote: "Budaörs régi belvárosában, a Templom tér közelében.",
     organizerQuestion: "Kik szervezik?",
-    organizerAnswer:
-      "A Csendút az Adventben a budaörsi Kőszikla Baptista Gyülekezet szervezésében jön létre.",
+    organizerAnswer: {
+      before: "A Csendút az Adventben a budaörsi ",
+      linked: "Kőszikla Baptista Gyülekezet",
+      after: " szervezésében jön létre.",
+    },
     contactPrompt: "Kérdésed van? Írj nekünk bátran:",
   },
   closing: {
     id: "varunk",
-    headline: "Szeretettel hívunk erre a különleges adventi sétára a budaörsi PostArtba!",
+    headline: "Szeretettel várunk erre a különleges adventi sétára a budaörsi PostArtban!",
     paragraphs: [
       "Csak gyere el, ajándékozz magadnak egy órát, és engedd, hogy megszólítson valami.",
     ],
@@ -258,7 +266,7 @@ export const hu: SiteContent = {
         title: "Ki felel az adataidért?",
         blocks: [
           {
-            p: "Az oldalt a Csendút az Adventben szervezője üzemelteti. Az Európai Unió általános adatvédelmi rendelete (GDPR) szerint ő az adatkezelő, és ő a weboldal szolgáltatója is.",
+            p: "Az oldalt a Csendút az Adventben szervezője, a Kőszikla Baptista Gyülekezet üzemelteti. Az Európai Unió általános adatvédelmi rendelete (GDPR) szerint a gyülekezet az adatkezelő, és egyben a weboldal szolgáltatója is.",
           },
           {
             facts: [
@@ -291,10 +299,10 @@ export const hu: SiteContent = {
         title: "Amikor megnyitod az oldalt",
         blocks: [
           {
-            p: "Ahhoz, hogy az oldal megjelenjen, a böngésződ a tárhelyszolgáltatónk szerveréhez kapcsolódik, és ilyenkor – mint minden weboldal megnyitásakor – technikai adatokat küld: az IP-címedet, a megnyitás idejét, a kért oldal címét és a böngésződ típusát.",
+            p: "Ahhoz, hogy az oldal megjelenjen, a böngésződ a tárhelyszolgáltatónk szerveréhez kapcsolódik, és ilyenkor, mint minden weboldal megnyitásakor, technikai adatokat küld: az IP-címedet, a megnyitás idejét, a kért oldal címét és a böngésződ típusát.",
           },
           {
-            p: "Az oldalt a Netlify szolgáltatás tárolja. Mint minden tárhely, a Netlify kiszolgálói is megkapják az IP-címedet és a fenti technikai adatokat, amikor megnyitod az oldalt, és ezeket a saját adatvédelmi nyilatkozata szerint kezeli. Azért ezt a tárhelyet választottuk, hogy az oldal biztonságosan és megbízhatóan elérhető legyen; ennek jogalapja a jogos érdekünk (GDPR 6. cikk (1) bekezdés f) pont). Nem kapcsoltunk be a Netlifynél látogatottságmérést, és semmilyen statisztikát nem készítünk a látogatókról.",
+            p: "Az oldalt a Netlify szolgáltatás tárolja. Mint minden tárhely, a Netlify kiszolgálói is megkapják az IP-címedet és a fenti technikai adatokat, amikor megnyitod az oldalt, a Netlify pedig ezeket a saját adatvédelmi nyilatkozata szerint kezeli. Azért ezt a tárhelyet választottuk, hogy az oldal biztonságosan és megbízhatóan elérhető legyen; ennek jogalapja a jogos érdekünk (GDPR 6. cikk (1) bekezdés f) pont). Nem kapcsoltunk be a Netlifynél látogatottságmérést, és semmilyen statisztikát nem készítünk a látogatókról.",
           },
           {
             p: "A Netlify, Inc. az Amerikai Egyesült Államokban működik, ezért az adataid az Európai Unión kívülre is kerülhetnek. A Netlify tanúsította, hogy megfelel az EU–USA adatvédelmi keretrendszer (EU–U.S. Data Privacy Framework) elveinek, így az adatok továbbítása az Európai Bizottság megfelelőségi határozatán alapul (GDPR 45. cikk). Ahol ez szükséges, a Netlify az Európai Bizottság általános szerződési feltételeit is alkalmazza.",
@@ -333,7 +341,7 @@ export const hu: SiteContent = {
             p: "Ha e-mailben megkeresel minket, a neved, az e-mail-címed és a leveled tartalma eljut hozzánk. Ezeket csak arra használjuk, hogy válaszoljunk neked, és senkinek nem adjuk tovább.",
           },
           {
-            p: "Ennek jogalapja a jogos érdekünk, hogy válaszolhassunk annak, aki hozzánk fordul (GDPR 6. cikk (1) bekezdés f) pont). A leveleket az e-mail-szolgáltatónk szerverei tárolják, aki adatfeldolgozóként jár el. Kérjük, csak annyit írj meg magadról, amennyi a válaszhoz szükséges.",
+            p: "Ennek jogalapja a jogos érdekünk, hogy válaszolhassunk annak, aki hozzánk fordul (GDPR 6. cikk (1) bekezdés f) pont). A leveleket az e-mail-szolgáltatónk tárolja, aki adatfeldolgozóként jár el. Kérjük, csak annyit írj meg magadról, amennyi a válaszhoz szükséges.",
           },
           {
             facts: [
@@ -351,7 +359,7 @@ export const hu: SiteContent = {
         title: "Naptárfájlok és külső hivatkozások",
         blocks: [
           {
-            p: "A naptárfájlok (.ics) előre elkészítve várnak a tárhelyen. Letöltésükkor nem jut hozzánk semmilyen adat, csak a fent leírt technikai adatok a tárhelyszolgáltatóhoz.",
+            p: "A naptárfájlok (.ics) előre elkészítve találhatók az oldalon. Letöltésükkor hozzánk nem jut el semmilyen adat, a tárhelyszolgáltató pedig csak a fent leírt technikai adatokat kapja meg.",
           },
           {
             p: "Az oldalon a Google Térképre, az OpenStreetMap oldalára és a szervező gyülekezet honlapjára mutató hivatkozások is vannak. Ezek csak akkor nyílnak meg, ha rájuk kattintasz, és onnantól az adott oldal saját adatkezelési szabályai érvényesek.",
@@ -365,7 +373,7 @@ export const hu: SiteContent = {
           { p: "Bármikor kérheted tőlünk:" },
           {
             list: [
-              "hogy tájékoztassunk, kezelünk-e rólad személyes adatot, és ha igen, milyet és miért (hozzáférés, GDPR 15. cikk);",
+              "tájékoztatást arról, hogy kezelünk-e rólad személyes adatot, és ha igen, milyet és miért (hozzáférés, GDPR 15. cikk);",
               "a pontatlan adataid helyesbítését (16. cikk);",
               "az adataid törlését (17. cikk);",
               "az adatkezelés korlátozását (18. cikk).",
@@ -381,7 +389,7 @@ export const hu: SiteContent = {
         title: "Ha panaszod van",
         blocks: [
           {
-            p: "Ha úgy érzed, hogy nem bántunk jól az adataiddal, kérjük, először írj nekünk – szeretnénk rendbe tenni. Panaszt tehetsz az adatvédelmi hatóságnál is:",
+            p: "Ha úgy érzed, hogy nem bántunk jól az adataiddal, kérjük, először írj nekünk, hogy rendbe hozhassuk. Panaszt tehetsz az adatvédelmi hatóságnál is:",
           },
           {
             facts: [
