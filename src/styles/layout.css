@@ -250,6 +250,48 @@ section.unit h2 {
   margin: 0;
 }
 
+/* The three Guides: each name lit by a small diamond, as in the questions, its words beneath. */
+.guides {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-name {
+  position: relative;
+  margin: 0 0 4px;
+  padding-left: 22px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.25;
+  color: var(--accent-light);
+}
+
+.guide-name::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  background: var(--accent-soft);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgb(var(--ember-rgb) / 0.7);
+}
+
+.body .guide-text {
+  margin-left: 22px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  text-wrap: pretty;
+}
+
 .highlight {
   font-family: var(--font-display);
   font-style: italic;

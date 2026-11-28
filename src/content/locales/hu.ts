@@ -25,7 +25,7 @@ export const hu: SiteContent = {
     { id: "meghivas", label: "Meghívás" },
     { id: "megallas", label: "Megállás" },
     { id: "az-ut", label: "Az út" },
-    { id: "kivel", label: "Kivel" },
+    { id: "a-te-utad", label: "A te utad" },
     { id: "mikor", label: "Mikor és hol" },
     { id: "kerdesek", label: "Kérdések" },
     { id: "varunk", label: "Várunk" },
@@ -108,11 +108,28 @@ export const hu: SiteContent = {
     ],
   },
   who: {
-    id: "kivel",
-    eyebrow: "Kivel",
-    title: "Egyedül vagy szeretteiddel, a saját tempódban.",
+    id: "a-te-utad",
+    eyebrow: "A te utad",
+    title: "Egyedül vagy szeretteiddel – a magad módján.",
     paragraphs: [
       "Van, aki szívesebben megy végig csendben, és van, aki egy-egy gondolatot megoszt a mellette lévővel. Mindkettő pont jó így. Úgy légy jelen, ahogy neked természetes – csak arra kérünk, vigyázz mások csendjére is.",
+    ],
+    guidesIntro:
+      "Az út mindenkinek ugyanaz, a hét állomás is\u00a0– mégis háromféleképpen járhatod végig. Válaszd azt, amelyik a legközelebb áll hozzád:",
+    guidesLabel: "Háromféleképpen járhatod végig",
+    guides: [
+      {
+        name: "Szemlélődő",
+        text: "Neked szól, ha a csendben, a képekben és az imában érzed magad otthon. Lassan, szelíd szavakkal kísér: arra hív, hogy megállj, körülnézz, megérints, és belehelyezkedj a jelenetbe. Nem kell semmit megfejtened\u00a0– elég, ha jelen vagy.",
+      },
+      {
+        name: "Intellektuális",
+        text: "Neked szól, ha szereted érteni, mi rejlik a történet mélyén. Állomásról állomásra bibliai, történeti és rabbinikus háttér, források és elgondolkodtató kérdések kísérnek\u00a0– hogy ami az értelmedben kitisztul, lassan a szívedig is elérjen.",
+      },
+      {
+        name: "Felfedező",
+        text: "Neked szól, ha most ismerkedsz a keresztény hittel, vagy egyszerűen kíváncsi vagy, mit jelent a karácsony azoknak, akik hisznek. Nem kell hozzá semmilyen előismeret\u00a0– a kérdéseiddel együtt is szeretettel várunk.",
+      },
     ],
   },
   when: {
@@ -154,9 +171,9 @@ export const hu: SiteContent = {
     title: "Amit előre érdemes tudni",
     items: [
       {
-        question: "Kell hozzá vallási háttér vagy előzetes tudás?",
+        question: "Kell hozzá vallási vagy teológiai háttér?",
         answer:
-          "Nem. Nem szükséges hozzá vallási háttér vagy előzetes ismeret. Az állomások a karácsony jól ismert történetét járják körül, és mindenkit szeretettel várunk, bárhonnan érkezik is.",
+          "Nem. Nem szükséges hozzá sem vallási, sem teológiai tudás. Az állomások a karácsony jól ismert történetét járják körül, és mindenkit szeretettel várunk, bárhonnan érkezik is. Ha most ismerkedsz a keresztény hittel, vagy egyszerűen kíváncsi vagy, válaszd a Felfedezőt: kifejezetten neked szól.",
       },
       {
         question: "Mennyibe kerül? Kell előre jelentkezni?",

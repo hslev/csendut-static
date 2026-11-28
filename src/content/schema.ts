@@ -16,6 +16,14 @@ export interface FaqItem {
   answer: string;
 }
 
+/** One Guide: a way to walk the Path, written for one spiritual temperament. */
+export interface Guide {
+  /** The temperament, as the Guide itself is titled. */
+  name: string;
+  /** Who it is for and how it accompanies the Visitor. */
+  text: string;
+}
+
 /** One Station of the Path: its title and a line on what the Visitor meets there. */
 export interface Station {
   title: string;
@@ -102,7 +110,18 @@ export interface SiteContent {
     /** Accessible name of the list of Stations. */
     stationsLabel: string;
   };
-  who: SectionBase & { paragraphs: string[] };
+  who: SectionBase & {
+    paragraphs: string[];
+    /** Leads in to the Guides: the same Stations for everyone, walked in one of three ways. */
+    guidesIntro: string;
+    /** Accessible name of the list of Guides. */
+    guidesLabel: string;
+    /**
+     * The three Guides, from the organizers' own texts. Describe only what each text really
+     * offers; a Guide without a text yet is described only by who it is for.
+     */
+    guides: Guide[];
+  };
   when: SectionBase & {
     intro: string;
     occasions: Occasion[];

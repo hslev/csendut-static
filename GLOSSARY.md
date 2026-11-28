@@ -16,6 +16,10 @@ _Avoid_: Stop, step, room
 The whole walk through all seven **Stations**, taking about one hour at the visitor's own pace. Hungarian: út.
 _Avoid_: Tour, route
 
+**Guide**:
+One of three ways to walk the **Path**, each written for a different spiritual temperament (lelki alkat): contemplative (szemlélődő), intellectual (intellektuális), or exploring (felfedező), for those getting to know the Christian faith. Every **Visitor** passes the same **Stations**; only the **Guide** they walk with differs. Hungarian: named by its temperament.
+_Avoid_: Path, track, route, version
+
 **Visitor**:
 A person who walks the **Path**, alone, as a pair or with family. Hungarian: látogató.
 _Avoid_: Audience, guest, spectator

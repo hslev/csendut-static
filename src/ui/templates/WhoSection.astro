@@ -15,5 +15,16 @@ const { who } = Astro.props.content;
   </div>
   <div class="body">
     {who.paragraphs.map((text) => <p class="reveal">{text}</p>)}
+    <p class="reveal">{who.guidesIntro}</p>
+    <ul class="guides" aria-label={who.guidesLabel}>
+      {
+        who.guides.map((guide) => (
+          <li class="guide reveal">
+            <h3 class="guide-name">{guide.name}</h3>
+            <p class="guide-text">{guide.text}</p>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
