@@ -79,6 +79,36 @@ body::after {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
+/*
+ * On a touch screen a long press or a slide would select text or open the system's copy menu,
+ * which fights the section menu and the swipes. Reading is unaffected; only selecting is off,
+ * except where a visitor may want to copy: the address, the contact and the privacy notice.
+ * With a mouse, selecting text stays as normal.
+ */
+.rail,
+.rail-backdrop {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (pointer: coarse) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .site-footer,
+  .venue-details,
+  .faq-contact,
+  .doc-page {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+}
+
 /* Text for assistive technology only. */
 .sr-only {
   position: absolute;
