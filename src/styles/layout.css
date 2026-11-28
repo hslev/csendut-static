@@ -879,6 +879,191 @@ section.closing h2 {
   font-size: 14px;
 }
 
+/* ---------- Privacy notice ---------- */
+
+/*
+ * A single reading column over the drifting dust. It scrolls normally: it has no snapping
+ * sections and no readability panel, since the dust is faint enough to read over.
+ */
+.doc-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+
+.doc-head {
+  position: relative;
+  padding: clamp(28px, 6vh, 64px) 0 48px;
+  text-align: center;
+}
+
+/* The fading gold rule with its diamond, as above the footer, closes the heading. */
+.doc-head::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(440px, 80%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--rule);
+}
+
+.doc-head::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  background: var(--accent-soft);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgb(var(--ember-rgb) / 0.7);
+}
+
+.doc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  margin-bottom: clamp(24px, 6vh, 56px);
+  color: var(--accent-soft);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+
+.doc-back .icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s var(--ease);
+}
+
+.doc-back:hover {
+  color: var(--accent-light);
+}
+
+.doc-back:hover .icon {
+  transform: translateX(-3px);
+}
+
+.doc-head h1 {
+  margin: 12px 0 20px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.1;
+  text-wrap: balance;
+  text-shadow: 0 0 28px rgb(var(--ember-rgb) / 0.25);
+}
+
+.doc-intro {
+  margin: 0 auto;
+  max-width: 34em;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+
+.doc-updated {
+  margin: 20px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+}
+
+.doc {
+  padding: 24px 0 48px;
+}
+
+.doc-section {
+  padding: 32px 0 8px;
+  scroll-margin-top: 24px;
+}
+
+section.doc-section h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(26px, 4vw, 32px);
+  line-height: 1.2;
+  color: var(--accent-soft);
+}
+
+.doc-section p {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.doc-section a {
+  color: var(--accent-soft);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Each point is marked by a small lit diamond, like the Stations. */
+.doc-list {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-list li {
+  position: relative;
+  padding: 0 0 10px 26px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.doc-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 4px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-soft);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgb(var(--ember-rgb) / 0.7);
+}
+
+/* Labelled facts: a gold label beside its value, on fine rules. */
+.doc-facts {
+  margin: 4px 0 18px;
+}
+
+.doc-facts > div {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-facts > div:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.doc-facts dt {
+  padding-top: 3px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.doc-facts dd {
+  margin: 0;
+  font-size: 17px;
+}
+
+.site-footer a[aria-current="page"] {
+  text-decoration: none;
+  color: var(--ink-dim);
+}
+
 /* ---------- Section rail ---------- */
 
 /*
@@ -1068,6 +1253,11 @@ html[data-nav="off"] .rail:not(:focus-within) {
     grid-template-columns: 1fr;
     gap: 12px;
     padding: 40px 0;
+  }
+
+  /* Facts stack: the label above its value. */
+  .doc-facts > div {
+    grid-template-columns: 1fr;
   }
 
   /* Phones keep the original hero spacing. */

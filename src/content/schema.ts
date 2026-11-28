@@ -40,6 +40,25 @@ export interface Venue {
   mapUrl: Text;
 }
 
+/** One labelled fact in the privacy notice, such as a name or an address. */
+export interface PolicyFact {
+  term: string;
+  value: Text;
+  /** Makes the value a link: `mailto:`, `tel:` or a web address. */
+  href?: string;
+}
+
+/** A paragraph, a bulleted list or a list of labelled facts. */
+export type PolicyBlock = { p: Text } | { list: string[] } | { facts: PolicyFact[] };
+
+/** One part of the privacy notice, with its own heading. */
+export interface PolicySection {
+  /** Anchor id. */
+  id: string;
+  title: string;
+  blocks: PolicyBlock[];
+}
+
 interface SectionBase {
   /** Anchor id and nav target. */
   id: string;
@@ -127,5 +146,23 @@ export interface SiteContent {
     /** Name and place line. */
     line: string;
     privacy: string;
+    /** Text of the footer link to the privacy notice. */
+    privacyLink: string;
+  };
+  /**
+   * The privacy notice on its own page (`PRIVACY_PATH`), as GDPR Art. 13 and the Hungarian Infotv.
+   * require. Describe only what the site really does; unknown facts stay `Todo`.
+   */
+  privacy: {
+    meta: { title: string; description: string };
+    eyebrow: string;
+    title: string;
+    intro: string;
+    /** YYYY-MM-DD. Shown after `updatedLabel`. Change it whenever the notice changes. */
+    updated: string;
+    updatedLabel: string;
+    /** Link back to the main page. */
+    backLabel: string;
+    sections: PolicySection[];
   };
 }

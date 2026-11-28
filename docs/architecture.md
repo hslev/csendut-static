@@ -39,6 +39,8 @@ All copy lives in `content/locales/<lang>.ts` and must satisfy `SiteContent`. To
 
 - Every section is one full-screen page. CSS scroll snapping (`base.css`) provides the baseline, and `app/section-pager.ts` makes one wheel gesture, swipe or key press move exactly one section. A section taller than the screen scrolls normally until its edge. The journey `progress` steps once per section, and the scene eases to each step.
 
+- The privacy notice (`pages/adatvedelem.astro`, path in `content/routes.ts`, copy in `content.privacy`) is linked from the footer. It is a plain reading page: `Document` with `backdrop="dust"` draws only the drifting dust on a 2D canvas (`scenes/dust`, started by `app/bootstrap-dust.ts`), so three.js is never loaded there. Keep the notice true to what the site does: if a request, a cookie or a third-party service is ever added, update the notice and its `updated` date first.
+
 - The venue map is an SVG drawn from OpenStreetMap data by `bun tools/build-venue-map.ts` into `src/ui/assets/venue-map.svg`, then inlined, so the page makes no map request. Re-run the script to refresh the data. The page must keep the OpenStreetMap credit.
 
 ## Commands

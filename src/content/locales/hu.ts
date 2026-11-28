@@ -1,5 +1,17 @@
 import type { SiteContent } from "../schema";
 
+/** The organizer's website: linked in the footer and in the privacy notice. */
+const ORGANIZER_URL = "https://www.kosziklagyulekezet.hu";
+
+/** The organizer as a legal entity, from its own details: the controller in the privacy notice. */
+const CONTROLLER = {
+  name: "Kőszikla Baptista Gyülekezet",
+  address: "2040 Budaörs, Liget u. 3/2.",
+  taxNumber: "18017764-1-13",
+  /** The congregation's address for any enquiry, including requests about personal data. */
+  email: "info@kosziklagyulekezet.hu",
+};
+
 export const hu: SiteContent = {
   lang: "hu",
   meta: {
@@ -127,7 +139,7 @@ export const hu: SiteContent = {
   organizer: {
     label: "Szervező",
     name: "Kőszikla Baptista Gyülekezet Budaörs",
-    url: "https://www.kosziklagyulekezet.hu",
+    url: ORGANIZER_URL,
     mission: "Isten szeretetének továbbadása őszinte emberi kapcsolatokon keresztül.",
     missionCredit: "a gyülekezet küldetése",
   },
@@ -192,5 +204,203 @@ export const hu: SiteContent = {
   footer: {
     line: "Csendút az Adventben · Budaörs, PostArt",
     privacy: "Ez az oldal nem használ sütiket, és nem követ téged.",
+    privacyLink: "Adatkezelési tájékoztató",
+  },
+  privacy: {
+    meta: {
+      title: "Adatkezelési tájékoztató · Csendút az Adventben",
+      description:
+        "Hogyan bánik a Csendút az Adventben oldala az adataiddal: nem használ sütiket, nem követ, és semmit nem gyűjt rólad.",
+    },
+    eyebrow: "Adatvédelem",
+    title: "Adatkezelési tájékoztató",
+    intro:
+      "Szeretnénk, ha az oldalunkon is ugyanolyan nyugodtan időzhetnél, mint a Csendúton. Ezért úgy készítettük el, hogy ne használjon sütiket, ne kövessen, és semmit ne gyűjtsön rólad. Itt leírjuk, pontosan mi történik, amikor megnyitod, és milyen jogaid vannak.",
+    updated: "2026-11-28",
+    updatedLabel: "Utoljára frissítve:",
+    backLabel: "Vissza a Csendúthoz",
+    sections: [
+      {
+        id: "roviden",
+        title: "Röviden",
+        blocks: [
+          {
+            list: [
+              "Nem használunk sütiket (cookie-kat), és semmit nem tárolunk a böngésződben.",
+              "Nincs látogatottságmérés, hirdetés vagy közösségimédia-gomb, és nem figyeljük, merre jársz az oldalon.",
+              "Nincs regisztráció és nincs űrlap: az oldal semmilyen adatot nem kér tőled.",
+              "A betűtípusokat, a képeket és a térképet is a saját tárhelyünkről töltjük be, így az oldal megnyitásakor más szolgáltató nem kap rólad adatot.",
+              "Nem hozunk rólad automatizált döntést, és nem készítünk rólad profilt.",
+              "Személyes adatot csak akkor kezelünk, ha e-mailt írsz nekünk, és csak arra, hogy válaszolhassunk.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "adatkezelo",
+        title: "Ki felel az adataidért?",
+        blocks: [
+          {
+            p: "Az oldalt a Csendút az Adventben szervezője üzemelteti. Az Európai Unió általános adatvédelmi rendelete (GDPR) szerint ő az adatkezelő, és ő a weboldal szolgáltatója is.",
+          },
+          {
+            facts: [
+              { term: "Név", value: CONTROLLER.name },
+              { term: "Székhely", value: CONTROLLER.address },
+              { term: "Adószám", value: CONTROLLER.taxNumber },
+              { term: "E-mail", value: CONTROLLER.email, href: `mailto:${CONTROLLER.email}` },
+              { term: "Honlap", value: "kosziklagyulekezet.hu", href: ORGANIZER_URL },
+            ],
+          },
+        ],
+      },
+      {
+        id: "sutik",
+        title: "Sütik és helyi tárolás",
+        blocks: [
+          {
+            p: "Az oldal nem helyez el sütit a készülékeden, nem használ helyi tárolót (például localStorage-t), és nem próbálja azonosítani a böngésződet.",
+          },
+          {
+            p: "A háttérben szálló fények a böngésződtől csak annyit kérdeznek meg, mekkora a képernyő, és kérted-e a mozgások csökkentését. Ezt kizárólag a megjelenítéshez használjuk: nem tároljuk, és nem küldjük el sehová.",
+          },
+          {
+            p: "Ezért nem kérünk tőled hozzájárulást, és nem jelenik meg sütisáv. Erre csak akkor volna szükség, ha az oldal a működéséhez nem feltétlenül szükséges adatot tárolna a készülékeden vagy olvasna ki onnan (az elektronikus hírközlésről szóló 2003. évi C. törvény 155. § (4) bekezdése).",
+          },
+        ],
+      },
+      {
+        id: "megnyitas",
+        title: "Amikor megnyitod az oldalt",
+        blocks: [
+          {
+            p: "Ahhoz, hogy az oldal megjelenjen, a böngésződ a tárhelyszolgáltatónk szerveréhez kapcsolódik, és ilyenkor – mint minden weboldal megnyitásakor – technikai adatokat küld: az IP-címedet, a megnyitás idejét, a kért oldal címét és a böngésződ típusát.",
+          },
+          {
+            p: "Az oldalt a GitHub Pages szolgáltatás tárolja. A GitHub saját tájékoztatása szerint a látogatók IP-címét biztonsági célból naplózza és tárolja, és ezeket a naplókat a saját adatvédelmi nyilatkozata szerint kezeli. Azért választottuk ezt a tárhelyet, hogy az oldal biztonságosan és megbízhatóan elérhető legyen; ennek jogalapja a jogos érdekünk (GDPR 6. cikk (1) bekezdés f) pont). Mi a naplókhoz nem férünk hozzá, és nem készítünk belőlük statisztikát.",
+          },
+          {
+            p: "A GitHub az adatokat az Amerikai Egyesült Államokban is tárolhatja. A GitHub tanúsította, hogy megfelel az EU–USA adatvédelmi keretrendszer elveinek, így az adatok továbbítása az Európai Bizottság megfelelőségi határozatán alapul (GDPR 45. cikk).",
+          },
+          {
+            facts: [
+              { term: "Tárhelyszolgáltató", value: "GitHub, Inc. (GitHub Pages)" },
+              {
+                term: "Címe",
+                value:
+                  "88 Colin P. Kelly Jr. St., San Francisco, CA 94107, Amerikai Egyesült Államok",
+              },
+              {
+                term: "Elérhetősége",
+                value: "privacy@github.com",
+                href: "mailto:privacy@github.com",
+              },
+              {
+                term: "A naplók megőrzése",
+                value:
+                  "A GitHub nem ad meg pontos időtartamot: adatvédelmi nyilatkozata szerint addig őrzi az adatokat, ameddig a céljuk megkívánja.",
+              },
+              {
+                term: "Adatvédelmi nyilatkozata",
+                value: "docs.github.com",
+                href: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "level",
+        title: "Ha írsz nekünk",
+        blocks: [
+          {
+            p: "Ha e-mailben megkeresel minket, a neved, az e-mail-címed és a leveled tartalma eljut hozzánk. Ezeket csak arra használjuk, hogy válaszoljunk neked, és senkinek nem adjuk tovább.",
+          },
+          {
+            p: "Ennek jogalapja a jogos érdekünk, hogy válaszolhassunk annak, aki hozzánk fordul (GDPR 6. cikk (1) bekezdés f) pont). A leveleket az e-mail-szolgáltatónk szerverei tárolják, aki adatfeldolgozóként jár el. Kérjük, csak annyit írj meg magadról, amennyi a válaszhoz szükséges.",
+          },
+          {
+            facts: [
+              {
+                term: "Megőrzés",
+                value:
+                  "A Csendúttal kapcsolatos leveleket 2027. január 31-ig őrizzük meg, utána töröljük őket.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "hivatkozasok",
+        title: "Naptárfájlok és külső hivatkozások",
+        blocks: [
+          {
+            p: "A naptárfájlok (.ics) előre elkészítve várnak a tárhelyen. Letöltésükkor nem jut hozzánk semmilyen adat, csak a fent leírt technikai adatok a tárhelyszolgáltatóhoz.",
+          },
+          {
+            p: "Az oldalon a Google Térképre, az OpenStreetMap oldalára és a szervező gyülekezet honlapjára mutató hivatkozások is vannak. Ezek csak akkor nyílnak meg, ha rájuk kattintasz, és onnantól az adott oldal saját adatkezelési szabályai érvényesek.",
+          },
+        ],
+      },
+      {
+        id: "jogaid",
+        title: "A jogaid",
+        blocks: [
+          { p: "Bármikor kérheted tőlünk:" },
+          {
+            list: [
+              "hogy tájékoztassunk, kezelünk-e rólad személyes adatot, és ha igen, milyet és miért (hozzáférés, GDPR 15. cikk);",
+              "a pontatlan adataid helyesbítését (16. cikk);",
+              "az adataid törlését (17. cikk);",
+              "az adatkezelés korlátozását (18. cikk).",
+            ],
+          },
+          {
+            p: "Tiltakozhatsz is a jogos érdeken alapuló adatkezelés ellen (21. cikk). Kérésedet írd meg a fenti e-mail-címre. Díjmentesen, legkésőbb egy hónapon belül válaszolunk.",
+          },
+        ],
+      },
+      {
+        id: "panasz",
+        title: "Ha panaszod van",
+        blocks: [
+          {
+            p: "Ha úgy érzed, hogy nem bántunk jól az adataiddal, kérjük, először írj nekünk – szeretnénk rendbe tenni. Panaszt tehetsz az adatvédelmi hatóságnál is:",
+          },
+          {
+            facts: [
+              {
+                term: "Hatóság",
+                value: "Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)",
+              },
+              { term: "Cím", value: "1055 Budapest, Falk Miksa utca 9–11." },
+              { term: "Levélcím", value: "1363 Budapest, Pf. 9." },
+              { term: "Telefon", value: "+36 1 391 1400", href: "tel:+3613911400" },
+              {
+                term: "E-mail",
+                value: "ugyfelszolgalat@naih.hu",
+                href: "mailto:ugyfelszolgalat@naih.hu",
+              },
+              { term: "Honlap", value: "naih.hu", href: "https://naih.hu" },
+            ],
+          },
+          {
+            p: "Bírósághoz is fordulhatsz. A pert választásod szerint a lakóhelyed vagy a tartózkodási helyed szerinti törvényszék előtt is megindíthatod.",
+          },
+        ],
+      },
+      {
+        id: "valtozas",
+        title: "Ha változik ez a tájékoztató",
+        blocks: [
+          {
+            p: "Ha az oldal működése változik, például új szolgáltatást kapcsolunk be, ezt a tájékoztatót még a változás előtt frissítjük. Az érvényes változat mindig itt olvasható, a frissítés dátumával.",
+          },
+          {
+            p: "A tájékoztató az Európai Unió általános adatvédelmi rendelete (2016/679/EU, GDPR), az információs önrendelkezési jogról és az információszabadságról szóló 2011. évi CXII. törvény (Infotv.), az elektronikus kereskedelmi szolgáltatásokról szóló 2001. évi CVIII. törvény és az elektronikus hírközlésről szóló 2003. évi C. törvény alapján készült.",
+          },
+        ],
+      },
+    ],
   },
 };

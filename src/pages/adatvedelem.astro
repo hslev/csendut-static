@@ -1,0 +1,9 @@
+---
+import { getContent } from "@content/index";
+import PrivacyPage from "@ui/templates/PrivacyPage.astro";
+
+// Served at PRIVACY_PATH (src/content/routes.ts).
+const content = getContent("hu");
+---
+
+<PrivacyPage content={content} />

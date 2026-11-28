@@ -1,0 +1,80 @@
+---
+import type { SiteContent } from "@content/index";
+import { formatLongDate, HOME_PATH } from "@content/index";
+import Copy from "./Copy.astro";
+import Document from "./Document.astro";
+import Icon from "./Icon.astro";
+import SiteFooter from "./SiteFooter.astro";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { content } = Astro.props;
+const { privacy } = content;
+---
+
+<!-- The privacy notice: one quiet reading page over the drifting dust, without the 3D scene. -->
+<Document
+  lang={content.lang}
+  title={privacy.meta.title}
+  description={privacy.meta.description}
+  imageAlt={content.meta.imageAlt}
+  backdrop="dust"
+>
+  <div class="doc-page">
+    <header class="doc-head">
+      <a class="doc-back" href={HOME_PATH}>
+        <Icon name="arrowLeft" />
+        {privacy.backLabel}
+      </a>
+      <div class="eyebrow">{privacy.eyebrow}</div>
+      <h1>{privacy.title}</h1>
+      <p class="doc-intro">{privacy.intro}</p>
+      <p class="doc-updated">
+        {privacy.updatedLabel}{" "}
+        <time datetime={privacy.updated}>{formatLongDate(privacy.updated, content.lang)}</time>
+      </p>
+    </header>
+    <main class="doc">
+      {
+        privacy.sections.map((section) => (
+          <section class="doc-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+            <h2 id={`${section.id}-title`}>{section.title}</h2>
+            {section.blocks.map((block) =>
+              "p" in block ? (
+                <p>
+                  <Copy value={block.p} />
+                </p>
+              ) : "list" in block ? (
+                <ul class="doc-list">
+                  {block.list.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <dl class="doc-facts">
+                  {block.facts.map((fact) => (
+                    <div>
+                      <dt>{fact.term}</dt>
+                      <dd>
+                        {fact.href ? (
+                          <a href={fact.href} rel={fact.href.startsWith("http") ? "noopener" : undefined}>
+                            <Copy value={fact.value} />
+                          </a>
+                        ) : (
+                          <Copy value={fact.value} />
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ),
+            )}
+          </section>
+        ))
+      }
+    </main>
+    <SiteFooter content={content} onPrivacyPage />
+  </div>
+</Document>

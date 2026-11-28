@@ -36,8 +36,12 @@ button:focus-visible {
   border-radius: 4px;
 }
 
-/* The 3D scene sits behind the page. Hidden entirely when WebGL is unavailable. */
-#stage {
+/*
+ * The 3D scene, or on quiet pages only the drifting dust, sits behind the page. Hidden entirely
+ * when it cannot be drawn.
+ */
+#stage,
+#dust {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -46,7 +50,8 @@ button:focus-visible {
   pointer-events: none;
 }
 
-html:not([data-scene="on"]) #stage {
+html:not([data-scene="on"]) #stage,
+html:not([data-scene="on"]) #dust {
   display: none;
 }
 

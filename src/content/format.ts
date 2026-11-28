@@ -24,6 +24,10 @@ export function formatDate(iso: string, lang: string): FormattedDate {
   };
 }
 
+/** A full date, e.g. "2026. november 28." for `hu`. */
+export const formatLongDate = (iso: string, lang: string): string =>
+  new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(parse(iso));
+
 /** "16:00–22:30" (en dash, no spaces). */
 export const formatTimeRange = (from: string, to: string): string => `${from}–${to}`;
 

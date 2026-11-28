@@ -1,13 +1,16 @@
 ---
 import type { SiteContent } from "@content/index";
-import { isTodo } from "@content/index";
+import { isTodo, PRIVACY_PATH } from "@content/index";
 import Copy from "./Copy.astro";
 
 interface Props {
   content: SiteContent;
+  /** True on the privacy notice itself, so its own link is marked as the current page. */
+  onPrivacyPage?: boolean;
 }
 
-const { footer, organizer, contact, when } = Astro.props.content;
+const { content, onPrivacyPage = false } = Astro.props;
+const { footer, organizer, contact, when } = content;
 const { venue } = when;
 const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
 ---
@@ -36,6 +39,9 @@ const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
   <p class="contact">
     {contact.label}: {contact.name}{" · "}<a href={`mailto:${contact.email}`}>{contact.email}</a>
   </p>
-  <p class="privacy">{footer.privacy}</p>
+  <p class="privacy">
+    {footer.privacy}{" "}
+    <a href={PRIVACY_PATH} aria-current={onPrivacyPage ? "page" : undefined}>{footer.privacyLink}</a>
+  </p>
   </div>
 </footer>
