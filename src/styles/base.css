@@ -18,6 +18,14 @@ html {
     radial-gradient(ellipse 70% 45% at 50% 100%, rgb(var(--ember-rgb) / 0.14), transparent 70%),
     linear-gradient(180deg, var(--ground) 0%, var(--ground-deep) 100%);
   background-attachment: fixed;
+  /* The page still scrolls, snaps and shows its place in the section menu; only the bar is hidden. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 body {
