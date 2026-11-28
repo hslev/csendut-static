@@ -19,8 +19,8 @@ const { when, labels, lang } = content;
     <VenueMap venue={when.venue} labels={labels} />
   </div>
   <div>
-    <p class="body reveal late">{when.intro}</p>
-    <ul class="occasions reveal late">
+    <p class="body reveal">{when.intro}</p>
+    <ul class="occasions reveal">
       {
         when.occasions.map((occasion) => {
           const date = formatDate(occasion.date, lang);
@@ -47,6 +47,6 @@ const { when, labels, lang } = content;
         })
       }
     </ul>
-    <p class="entry reveal late">{when.entry}</p>
+    <p class="entry reveal">{when.entry}</p>
   </div>
 </section>

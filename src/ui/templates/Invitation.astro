@@ -14,6 +14,6 @@ const { invitation } = Astro.props.content;
     <h2 class="reveal" id="invitation-title">{invitation.headline}</h2>
   </div>
   <div class="body">
-    {invitation.paragraphs.map((text) => <p class="reveal late">{text}</p>)}
+    {invitation.paragraphs.map((text) => <p class="reveal">{text}</p>)}
   </div>
 </section>

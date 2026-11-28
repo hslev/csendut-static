@@ -10,5 +10,5 @@ const { closing } = Astro.props.content;
 
 <section class="closing" id={closing.id} aria-labelledby="closing-title">
   <h2 class="reveal" id="closing-title">{closing.headline}</h2>
-  {closing.paragraphs.map((text) => <p class="reveal late">{text}</p>)}
+  {closing.paragraphs.map((text) => <p class="reveal">{text}</p>)}
 </section>

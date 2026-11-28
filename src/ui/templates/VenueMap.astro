@@ -20,14 +20,14 @@ const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
   Venue that fades into the page. Decorative: the address and the link below are the real
   information.
 -->
-<div class="venue-spot reveal late" aria-hidden="true">
+<div class="venue-spot reveal" aria-hidden="true">
   <div class="venue-spot-map"><Fragment set:html={mapSvg} /></div>
   <div class="venue-marker">
     <span class="venue-marker-label">{venue.name}</span>
     <span class="venue-pin"></span>
   </div>
 </div>
-<div class="venue-details reveal late">
+<div class="venue-details reveal">
   <p class="venue-address"><Copy value={venue.address} /></p>
   <p class="venue-links">
     {

@@ -256,51 +256,80 @@ section.unit h2 {
   color: var(--accent-soft);
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 20px;
-}
-
-.fact {
+/*
+ * The Path: seven Stations along one fine gold line, each marked by a diamond like the band's and
+ * the rail's.
+ */
+.stations {
+  grid-column: 1 / -1;
   position: relative;
-  padding-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* A rule that starts at a small diamond and fades out, like the band's. */
-.fact::before {
+/* The line runs from the first diamond to the last and fades out past them. */
+.stations::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 4px;
-  right: 0;
+  top: 6px;
+  left: -24px;
+  right: -24px;
   height: 1px;
-  background: linear-gradient(90deg, var(--accent), transparent);
+  background: var(--rule);
 }
 
-.fact::after {
-  content: "";
+.station {
+  position: relative;
+  padding: 30px 8px 0;
+  text-align: center;
+}
+
+.station-mark {
   position: absolute;
-  top: -2.5px;
-  left: 0;
-  width: 6px;
-  height: 6px;
+  top: 2px;
+  left: calc(50% - 4.5px);
+  width: 9px;
+  height: 9px;
   background: var(--accent-soft);
   transform: rotate(45deg);
-  box-shadow: 0 0 8px rgb(var(--ember-rgb) / 0.6);
+  box-shadow: 0 0 12px rgb(var(--ember-rgb) / 0.75);
 }
 
-.fact b {
-  display: block;
+/* The first and last Stations are the same manger: their diamonds are a little larger. */
+.station:first-child .station-mark,
+.station:last-child .station-mark {
+  background: var(--accent-light);
+  transform: rotate(45deg) scale(1.3);
+}
+
+.station h3 {
+  margin: 0 0 6px;
   font-family: var(--font-display);
+  font-style: italic;
   font-weight: 500;
-  font-size: 38px;
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--accent-light);
+  text-wrap: balance;
+}
+
+.station-number {
+  display: block;
+  margin-bottom: 4px;
+  font-style: normal;
+  font-size: 15px;
   color: var(--accent);
 }
 
-.fact span {
-  font-size: 15px;
+.station p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--ink-dim);
+  text-wrap: pretty;
 }
 
 .occasions {
@@ -834,23 +863,25 @@ html[data-nav="off"] .rail:not(:focus-within) {
 /* ---------- Reveals ---------- */
 
 /*
- * Headings rise and fade in, paragraphs follow. Only transform and opacity change, so nothing
- * shifts. Without the script (no data-reveal) or with reduced motion, everything is visible.
+ * A section's blocks rise and fade in once it reaches the middle of the screen, always in reading
+ * order (label, title, text, then the Stations one by one), whichever way the visitor scrolled in.
+ * Only transform and opacity change, so nothing shifts. Without the script (no data-reveal) or
+ * with reduced motion, everything is visible.
  */
 @media (prefers-reduced-motion: no-preference) {
   html[data-reveal="on"] .reveal {
     transition:
       opacity 0.9s var(--ease),
       transform 0.9s var(--ease);
+    transition-delay: calc(var(--order, 0) * 0.12s);
   }
 
-  html[data-reveal="on"] .reveal.late {
-    transition-delay: 0.14s;
-  }
-
-  html[data-reveal="on"] .reveal:not(.is-in) {
+  /* Leaving a section, its blocks fade out together and quickly. */
+  html[data-reveal="on"] section:not(.is-in) .reveal {
     opacity: 0;
     transform: translateY(16px);
+    transition-duration: 0.45s;
+    transition-delay: 0s;
   }
 }
 /* ---------- Responsive ---------- */
@@ -902,6 +933,54 @@ html[data-nav="off"] .rail:not(:focus-within) {
     padding-left: 0;
     border-left: 0;
     text-align: center;
+  }
+
+  /* Phones: the line runs down the page, the Stations beside it. */
+  .stations {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-left: 30px;
+  }
+
+  .stations::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    left: 4px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgb(219 166 101 / 0.65) 8%,
+      rgb(219 166 101 / 0.65) 92%,
+      transparent
+    );
+  }
+
+  .station {
+    padding: 0;
+    text-align: left;
+  }
+
+  .station-mark {
+    top: 7px;
+    left: -30px;
+  }
+
+  .station h3 {
+    font-size: 21px;
+  }
+
+  .station-number {
+    display: inline;
+  }
+
+  .station p {
+    font-size: 15px;
   }
 
   /* Keep the text clear of the rail dots. */

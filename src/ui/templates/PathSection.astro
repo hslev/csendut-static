@@ -8,22 +8,26 @@ interface Props {
 const { path } = Astro.props.content;
 ---
 
-<section class="unit" id={path.id} aria-labelledby={`${path.id}-title`}>
+<section class="unit path" id={path.id} aria-labelledby={`${path.id}-title`}>
   <div>
     <div class="eyebrow reveal">{path.eyebrow}</div>
     <h2 class="reveal" id={`${path.id}-title`}>{path.title}</h2>
   </div>
   <div class="body">
-    {path.paragraphs.map((text) => <p class="reveal late">{text}</p>)}
-    <div class="facts reveal late">
-      {
-        path.facts.map((fact) => (
-          <div class="fact">
-            <b>{fact.value}</b>
-            <span>{fact.label}</span>
-          </div>
-        ))
-      }
-    </div>
+    {path.paragraphs.map((text) => <p class="reveal">{text}</p>)}
   </div>
+  <!-- The seven Stations along one gold line. On phones the line runs down the page. -->
+  <ol class="stations" aria-label={path.stationsLabel}>
+    {
+      path.stations.map((station, index) => (
+        <li class="station reveal">
+          <span class="station-mark" aria-hidden="true" />
+          <h3>
+            <span class="station-number">{index + 1}.</span> {station.title}
+          </h3>
+          <p>{station.text}</p>
+        </li>
+      ))
+    }
+  </ol>
 </section>

@@ -76,22 +76,32 @@ const structuredData = buildStructuredData(content, { url: canonical, image, log
       <slot />
     </div>
     <!--
-      Reveals: marked on before first paint so nothing flashes. Without this script, or with reduced
-      motion (handled in CSS), every block is simply visible.
+      Reveals: marked on before first paint so nothing flashes. A section reveals as one, in reading
+      order, once it crosses the middle of the screen, and hides again on leaving it. Without this
+      script, or with reduced motion (handled in CSS), every block is simply visible.
     -->
     <script is:inline>
       (() => {
         if (!("IntersectionObserver" in window)) return;
-        const blocks = document.querySelectorAll(".reveal");
+        const sections = new Set();
+        for (const block of document.querySelectorAll(".reveal")) {
+          const section = block.closest("section");
+          if (section) sections.add(section);
+        }
+        // Each block's place in its section sets its delay, so blocks appear in reading order.
+        for (const section of sections) {
+          section.querySelectorAll(".reveal").forEach((block, order) => {
+            block.style.setProperty("--order", String(order));
+          });
+        }
         document.documentElement.dataset.reveal = "on";
         const observer = new IntersectionObserver(
           (entries) => {
-            // Blocks fade in on arriving at a section and out again on leaving it.
             for (const entry of entries) entry.target.classList.toggle("is-in", entry.isIntersecting);
           },
-          { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+          { rootMargin: "-40% 0px -40% 0px" },
         );
-        for (const block of blocks) observer.observe(block);
+        for (const section of sections) observer.observe(section);
       })();
     </script>
     <script>

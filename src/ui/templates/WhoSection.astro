@@ -14,7 +14,7 @@ const { who } = Astro.props.content;
     <h2 class="reveal" id={`${who.id}-title`}>{who.title}</h2>
   </div>
   <div class="body">
-    {who.highlights.map((text) => <p class="highlight reveal late">{text}</p>)}
-    {who.paragraphs.map((text) => <p class="reveal late">{text}</p>)}
+    {who.highlights.map((text) => <p class="highlight reveal">{text}</p>)}
+    {who.paragraphs.map((text) => <p class="reveal">{text}</p>)}
   </div>
 </section>

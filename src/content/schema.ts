@@ -10,9 +10,10 @@ export interface NavItem {
   label: string;
 }
 
-export interface Fact {
-  value: string;
-  label: string;
+/** One Station of the Path: its title and a line on what the Visitor meets there. */
+export interface Station {
+  title: string;
+  text: string;
 }
 
 /** One visiting slot. Dates are ISO so weekday and month names are generated, never typed. */
@@ -70,7 +71,13 @@ export interface SiteContent {
   };
   invitation: { id: string; eyebrow: string; headline: string; paragraphs: string[] };
   pause: SectionBase & { paragraphs: string[]; highlight: string; note: string };
-  path: SectionBase & { paragraphs: string[]; facts: Fact[] };
+  path: SectionBase & {
+    paragraphs: string[];
+    /** The seven Stations in walking order, from the organizers' own guide. */
+    stations: Station[];
+    /** Accessible name of the Station strip, which scrolls sideways on phones. */
+    stationsLabel: string;
+  };
   who: SectionBase & { highlights: string[]; paragraphs: string[] };
   when: SectionBase & {
     intro: string;

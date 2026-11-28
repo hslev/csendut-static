@@ -63,10 +63,36 @@ export const hu: SiteContent = {
     paragraphs: [
       "A Csendút egy végigjárható, hét állomásból álló adventi élmény. Minden állomás egy-egy gondolatot, kérdést vagy felismerést kínál. Lehet olvasni, figyelni, elidőzni, továbbindulni.",
     ],
-    facts: [
-      { value: "7", label: "állomás" },
-      { value: "≈ 1 óra", label: "az út teljes ideje" },
-      { value: "0", label: "előadás, színpad vagy közönség" },
+    stationsLabel: "A hét állomás",
+    stations: [
+      {
+        title: "Kit látsz?",
+        text: "Egy kővályú, benne egy bepólyált gyermek. Szalma, tompa fény, csend. Csak figyeld.",
+      },
+      {
+        title: "Betlehem",
+        text: "A bárányok legelője. Ülj le a báránybőrre, és képzeld el a pásztorok éjszakáját.",
+      },
+      {
+        title: "Jordánnál",
+        text: "„Íme az Isten Báránya!” Állj a pap helyére, akinek ki kell mondania a végső szót.",
+      },
+      {
+        title: "Nagyhét eseményei",
+        text: "A bevonulás, a kert csendje és a tenyér, amely átadja a terhet.",
+      },
+      {
+        title: "Jézus és Barabás",
+        text: "Két név, két „fiú”, egy választás. Figyeld meg, mi ragad meg benned.",
+      },
+      {
+        title: "A kereszt",
+        text: "A páskabárány ősi mintázata a Golgota csendjében.",
+      },
+      {
+        title: "Betlehem jászol",
+        text: "Ugyanaz a jászol. A történet ugyanaz – de te már nem vagy ugyanaz.",
+      },
     ],
   },
   who: {
