@@ -3,7 +3,6 @@ import type { SiteContent } from "@content/index";
 import { isTodo } from "@content/index";
 import mapSvg from "../assets/venue-map.svg?raw";
 import Copy from "./Copy.astro";
-import Icon from "./Icon.astro";
 
 interface Props {
   venue: SiteContent["when"]["venue"];
@@ -17,29 +16,31 @@ const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
 <!--
   The illustrated map, drawn from OpenStreetMap data at build time (tools/build-venue-map.ts) and
   inlined, so it makes no request to a map service. It is shown as a soft spotlight around the
-  Venue that fades into the page. Decorative: the address and the link below are the real
-  information.
+  Venue that fades into the page. The drawing is decorative. The Venue's pin is the way to the
+  map: one link, named for screen readers, with press feedback on touch (the empty `ontouchstart`
+  makes iOS apply :active).
 -->
-<div class="venue-spot reveal" aria-hidden="true">
-  <div class="venue-spot-map"><Fragment set:html={mapSvg} /></div>
-  <div class="venue-marker">
-    <span class="venue-marker-label">{venue.name}</span>
-    <span class="venue-pin"></span>
-  </div>
+<div class="venue-spot reveal">
+  <div class="venue-spot-map" aria-hidden="true"><Fragment set:html={mapSvg} /></div>
+  {
+    mapUrl ? (
+      <a class="venue-marker" href={mapUrl} rel="noopener" ontouchstart="">
+        <span class="venue-marker-label">{venue.name}</span>
+        <span class="venue-pin" aria-hidden="true" />
+        <span class="sr-only"> – {labels.openMap}</span>
+      </a>
+    ) : (
+      <div class="venue-marker" aria-hidden="true">
+        <span class="venue-marker-label">{venue.name}</span>
+        <span class="venue-pin" />
+      </div>
+    )
+  }
 </div>
 <div class="venue-details reveal">
   <p class="venue-address"><Copy value={venue.address} /></p>
   <p class="venue-links">
-    {
-      mapUrl ? (
-        <a href={mapUrl} rel="noopener">
-          <Icon name="mapPin" />
-          {labels.openMap}
-        </a>
-      ) : (
-        <Copy value={venue.mapUrl} />
-      )
-    }
+    {mapUrl ? null : <Copy value={venue.mapUrl} />}
     <a class="map-credit" href="https://www.openstreetmap.org/copyright" rel="noopener">
       {labels.mapCredit}
     </a>

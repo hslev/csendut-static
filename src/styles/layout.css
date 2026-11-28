@@ -691,8 +691,13 @@ section.unit h2 {
   fill: var(--accent-soft);
 }
 
-/* The Venue: a glowing diamond with a slow ring of light, and its name above it. */
+/*
+ * The Venue: a glowing diamond with a slow ring of light, and its name above it. It is a link to
+ * the map. The padding is the touch target (the pin alone is 13px), and the transform cancels it,
+ * so the pin sits exactly where it did.
+ */
 .venue-marker {
+  --reach: 16px;
   position: absolute;
   z-index: 1;
   left: 50%;
@@ -701,7 +706,10 @@ section.unit h2 {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  transform: translate(-50%, calc(-100% + 8px));
+  padding: var(--reach) calc(var(--reach) + 6px);
+  text-decoration: none;
+  cursor: pointer;
+  transform: translate(-50%, calc(-100% + 8px + var(--reach)));
 }
 
 .venue-marker-label {
@@ -716,6 +724,14 @@ section.unit h2 {
     0 1px 10px rgb(var(--shadow-rgb) / 0.95);
 }
 
+.venue-marker-label,
+.venue-pin {
+  transition:
+    transform 0.4s var(--ease),
+    text-shadow 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
 .venue-pin {
   position: relative;
   width: 13px;
@@ -723,6 +739,45 @@ section.unit h2 {
   background: var(--accent-light);
   transform: rotate(45deg);
   box-shadow: 0 0 18px rgb(var(--ember-rgb) / 0.95);
+}
+
+/* Pointing at it or tabbing to it: the pin swells and the name lifts and glows. */
+.venue-marker:focus-visible .venue-pin {
+  transform: rotate(45deg) scale(1.35);
+  box-shadow: 0 0 26px rgb(var(--ember-rgb));
+}
+
+.venue-marker:focus-visible .venue-marker-label {
+  transform: translateY(-3px);
+  text-shadow:
+    0 0 26px rgb(var(--ember-rgb) / 0.95),
+    0 1px 10px rgb(var(--shadow-rgb) / 0.95);
+}
+
+@media (hover: hover) {
+  .venue-marker:hover .venue-pin {
+    transform: rotate(45deg) scale(1.35);
+    box-shadow: 0 0 26px rgb(var(--ember-rgb));
+  }
+
+  .venue-marker:hover .venue-marker-label {
+    transform: translateY(-3px);
+    text-shadow:
+      0 0 26px rgb(var(--ember-rgb) / 0.95),
+      0 1px 10px rgb(var(--shadow-rgb) / 0.95);
+  }
+}
+
+/* Pressed, by mouse or finger: it sinks back a little, so the press is felt before the map opens. */
+.venue-marker:active .venue-pin {
+  transform: rotate(45deg) scale(0.88);
+  box-shadow: 0 0 12px rgb(var(--ember-rgb) / 0.8);
+  transition-duration: 0.1s;
+}
+
+.venue-marker:active .venue-marker-label {
+  transform: translateY(1px);
+  transition-duration: 0.1s;
 }
 
 .venue-pin::after {
@@ -776,11 +831,6 @@ section.unit h2 {
   min-height: var(--tap);
   color: var(--accent-soft);
   text-underline-offset: 4px;
-}
-
-.venue-links .icon {
-  width: 16px;
-  height: 16px;
 }
 
 .venue-links .map-credit {
