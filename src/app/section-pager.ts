@@ -10,6 +10,8 @@ const MIN_SWIPE_TALL = 56;
 const EDGE = 2;
 
 const INTERACTIVE = "a, button, input, select, textarea, summary, [contenteditable]";
+/** Touches that begin on such an element (the section menu) are its own, never a page swipe. */
+const IGNORE_TOUCH = "[data-pager-ignore]";
 
 /**
  * Makes the sections pages: one wheel turn, swipe or key press moves to the next or previous
@@ -39,6 +41,7 @@ export function startSectionPager(sectionIds: string[]): () => void {
   let touchStartY = 0;
   /** Whether the section was already at its top or bottom edge when the touch began. */
   let touchEdge = { up: false, down: false };
+  let touchIgnored = false;
 
   const current = (list: HTMLElement[]): number => {
     let index = 0;
@@ -113,6 +116,8 @@ export function startSectionPager(sectionIds: string[]): () => void {
   };
 
   const onTouchStart = (event: TouchEvent): void => {
+    touchIgnored = event.target instanceof Element && event.target.closest(IGNORE_TOUCH) !== null;
+    if (touchIgnored) return;
     touchStartY = event.touches[0]?.clientY ?? 0;
     const list = pages();
     const page = list[current(list)];
@@ -125,7 +130,7 @@ export function startSectionPager(sectionIds: string[]): () => void {
   /** Pages that fit the screen do not drag along with the finger: the swipe moves a whole page. */
   const onTouchMove = (event: TouchEvent): void => {
     const touch = event.touches[0];
-    if (!event.cancelable || !touch) return;
+    if (touchIgnored || !event.cancelable || !touch) return;
     const direction = touchStartY - touch.clientY > 0 ? 1 : -1;
     const list = pages();
     const page = list[current(list)];
@@ -136,7 +141,7 @@ export function startSectionPager(sectionIds: string[]): () => void {
 
   const onTouchEnd = (event: TouchEvent): void => {
     const touch = event.changedTouches[0];
-    if (!touch) return;
+    if (touchIgnored || !touch) return;
     const delta = touchStartY - touch.clientY;
     if (Math.abs(delta) < MIN_SWIPE || performance.now() < lockedUntil) return;
     const direction = delta > 0 ? 1 : -1;
