@@ -1186,12 +1186,23 @@ html[data-nav="off"] .rail:not(:focus-within) {
   box-shadow: 0 0 10px rgb(var(--ember-rgb) / 0.8);
 }
 
-.rail a:hover .dot,
 .rail a:focus-visible .dot,
 .rail a.pressed .dot {
   background: var(--accent-light);
   transform: rotate(45deg) scale(1.7);
   box-shadow: 0 0 12px rgb(var(--ember-rgb) / 0.9);
+}
+
+/*
+ * Hover only where there is a real pointer. A phone keeps the last tapped link in :hover after the
+ * finger lifts, which would leave its title on screen once the menu has closed.
+ */
+@media (hover: hover) {
+  .rail a:hover .dot {
+    background: var(--accent-light);
+    transform: rotate(45deg) scale(1.7);
+    box-shadow: 0 0 12px rgb(var(--ember-rgb) / 0.9);
+  }
 }
 
 /*
@@ -1232,7 +1243,6 @@ html[data-nav="off"] .rail:not(:focus-within) {
   background: linear-gradient(90deg, transparent, var(--accent));
 }
 
-.rail a:hover .label,
 .rail a:focus-visible .label {
   opacity: 1;
   transform: translate(0, -50%);
@@ -1241,12 +1251,18 @@ html[data-nav="off"] .rail:not(:focus-within) {
   cursor: pointer;
 }
 
-/* Pointing at the title itself keeps it lit, so it can be reached from the diamond. */
-.rail a:hover .label {
-  color: var(--accent-light);
-  text-shadow:
-    0 0 20px rgb(var(--ember-rgb) / 0.8),
-    0 1px 10px rgb(var(--shadow-rgb) / 0.9);
+@media (hover: hover) {
+  .rail a:hover .label {
+    opacity: 1;
+    transform: translate(0, -50%);
+    pointer-events: auto;
+    cursor: pointer;
+    /* Pointing at the title itself keeps it lit, so it can be reached from the diamond. */
+    color: var(--accent-light);
+    text-shadow:
+      0 0 20px rgb(var(--ember-rgb) / 0.8),
+      0 1px 10px rgb(var(--shadow-rgb) / 0.9);
+  }
 }
 
 .rail a[aria-current="true"] .label {
