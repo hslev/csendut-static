@@ -54,7 +54,7 @@ export const hu: SiteContent = {
     headline: "Mi lenne, ha idén adventben nem sietnél tovább?",
     paragraphs: [
       "Ha megállnál egy kicsit. Ha egy órára kiléphetnél a teendők, a listák és az ünnepi készülődés forgatagából. Ha lenne egy órád, ami tényleg csak a tiéd.",
-      "A Csendút az Adventben egy csendes séta hét állomáson át, amely végigvezet a karácsony történetén. Talán úgy, ahogy még sosem láttad.",
+      "A Csendút az Adventben egy csendes séta hét állomáson át, amely végigvezet a karácsony történetén, és azon is túl: azon, ami a jászol után következett. Talán úgy, ahogy még sosem láttad.",
       "Nem nézőként érkezel. Az installációk között te magad léphetsz be a történet egy-egy pillanatába: leülhetsz, körülnézhetsz, elidőzhetsz benne.",
       "Nincs színpad, nincs előadás, és nincs közönség sem. Nem kell megfelelned senkinek, és nem kell sietned. Jöhetsz egyedül, kettesben vagy a családdal. Mindenki a saját tempójában halad.",
     ],
@@ -87,11 +87,11 @@ export const hu: SiteContent = {
       },
       {
         title: "Jordánnál",
-        text: "„Íme az Isten Báránya!” Állj a pap helyére, akinek ki kell mondania a végső szót.",
+        text: "Egy ember a folyóparton így mutat Jézusra: „Íme az Isten Báránya!” Állj a pap helyére, akinek ki kell mondania a végső szót.",
       },
       {
         title: "Nagyhét eseményei",
-        text: "A bevonulás, a kert csendje és a tenyér, amely átadja a terhet.",
+        text: "Jézus utolsó hete Jeruzsálemben: az ünnepélyes bevonulás, a kert csendje és a tenyér, amely átadja a terhet.",
       },
       {
         title: "Jézus és Barabás",
@@ -99,7 +99,7 @@ export const hu: SiteContent = {
       },
       {
         title: "A kereszt",
-        text: "A páskabárány ősi mintázata a Golgota csendjében.",
+        text: "Egy ősi ünnep bárányának története, amely a kereszt alatt új értelmet kap.",
       },
       {
         title: "Betlehem jászol",
@@ -120,15 +120,15 @@ export const hu: SiteContent = {
     guides: [
       {
         name: "Szemlélődő",
-        text: "Neked szól, ha a csendben, a képekben és az imában érzed magad otthon. Lassan, szelíd szavakkal kísér: arra hív, hogy megállj, körülnézz, megérints, és belehelyezkedj a jelenetbe. Nem kell semmit megfejtened. Elég, ha jelen vagy.",
+        text: "Neked szól, ha jólesik elcsendesedni, és szívesebben érzékelsz, mint elemzel. Lassan, szelíd szavakkal kísér: arra hív, hogy megállj, körülnézz, megérints, és belehelyezkedj a jelenetbe. Nem kell semmit megfejtened. Elég, ha jelen vagy.",
       },
       {
         name: "Intellektuális",
-        text: "Neked szól, ha szereted érteni, mi rejlik a történet mélyén. Állomásról állomásra bibliai, történeti és rabbinikus háttér, források és elgondolkodtató kérdések kísérnek, hogy ami a fejedben letisztul, lassan a szívedig is elérjen.",
+        text: "Neked szól, ha szereted érteni, mi rejlik egy történet mélyén. Állomásról állomásra történeti háttér, a korabeli zsidó hagyományok magyarázata, források és elgondolkodtató kérdések kísérnek. Ami a fejedben letisztul, talán a szívedig is elér.",
       },
       {
         name: "Felfedező",
-        text: "Neked szól, ha most ismerkedsz a keresztény hittel, vagy egyszerűen kíváncsi vagy, mit jelent a karácsony azoknak, akik hisznek. Nem kell hozzá semmilyen előismeret. A kérdéseiddel együtt is szeretettel várunk.",
+        text: "Neked szól, ha most találkozol először ezzel a történettel, vagy egyszerűen kíváncsi vagy, miért ilyen fontos a karácsony a keresztényeknek. Egyszerű szavakkal kísér, és nem kell hozzá semmilyen előismeret. A kérdéseidet és a kételyeidet is nyugodtan hozhatod.",
       },
     ],
   },
@@ -171,14 +171,14 @@ export const hu: SiteContent = {
     title: "Amit előre érdemes tudni",
     items: [
       {
-        question: "Mi az az imaséta?",
+        question: "Mi ez pontosan?",
         answer:
-          "Az imaséta egy lassú út Isten társaságában: lépésről lépésre haladsz, minden megállónál elcsendesedsz, és beszélgetsz Vele, szavakkal vagy szavak nélkül. Egy kép, egy rövid szöveg vagy egy kérdés segít elindulni, aztán addig maradsz, ameddig jólesik. Nem kellenek hozzá szép szavak vagy kész imák, elég, ha jelen vagy. Ilyen a Csendút az Adventben is: hét állomás a Bárány útján, a jászoltól a keresztig, majd újra vissza a jászolhoz.",
+          "Egy imaséta, vagyis egy régi keresztény hagyományt követő, csendes séta: lassan haladsz, minden megállónál elcsendesedsz, és figyelsz arra, ami benned megmozdul. Aki hisz, imádkozhat közben, aki nem, egyszerűen elgondolkodhat. Mindkettő ugyanúgy helyénvaló. Egy kép, egy rövid szöveg vagy egy kérdés segít elindulni, aztán addig maradsz, ameddig jólesik. A hét állomás Jézus történetét járja körül, a jászoltól a keresztig, majd újra vissza a jászolhoz.",
       },
       {
-        question: "Kell hozzá vallási vagy teológiai háttér?",
+        question: "Kell hívőnek lennem?",
         answer:
-          "Nem. Sem vallási, sem teológiai tudás nem szükséges hozzá. Az állomások a karácsony jól ismert történetét járják körül, és mindenkit szeretettel várunk, bárhonnan érkezik is. Ha most ismerkedsz a keresztény hittel, vagy egyszerűen kíváncsi vagy, válaszd a Felfedezőt: kifejezetten neked szól.",
+          "Nem. Sem hitre, sem vallási vagy teológiai tudásra nincs szükséged, és semmit nem kell elfogadnod ahhoz, hogy eljöhess. Az állomások Jézus történetét mutatják be úgy, ahogy a Biblia elmondja, és mindenkit szeretettel várunk: azt is, aki hisz, azt is, aki keres, és azt is, aki csak kíváncsi. Ha most találkozol először ezzel a történettel, válaszd a Felfedezőt: kifejezetten neked szól.",
       },
       {
         question: "Mennyibe kerül? Kell előre jelentkezni?",
@@ -188,7 +188,7 @@ export const hu: SiteContent = {
       {
         question: "Mennyi ideig tart?",
         answer:
-          "Nagyjából egy órát, de nem kell az órát nézned. Mindenki a saját tempójában halad: van, aki tovább időzik egy-egy állomásnál, és van, aki hamarabb továbbindul.",
+          "Nagyjából egy órát vesz igénybe, de nem kell az órát nézned. Mindenki a saját tempójában halad: van, aki tovább időzik egy-egy állomásnál, és van, aki hamarabb továbbindul.",
       },
       {
         question: "Mi vár az állomásokon?",
@@ -196,9 +196,14 @@ export const hu: SiteContent = {
           "Hét installáció, amely a karácsony történetének egy-egy pillanatát idézi meg szalmával, kővel, tompa fénnyel és csenddel. Rövid szövegek segítenek elcsendesedni és elgondolkodni, és van, ahol le is ülhetsz.",
       },
       {
-        question: "Hány éves kortól ajánlott? Hozhatok gyereket?",
+        question: "Hány éves kortól ajánlott?",
         answer:
-          "A Csendút 16 éves kortól ajánlott. Ha tizenéves gyerekkel érkezel, járjátok végig együtt, a saját tempótokban.",
+          "A Csendút 16 éves kortól ajánlott: az állomások hosszabb elcsendesedésre és elmélyült gondolkodásra hívnak, és ez ebben a korban válhat igazán személyes élménnyé. Ha 16 év feletti gyerekeddel érkezel, járjátok végig együtt, a saját tempótokban.",
+      },
+      {
+        question: "Hozhatok kisebb gyereket? Van gyermekfelügyelet?",
+        answer:
+          "A helyszínen sajnos nem tudunk gyermekfelügyeletet biztosítani. Ha kisebb gyerek is van a családban, arra kérünk, hogy olyan alkalmat válassz, amikor valaki más vigyáz rá, vagy ha ketten jöttök, járjátok végig felváltva. Így mindenki zavartalanul elmerülhet a csendben, és te is nyugodtan időzhetsz az állomásokon.",
       },
     ],
     walkItems: [
