@@ -148,7 +148,7 @@ export const hu: SiteContent = {
     venue: {
       name: "PostArt",
       city: "Budaörs",
-      address: "2040 Budaörs, Clementis László u. 2.",
+      address: "2040 Budaörs, Clementis László u. 2",
       mapUrl:
         "https://www.google.com/maps/place//data=!4m2!3m1!1s0x4741de229018ec63:0x1253e4d4c263e4d0?sa=X&ved=1t:8290&ictx=111",
     },
