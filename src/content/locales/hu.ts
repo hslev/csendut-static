@@ -54,9 +54,9 @@ export const hu: SiteContent = {
     headline: "Mi lenne, ha idén adventben nem sietnél tovább?",
     paragraphs: [
       "Ha megállnál egy kicsit. Ha egy órára kiléphetnél a teendők, a listák és az ünnepi készülődés forgatagából. Ha lenne egy órád, ami tényleg csak a tiéd.",
-      "A Csendút az Adventben egy csendes séta hét állomáson át, amely végigvezet a karácsony történetén, és azon is túl: azon, ami a jászol után következett. Talán úgy, ahogy még sosem láttad.",
-      "Nem nézőként érkezel. Az installációk között te magad léphetsz be a történet egy-egy pillanatába: leülhetsz, körülnézhetsz, elidőzhetsz benne.",
-      "Nincs színpad, nincs előadás, és nincs közönség sem. Nem kell megfelelned senkinek, és nem kell sietned. Jöhetsz egyedül, kettesben vagy a családdal. Mindenki a saját tempójában halad.",
+      "Az ünnepi hajsza közepén egy csendes, meghitt tér vár, ahol végre kifújhatod magad. Megérkezel, megpihensz, aztán felfrissülve mész tovább, és közben senki nem kér tőled semmit.",
+      "Ez a Csendút az Adventben: egy csendes séta hét állomáson át. Útközben szalmaillat, tompa fény, képek és szófoszlányok vesznek körül. A karácsony történetét talán egészen új szemszögből ismerheted meg.",
+      "Nem nézőként érkezel. Az állomásokon te magad léphetsz be a történetbe, és azt is te döntöd el, meddig maradsz egy-egy pillanatban. Nincs színpad, nincs előadás, nincs közönség: csak te vagy, és ami veled történik.",
     ],
   },
   pause: {
@@ -71,39 +71,39 @@ export const hu: SiteContent = {
   path: {
     id: "az-ut",
     eyebrow: "Az út",
-    title: "Hét állomáson át vezet egy út befelé, amely tovább kísér.",
+    title: "Lépj be a csendbe, hét állomáson át.",
     paragraphs: [
       "Az állomások egymás után következnek, és mindegyik a karácsonyi történet egy-egy pillanatát, kérdését vagy gondolatát tárja eléd. Olvashatsz, nézelődhetsz, elidőzhetsz, és ha készen állsz, továbbindulhatsz.",
     ],
     stationsLabel: "A hét állomás",
     stations: [
       {
-        title: "Kit látsz?",
-        text: "Egy kővályú, benne egy bepólyált gyermek. Szalma, tompa fény, csend. Csak figyeld.",
+        title: "Láss.",
+        text: "A figyelem a látással kezdődik, de akkor válik belsővé, ha képesek vagyunk túllátni azon, amit a szemünk lát.",
       },
       {
-        title: "Betlehem",
-        text: "A bárányok legelője. Ülj le a báránybőrre, és képzeld el a pásztorok éjszakáját.",
+        title: "Tapints.",
+        text: "Vannak érintések, amelyek nem a bőrünkig jutnak. Valamit megmozdítanak bennünk, amit szavakkal nehéz kifejezni.",
       },
       {
-        title: "Jordánnál",
-        text: "Egy ember a folyóparton így mutat Jézusra: „Íme az Isten Báránya!” Állj a pap helyére, akinek ki kell mondania a végső szót.",
+        title: "Hallgasd.",
+        text: "Vannak szavak, amelyeknek súlya van. Bár kívülről érkeznek, bennünk visszhangoznak. Talán éppen ettől válnak igazán jelentőssé.",
       },
       {
-        title: "Nagyhét eseményei",
-        text: "Jézus utolsó hete Jeruzsálemben: az ünnepélyes bevonulás, a kert csendje és a tenyér, amely átadja a terhet.",
+        title: "Közelíts.",
+        text: "Ehhez közelség és bátorság kell. Ha vállaljuk a kockázatát, valami mindkét oldalon megváltozik.",
       },
       {
-        title: "Jézus és Barabás",
-        text: "Két név, két „fiú”, egy választás. Figyeld meg, mi ragad meg benned.",
+        title: "Gondolkodj.",
+        text: "Két út. Két lehetőség. A válasz sokszor egy jó kérdéssel kezdődik.",
       },
       {
-        title: "A kereszt",
-        text: "Egy ősi ünnep bárányának története, amely a kereszt alatt új értelmet kap.",
+        title: "Figyeld meg.",
+        text: "Néha egyetlen apró részlet változtatja meg azt, ahogyan az egészet látjuk.",
       },
       {
-        title: "Betlehem jászol",
-        text: "Ugyanaz a jászol. A történet ugyanaz, de te már nem vagy ugyanaz.",
+        title: "Reflektálj.",
+        text: "Ugyanaz a kép, mint az első. Mégis mást látsz benne. Talán nem a kép változott, hanem te.",
       },
     ],
   },
@@ -173,7 +173,7 @@ export const hu: SiteContent = {
       {
         question: "Mi ez pontosan?",
         answer:
-          "Egy csendes séta közben végzett elmélkedés, amelynek során lassan haladva elmélyedhetsz a gondolataidban, megéléseidben és érzeteidben. Minden megállónál egy kép, egy rövid szöveg vagy egy kérdés segít elindulni.",
+          "Egy csendes séta közben végzett elmélkedés, amelynek során lassan haladva elmélyedhetsz a gondolataidban, megéléseidben és érzéseidben. Minden megállónál egy kép, egy rövid szöveg vagy egy kérdés segít elindulni.",
       },
       {
         question: "Mennyibe kerül? Kell előre jelentkezni?",
