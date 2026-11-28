@@ -10,6 +10,12 @@ export interface NavItem {
   label: string;
 }
 
+/** One question in the FAQ section, with a short answer. */
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 /** One Station of the Path: its title and a line on what the Visitor meets there. */
 export interface Station {
   title: string;
@@ -57,7 +63,6 @@ export interface SiteContent {
     mapCredit: string;
     /** Link on each date row that downloads that Occasion as a calendar file. */
     addToCalendar: string;
-    /** Button that downloads every Occasion in one calendar file. */
   };
   /** Text of the generated calendar events. Dates and Venue come from `when`. */
   calendar: { eventTitle: string; eventDescription: string };
@@ -70,28 +75,46 @@ export interface SiteContent {
     scrollCue: string;
   };
   invitation: { id: string; eyebrow: string; headline: string; paragraphs: string[] };
-  pause: SectionBase & { paragraphs: string[]; highlight: string; note: string };
+  pause: SectionBase & { paragraphs: string[]; highlight: string };
   path: SectionBase & {
     paragraphs: string[];
     /** The seven Stations in walking order, from the organizers' own guide. */
     stations: Station[];
-    /** Accessible name of the Station strip, which scrolls sideways on phones. */
+    /** Accessible name of the list of Stations. */
     stationsLabel: string;
   };
-  who: SectionBase & { highlights: string[]; paragraphs: string[] };
+  who: SectionBase & { paragraphs: string[] };
   when: SectionBase & {
     intro: string;
     occasions: Occasion[];
-    /** Registration and price line shown with the dates. Never claim "free" unless confirmed. */
-    entry: string;
     /** True only once the organizer has confirmed that entry is free. Gates the zero price in the structured data. */
     freeEntryConfirmed: boolean;
     venue: Venue;
   };
   /** The organisation that runs the Csendút. Its logo is public/organizer-logo.png. */
-  organizer: { label: string; name: string; url: string };
+  organizer: {
+    label: string;
+    name: string;
+    url: string;
+    /** The organizer's own mission statement, quoted word for word. */
+    mission: string;
+    /** Who the mission belongs to, shown under the quote. */
+    missionCredit: string;
+  };
   /** The person to write to with questions. */
   contact: { label: string; name: string; email: string };
+  faq: SectionBase & {
+    /**
+     * Questions answered in plain text. Never claim "free" unless `when.freeEntryConfirmed`.
+     * The Venue and the organizer get their own answers, built from `when.venue`, `organizer`
+     * and `contact`, and close the list.
+     */
+    items: FaqItem[];
+    venueQuestion: string;
+    organizerQuestion: string;
+    /** One sentence naming who runs the Csendút. Followed by a link to their site and the contact. */
+    organizerAnswer: string;
+  };
   closing: { id: string; headline: string; paragraphs: string[] };
   footer: {
     /** Name and place line. */

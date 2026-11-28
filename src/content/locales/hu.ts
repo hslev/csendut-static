@@ -15,6 +15,7 @@ export const hu: SiteContent = {
     { id: "az-ut", label: "Az út" },
     { id: "kivel", label: "Kivel" },
     { id: "mikor", label: "Mikor és hol" },
+    { id: "kerdesek", label: "Kérdések" },
     { id: "varunk", label: "Várunk" },
   ],
   labels: {
@@ -54,7 +55,6 @@ export const hu: SiteContent = {
       "Az év vége gyakran tele van teendőkkel, találkozásokkal és elvárásokkal. Adventben különösen könnyű úgy készülődni, hogy közben éppen arra nem jut idő, ami igazán a lényeg. A Csendút egy meghívás: lassíts le és időzz!",
     ],
     highlight: "Hét állomás, egy út, mely tovább kísér.",
-    note: "Nem szükséges hozzá vallási háttér vagy előzetes ismeret.",
   },
   path: {
     id: "az-ut",
@@ -99,7 +99,6 @@ export const hu: SiteContent = {
     id: "kivel",
     eyebrow: "Kivel",
     title: "Egyedül vagy szeretteiddel, a saját tempódban.",
-    highlights: ["12 éves kortól ajánlott"],
     paragraphs: [
       "Van, aki csendben szeret végigmenni az állomásokon. Más szívesen oszt meg egy gondolatot valakivel. Mindkettő rendben van. A Csendút teret ad annak, hogy úgy kapcsolódj, ahogyan számodra természetes. Kérjük tartsd tiszteletben, hogy mások esetleg csendre vágynak.",
     ],
@@ -115,7 +114,6 @@ export const hu: SiteContent = {
       { date: "2026-12-17", from: "16:00", to: "19:00" },
       { date: "2026-12-19", from: "12:00", to: "19:00" },
     ],
-    entry: "Ingyenes, regisztráció nélkül.",
     freeEntryConfirmed: true,
     venue: {
       name: "PostArt",
@@ -129,11 +127,41 @@ export const hu: SiteContent = {
     label: "Szervező",
     name: "Kőszikla Baptista Gyülekezet Budaörs",
     url: "https://www.kosziklagyulekezet.hu",
+    mission: "Isten szeretetének továbbadása őszinte emberi kapcsolatokon keresztül.",
+    missionCredit: "a gyülekezet küldetése",
   },
   contact: {
     label: "Kapcsolattartó",
     name: "Szabados Zsófia",
     email: "szabados.zsofia@kosziklagyulekezet.hu",
+  },
+  faq: {
+    id: "kerdesek",
+    eyebrow: "Kérdések",
+    title: "Amit előre érdemes tudni",
+    items: [
+      {
+        question: "Kell hozzá vallási háttér?",
+        answer: "Nem szükséges hozzá vallási háttér vagy előzetes ismeret.",
+      },
+      {
+        question: "Hány éves kortól ajánlott?",
+        answer: "12 éves kortól ajánlott.",
+      },
+      {
+        question: "Mennyibe kerül, kell-e jelentkezni?",
+        answer: "Ingyenes, regisztráció nélkül.",
+      },
+      {
+        question: "Mikor érkezzek, és mennyi ideig tart?",
+        answer:
+          "Érkezz bármikor a megadott időszakban. Az út körülbelül egy óra, a saját tempódban.",
+      },
+    ],
+    venueQuestion: "Hol van a helyszín?",
+    organizerQuestion: "Kik szervezik?",
+    organizerAnswer:
+      "A Csendút az Adventben a Kőszikla Baptista Gyülekezet Budaörs szervezésében valósul meg.",
   },
   closing: {
     id: "varunk",

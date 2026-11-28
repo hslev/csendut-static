@@ -2,6 +2,7 @@
 import type { SiteContent } from "@content/index";
 import Closing from "./Closing.astro";
 import Document from "./Document.astro";
+import FaqSection from "./FaqSection.astro";
 import Hero from "./Hero.astro";
 import Invitation from "./Invitation.astro";
 import PathSection from "./PathSection.astro";
@@ -34,6 +35,7 @@ const { content } = Astro.props;
       <PathSection content={content} />
       <WhoSection content={content} />
       <WhenSection content={content} />
+      <FaqSection content={content} />
     </main>
     <div class="finale">
       <Closing content={content} />

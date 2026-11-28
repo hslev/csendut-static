@@ -1,0 +1,62 @@
+---
+import type { SiteContent } from "@content/index";
+import { isTodo } from "@content/index";
+import Copy from "./Copy.astro";
+
+interface Props {
+  content: SiteContent;
+}
+
+const { faq, when, organizer, contact, labels } = Astro.props.content;
+const { venue } = when;
+const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
+const organizerHost = new URL(organizer.url).hostname.replace(/^www\./, "");
+---
+
+<!-- Short questions and answers, all open: they are brief, so nothing hides behind a click. -->
+<section class="unit faq" id={faq.id} aria-labelledby={`${faq.id}-title`}>
+  <div>
+    <div class="eyebrow reveal">{faq.eyebrow}</div>
+    <h2 class="reveal" id={`${faq.id}-title`}>{faq.title}</h2>
+  </div>
+  <dl class="faq-list">
+    {
+      faq.items.map((item) => (
+        <div class="faq-item reveal">
+          <dt>{item.question}</dt>
+          <dd>{item.answer}</dd>
+        </div>
+      ))
+    }
+    <div class="faq-item reveal">
+      <dt>{faq.venueQuestion}</dt>
+      <dd>
+        {venue.name}, <Copy value={venue.address} />
+        {
+          mapUrl && (
+            <>
+              {" · "}
+              <a href={mapUrl} rel="noopener">
+                {labels.openMap}
+              </a>
+            </>
+          )
+        }
+      </dd>
+    </div>
+    <div class="faq-item reveal">
+      <dt>{faq.organizerQuestion}</dt>
+      <dd>
+        {faq.organizerAnswer}{" "}
+        <a href={organizer.url} rel="noopener">{organizerHost}</a>
+        <figure class="faq-mission">
+          <blockquote>{organizer.mission}</blockquote>
+          <figcaption>{organizer.missionCredit}</figcaption>
+        </figure>
+        <span class="faq-contact">
+          {contact.label}: {contact.name}{" · "}<a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </span>
+      </dd>
+    </div>
+  </dl>
+</section>

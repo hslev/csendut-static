@@ -16,6 +16,5 @@ const { pause } = Astro.props.content;
   <div class="body">
     {pause.paragraphs.map((text) => <p class="reveal">{text}</p>)}
     <p class="highlight reveal">{pause.highlight}</p>
-    <p class="reveal">{pause.note}</p>
   </div>
 </section>
