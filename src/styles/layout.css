@@ -334,47 +334,79 @@ section.unit h2 {
   text-wrap: pretty;
 }
 
+/*
+ * The dates, set like lines in a printed programme: the date in the display face with the weekday
+ * in small capitals like the section label beneath, the opening hours on the right with the
+ * calendar link tucked under them, and a fading gold rule between rows, as between the questions.
+ */
 .occasions {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid;
-  border-image: var(--rule) 1;
 }
 
-.occasions li {
+/* Rows are divided by the same fading gold rule as the questions below. */
+.occasion {
   display: grid;
-  grid-template-columns: 64px 1fr auto;
-  gap: 8px 20px;
-  align-items: baseline;
-  padding: 18px 0;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 18px;
+  padding: 16px 0;
   border-bottom: 1px solid;
   border-image: var(--rule) 1;
 }
 
-.occasions .day {
-  font-family: var(--font-display);
-  font-size: 48px;
-  color: var(--accent);
-  line-height: 1;
+.occasion:first-child {
+  padding-top: 4px;
 }
 
-.occasions .time {
+.occasion:last-child {
+  border-bottom: 0;
+}
+
+.occasion-date {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--accent-light);
   white-space: nowrap;
 }
 
+.occasion-time {
+  font-family: var(--font-display);
+  font-size: 27px;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* The weekday is set exactly like the section's label ("MIKOR ÉS HOL"): same gold, size and spacing. */
+.occasion-weekday {
+  grid-column: 1;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
 .cal-link {
-  grid-column: 2 / -1;
-  justify-self: start;
+  grid-column: 2;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-height: var(--tap);
-  margin-top: -8px;
+  margin: -10px 0 -10px;
+  font-size: 14px;
   color: var(--accent-soft);
   text-underline-offset: 4px;
+}
+
+.cal-link .icon {
+  width: 16px;
+  height: 16px;
 }
 
 .cal-link:hover {
@@ -1213,19 +1245,15 @@ html[data-nav="off"] .rail:not(:focus-within) {
     --page-pad: 16px;
   }
 
-  .occasions li {
-    grid-template-columns: 52px 1fr;
+  .occasion {
+    column-gap: 12px;
   }
 
-  .occasions .time {
-    grid-column: 2;
+  .occasion-date {
+    font-size: 28px;
   }
 
-  .cal-link {
-    grid-column: 2;
-  }
-
-  .occasions .day {
-    font-size: 40px;
+  .occasion-time {
+    font-size: 22px;
   }
 }

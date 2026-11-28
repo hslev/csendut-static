@@ -25,14 +25,12 @@ const { when, labels, lang } = content;
         when.occasions.map((occasion) => {
           const date = formatDate(occasion.date, lang);
           return (
-            <li>
-              <span class="day">{date.day}</span>
-              <span>
-                <time datetime={occasion.date}>
-                  {date.month}, {date.weekday}
-                </time>
-              </span>
-              <span class="time">{formatTimeRange(occasion.from, occasion.to)}</span>
+            <li class="occasion">
+              <time class="occasion-date" datetime={occasion.date}>
+                {date.monthDay}
+              </time>
+              <span class="occasion-time">{formatTimeRange(occasion.from, occasion.to)}</span>
+              <span class="occasion-weekday">{date.weekday}</span>
               <a class="cal-link" href={occasionCalendarPath(occasion)} download>
                 <Icon name="calendarPlus" />
                 <span>

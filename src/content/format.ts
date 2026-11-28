@@ -6,15 +6,21 @@ export interface FormattedDate {
   day: string;
   month: string;
   weekday: string;
+  /** Short month and day, e.g. "dec. 14." for `hu`. */
+  monthDay: string;
 }
 
-/** Locale-aware date parts, e.g. { day: "14", month: "december", weekday: "hétfő" } for `hu`. */
+/**
+ * Locale-aware date parts, e.g. { day: "14", month: "december", weekday: "hétfő",
+ * monthDay: "dec. 14." } for `hu`.
+ */
 export function formatDate(iso: string, lang: string): FormattedDate {
   const date = parse(iso);
   return {
     day: new Intl.DateTimeFormat(lang, { day: "numeric" }).format(date),
     month: new Intl.DateTimeFormat(lang, { month: "long" }).format(date),
     weekday: new Intl.DateTimeFormat(lang, { weekday: "long" }).format(date),
+    monthDay: new Intl.DateTimeFormat(lang, { month: "short", day: "numeric" }).format(date),
   };
 }
 
