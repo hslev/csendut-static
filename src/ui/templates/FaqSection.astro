@@ -31,6 +31,14 @@ const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
     }
   </dl>
   <dl class="faq-list">
+    {
+      faq.walkItems.map((item) => (
+        <div class="faq-item reveal">
+          <dt>{item.question}</dt>
+          <dd>{item.answer}</dd>
+        </div>
+      ))
+    }
     <div class="faq-item reveal">
       <dt>{faq.datesQuestion}</dt>
       <dd>

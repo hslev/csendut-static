@@ -196,14 +196,16 @@ export const hu: SiteContent = {
           "Hét installáció, amely a karácsony történetének egy-egy pillanatát idézi meg szalmával, kővel, tompa fénnyel és csenddel. Rövid szövegek segítenek elcsendesedni és elgondolkodni, és van, ahol le is ülhetsz.",
       },
       {
-        question: "Kell beszélgetnem, vagy részt vennem valamiben?",
-        answer:
-          "Nem. Senki nem kér tőled semmit: nincs vezetés, nincs feladat, és nincs közönség. Végigmehetsz csendben, vagy halkan megoszthatod a gondolataidat azzal, akivel jöttél.",
-      },
-      {
         question: "Hány éves kortól ajánlott? Hozhatok gyereket?",
         answer:
           "A Csendút 12 éves kortól ajánlott. Ha nagyobb gyerekkel érkezel, járjátok végig együtt, a saját tempótokban.",
+      },
+    ],
+    walkItems: [
+      {
+        question: "Kell beszélgetnem, vagy részt vennem valamiben?",
+        answer:
+          "Nem. Senki nem kér tőled semmit: nincs vezetés, nincs feladat, és nincs közönség. Végigmehetsz csendben, vagy halkan megoszthatod a gondolataidat azzal, akivel jöttél.",
       },
     ],
     datesQuestion: "Mikor jöhetek?",

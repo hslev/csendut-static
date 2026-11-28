@@ -148,6 +148,11 @@ export interface SiteContent {
      * and `contact`, and close the list.
      */
     items: FaqItem[];
+    /**
+     * Questions about the walk itself. They open the second column, above the dates, the Venue and
+     * the organizer, and on a phone follow `items`.
+     */
+    walkItems: FaqItem[];
     /** Answered with the Occasions, listed from `when.occasions`, after `datesAnswer`. */
     datesQuestion: string;
     datesAnswer: string;
