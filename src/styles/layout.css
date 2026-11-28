@@ -3,7 +3,6 @@
 .page {
   position: relative;
   z-index: 2;
-  text-shadow: 0 1px 14px rgb(var(--shadow-rgb) / 0.75);
 }
 
 .wrap {
@@ -41,6 +40,9 @@ html[data-section="csendut"] .wrap::before {
  * layout.
  */
 .hero {
+  /* A soft shadow keeps the title readable over the scene. The content sits on the dark panel and
+     needs none, which also keeps its fades cheap to draw. */
+  text-shadow: 0 1px 14px rgb(var(--shadow-rgb) / 0.75);
   position: relative;
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -385,25 +387,31 @@ section.unit h2 {
  * Each question in warm italic beside a small gold diamond, its answer beneath, and a fading gold
  * rule between them, as elsewhere on the page.
  */
-/* On wide screens the questions run in two columns under the title, so they fit one screen. */
-.faq-list {
+/* On wide screens the lists sit side by side under the title, so they fit one screen. */
+.faq-lists {
   grid-column: 1 / -1;
-  margin: 8px 0 0;
-  columns: 2;
-  column-gap: 56px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  margin-top: 8px;
 }
 
-/* Keep a question and its answer in the same column, in every browser. */
-.faq-item {
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  page-break-inside: avoid;
+.faq-list {
+  margin: 0;
 }
 
 .faq-item {
   padding: 16px 0;
   border-bottom: 1px solid;
   border-image: var(--rule) 1;
+}
+
+.faq-item:last-child {
+  border-bottom: 0;
+}
+
+.faq-item:first-child {
+  padding-top: 4px;
 }
 
 .faq-dates {
@@ -1065,8 +1073,18 @@ html[data-nav="off"] .rail:not(:focus-within) {
     text-align: center;
   }
 
-  .faq-list {
-    columns: 1;
+  .faq-lists {
+    grid-template-columns: 1fr;
+  }
+
+  /* One column: the first list now needs its closing rule before the second begins. */
+  .faq-lists .faq-list:first-child .faq-item:last-child {
+    border-bottom: 1px solid;
+    border-image: var(--rule) 1;
+  }
+
+  .faq-lists .faq-list:last-child .faq-item:first-child {
+    padding-top: 16px;
   }
 
   /* Phones: the line runs down the page, the Stations beside it. */

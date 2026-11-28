@@ -19,6 +19,8 @@ const organizerHost = new URL(organizer.url).hostname.replace(/^www\./, "");
     <div class="eyebrow reveal">{faq.eyebrow}</div>
     <h2 class="reveal" id={`${faq.id}-title`}>{faq.title}</h2>
   </div>
+  <!-- Two plain columns: what to expect, then the practical details. No multi-column layout. -->
+  <div class="faq-lists">
   <dl class="faq-list">
     {
       faq.items.map((item) => (
@@ -28,6 +30,8 @@ const organizerHost = new URL(organizer.url).hostname.replace(/^www\./, "");
         </div>
       ))
     }
+  </dl>
+  <dl class="faq-list">
     <div class="faq-item reveal">
       <dt>{faq.datesQuestion}</dt>
       <dd>
@@ -80,4 +84,5 @@ const organizerHost = new URL(organizer.url).hostname.replace(/^www\./, "");
       </dd>
     </div>
   </dl>
+  </div>
 </section>
