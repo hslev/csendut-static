@@ -5,7 +5,7 @@ export const hu: SiteContent = {
   meta: {
     title: "Csendút az Adventben",
     description:
-      "Hét állomás, egy körülbelül egyórás út a karácsony történetében. Budaörs, PostArt.",
+      "Hét állomás, egy nagyjából egyórás csendes séta a karácsony történetén át. Ingyenes, Budaörs, PostArt.",
     imageAlt: "A Csendút az Adventben plakátja: egy szalmakupac gyertyafényben.",
   },
   nav: [
@@ -41,10 +41,10 @@ export const hu: SiteContent = {
     eyebrow: "Meghívás",
     headline: "Mi lenne, ha idén adventben nem sietnél tovább?",
     paragraphs: [
-      "Ha egy kicsit megállnál. Ha kiszakadnál a mindennapok zajából, a teendők és az ünnepi készülődés forgatagából. Ha lenne egy órád, ami csak a tiéd.",
-      "A Csendút az Adventben egy különleges, önálló élmény, ahol hét állomáson keresztül járhatod végig a karácsony történetét – talán egy egészen új szemszögből.",
-      "Egy körülbelül egyórás útra hívunk, ahol nem csupán szemlélője leszel a karácsony történetének. Különleges installációkon keresztül léphetsz be annak egy-egy pillanatába, és fedezheted fel a történetet egy egészen új nézőpontból.",
-      "Ez nem előadás, nincs színpad és nincs közönség. Nem kell senkihez igazodnod és nem kell megfelelned senkinek. Egyedül, párban vagy akár családdal is elindulhatsz, és a saját tempódban járhatod végig az állomásokat.",
+      "Ha megállnál egy kicsit. Ha egy órára kiléphetnél a teendők, a listák és az ünnepi készülődés forgatagából. Ha lenne egy órád, ami tényleg csak a tiéd.",
+      "A Csendút az Adventben egy csendes séta hét állomáson át, amely végigvezet a karácsony történetén – talán úgy, ahogy még sosem láttad.",
+      "Nem nézőként érkezel. Az installációk között te magad léphetsz be a történet egy-egy pillanatába: leülhetsz, körülnézhetsz, elidőzhetsz benne.",
+      "Nincs színpad, nincs előadás, és nincs közönség sem. Nem kell megfelelned senkinek, és nem kell sietned. Jöhetsz egyedül, kettesben vagy a családdal – mindenki a saját tempójában halad.",
     ],
   },
   pause: {
@@ -52,16 +52,16 @@ export const hu: SiteContent = {
     eyebrow: "Megállás",
     title: "Van, amikor a legjobb, amit tehetünk, hogy megállunk.",
     paragraphs: [
-      "Az év vége gyakran tele van teendőkkel, találkozásokkal és elvárásokkal. Adventben különösen könnyű úgy készülődni, hogy közben éppen arra nem jut idő, ami igazán a lényeg. A Csendút egy meghívás: lassíts le és időzz!",
+      "Az év vége sokszor csupa rohanás: teendők, találkozások, elvárások. Adventben könnyű úgy készülődni, hogy éppen nem marad idő pont arra, amiről ez az ünnep szól. A Csendút erre egy szelíd meghívás: lassíts le, és maradj egy kicsit.",
     ],
-    highlight: "Hét állomás, egy út, mely tovább kísér.",
+    highlight: "Hét állomás, egy út – és valami, ami veled marad.",
   },
   path: {
     id: "az-ut",
     eyebrow: "Az út",
-    title: "Hét állomáson keresztül – egy út befelé, mely tovább kísér.",
+    title: "Hét állomáson át – egy út befelé, amely tovább kísér.",
     paragraphs: [
-      "A Csendút egy végigjárható, hét állomásból álló adventi élmény. Minden állomás egy-egy gondolatot, kérdést vagy felismerést kínál. Lehet olvasni, figyelni, elidőzni, továbbindulni.",
+      "Az állomások egymás után következnek, és mindegyik a karácsonyi történet egy-egy pillanatát, kérdését vagy gondolatát tárja eléd. Olvashatsz, nézelődhetsz, elidőzhetsz – és ha készen állsz, továbbindulsz.",
     ],
     stationsLabel: "A hét állomás",
     stations: [
@@ -100,14 +100,15 @@ export const hu: SiteContent = {
     eyebrow: "Kivel",
     title: "Egyedül vagy szeretteiddel, a saját tempódban.",
     paragraphs: [
-      "Van, aki csendben szeret végigmenni az állomásokon. Más szívesen oszt meg egy gondolatot valakivel. Mindkettő rendben van. A Csendút teret ad annak, hogy úgy kapcsolódj, ahogyan számodra természetes. Kérjük tartsd tiszteletben, hogy mások esetleg csendre vágynak.",
+      "Van, aki szívesebben megy végig csendben, és van, aki egy-egy gondolatot megoszt a mellette lévővel. Mindkettő pont jó így. Úgy légy jelen, ahogy neked természetes – csak arra kérünk, vigyázz mások csendjére is.",
     ],
   },
   when: {
     id: "mikor",
     eyebrow: "Mikor és hol",
     title: "Találkozzunk Budaörsön, a PostArtban.",
-    intro: "Válaszd ki egy számodra megfelelő alkalmat, és engedd meg magadnak ezt a sétát.",
+    intro:
+      "Válaszd ki a neked kedves alkalmat, és ajándékozd meg magad ezzel a sétával. A nyitvatartási időn belül bármikor érkezhetsz.",
     occasions: [
       { date: "2026-12-14", from: "16:00", to: "22:30" },
       { date: "2026-12-15", from: "16:00", to: "22:30" },
@@ -141,32 +142,52 @@ export const hu: SiteContent = {
     title: "Amit előre érdemes tudni",
     items: [
       {
-        question: "Kell hozzá vallási háttér?",
-        answer: "Nem szükséges hozzá vallási háttér vagy előzetes ismeret.",
-      },
-      {
-        question: "Hány éves kortól ajánlott?",
-        answer: "12 éves kortól ajánlott.",
-      },
-      {
-        question: "Mennyibe kerül, kell-e jelentkezni?",
-        answer: "Ingyenes, regisztráció nélkül.",
-      },
-      {
-        question: "Mikor érkezzek, és mennyi ideig tart?",
+        question: "Kell hozzá vallási háttér vagy előzetes tudás?",
         answer:
-          "Érkezz bármikor a megadott időszakban. Az út körülbelül egy óra, a saját tempódban.",
+          "Nem. Nem szükséges hozzá vallási háttér vagy előzetes ismeret. Az állomások a karácsony jól ismert történetét járják körül, és mindenkit szeretettel várunk, bárhonnan érkezik is.",
+      },
+      {
+        question: "Mennyibe kerül? Kell előre jelentkezni?",
+        answer:
+          "Ingyenes, regisztráció nélkül. Nem kell jegyet váltanod vagy időpontot foglalnod – egyszerűen csak gyere el.",
+      },
+      {
+        question: "Mennyi ideig tart?",
+        answer:
+          "Nagyjából egy órát, de ez csak irány. Mindenki a saját tempójában halad: van, aki tovább időzik egy-egy állomásnál, és van, aki hamarabb továbbindul.",
+      },
+      {
+        question: "Mi vár az állomásokon?",
+        answer:
+          "Hét installáció, amely a karácsony történetének egy-egy pillanatát idézi meg szalmával, kővel, tompa fénnyel és csenddel. Rövid szövegek segítenek elcsendesedni és elgondolkodni, és van, ahol le is ülhetsz.",
+      },
+      {
+        question: "Kell beszélgetnem, vagy részt vennem valamiben?",
+        answer:
+          "Nem. Senki nem kér tőled semmit: nincs vezetés, nincs feladat, és nincs közönség. Végigmehetsz csendben, vagy halkan megoszthatod a gondolataidat azzal, akivel jöttél.",
+      },
+      {
+        question: "Hány éves kortól ajánlott? Hozhatok gyereket?",
+        answer:
+          "A Csendút 12 éves kortól ajánlott. Ha nagyobb gyerekkel érkezel, járjátok végig együtt, a saját tempótokban.",
       },
     ],
+    datesQuestion: "Mikor jöhetek?",
+    datesAnswer:
+      "Négy alkalommal várunk. A nyitvatartási időn belül bármikor érkezhetsz – mivel a séta nagyjából egy óra, érdemes legalább egy órával zárás előtt megérkezni.",
     venueQuestion: "Hol van a helyszín?",
+    venueNote: "Budaörs régi belvárosában, a Templom tér közelében.",
     organizerQuestion: "Kik szervezik?",
     organizerAnswer:
-      "A Csendút az Adventben a Kőszikla Baptista Gyülekezet Budaörs szervezésében valósul meg.",
+      "A Csendút az Adventben a budaörsi Kőszikla Baptista Gyülekezet szervezésében jön létre.",
+    contactPrompt: "Kérdésed van? Írj nekünk bátran:",
   },
   closing: {
     id: "varunk",
-    headline: "Szeretettel hívunk egy különleges adventi sétára a budaörsi PostArtba!",
-    paragraphs: ["Csak gyere, ajándékozz magadnak egy órát, és engedd, hogy megszólítson valami."],
+    headline: "Szeretettel hívunk erre a különleges adventi sétára a budaörsi PostArtba!",
+    paragraphs: [
+      "Csak gyere el – ajándékozz magadnak egy órát, és engedd, hogy megszólítson valami.",
+    ],
   },
   footer: {
     line: "Csendút az Adventben · Budaörs, PostArt",

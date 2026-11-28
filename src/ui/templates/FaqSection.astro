@@ -1,13 +1,13 @@
 ---
 import type { SiteContent } from "@content/index";
-import { isTodo } from "@content/index";
+import { formatDate, formatTimeRange, isTodo } from "@content/index";
 import Copy from "./Copy.astro";
 
 interface Props {
   content: SiteContent;
 }
 
-const { faq, when, organizer, contact, labels } = Astro.props.content;
+const { faq, when, organizer, contact, labels, lang } = Astro.props.content;
 const { venue } = when;
 const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
 const organizerHost = new URL(organizer.url).hostname.replace(/^www\./, "");
@@ -29,9 +29,30 @@ const organizerHost = new URL(organizer.url).hostname.replace(/^www\./, "");
       ))
     }
     <div class="faq-item reveal">
+      <dt>{faq.datesQuestion}</dt>
+      <dd>
+        {faq.datesAnswer}
+        <ul class="faq-dates">
+          {
+            when.occasions.map((occasion) => {
+              const date = formatDate(occasion.date, lang);
+              return (
+                <li>
+                  <time datetime={occasion.date}>
+                    {date.month} {date.day}., {date.weekday}
+                  </time>
+                  <span>{formatTimeRange(occasion.from, occasion.to)}</span>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </dd>
+    </div>
+    <div class="faq-item reveal">
       <dt>{faq.venueQuestion}</dt>
       <dd>
-        {venue.name}, <Copy value={venue.address} />
+        {venue.name}, <Copy value={venue.address} />. {faq.venueNote}
         {
           mapUrl && (
             <>
@@ -54,7 +75,7 @@ const organizerHost = new URL(organizer.url).hostname.replace(/^www\./, "");
           <figcaption>{organizer.missionCredit}</figcaption>
         </figure>
         <span class="faq-contact">
-          {contact.label}: {contact.name}{" · "}<a href={`mailto:${contact.email}`}>{contact.email}</a>
+          {faq.contactPrompt} {contact.name}{" · "}<a href={`mailto:${contact.email}`}>{contact.email}</a>
         </span>
       </dd>
     </div>

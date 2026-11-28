@@ -385,9 +385,19 @@ section.unit h2 {
  * Each question in warm italic beside a small gold diamond, its answer beneath, and a fading gold
  * rule between them, as elsewhere on the page.
  */
+/* On wide screens the questions run in two columns under the title, so they fit one screen. */
 .faq-list {
-  margin: 0;
-  max-width: var(--measure);
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  columns: 2;
+  column-gap: 56px;
+}
+
+/* Keep a question and its answer in the same column, in every browser. */
+.faq-item {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .faq-item {
@@ -396,12 +406,25 @@ section.unit h2 {
   border-image: var(--rule) 1;
 }
 
-.faq-item:first-child {
-  padding-top: 4px;
+.faq-dates {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.faq-item:last-child {
-  border-bottom: 0;
+.faq-dates li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 340px;
+  padding: 3px 0;
+}
+
+.faq-dates span {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--accent-soft);
+  white-space: nowrap;
 }
 
 .faq-item dt {
@@ -1040,6 +1063,10 @@ html[data-nav="off"] .rail:not(:focus-within) {
     padding-left: 0;
     border-left: 0;
     text-align: center;
+  }
+
+  .faq-list {
+    columns: 1;
   }
 
   /* Phones: the line runs down the page, the Stations beside it. */

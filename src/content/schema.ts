@@ -110,10 +110,17 @@ export interface SiteContent {
      * and `contact`, and close the list.
      */
     items: FaqItem[];
+    /** Answered with the Occasions, listed from `when.occasions`, after `datesAnswer`. */
+    datesQuestion: string;
+    datesAnswer: string;
     venueQuestion: string;
+    /** How to find the Venue, shown after its name and address. */
+    venueNote: string;
     organizerQuestion: string;
-    /** One sentence naming who runs the Csendút. Followed by a link to their site and the contact. */
+    /** One sentence naming who runs the Csendút. Followed by a link to their site. */
     organizerAnswer: string;
+    /** Leads in to the contact person's name and email. */
+    contactPrompt: string;
   };
   closing: { id: string; headline: string; paragraphs: string[] };
   footer: {
