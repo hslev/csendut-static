@@ -112,7 +112,7 @@ export const hu: SiteContent = {
     eyebrow: "A te utad",
     title: "Egyedül vagy szeretteiddel. A magad módján.",
     paragraphs: [
-      "Van, aki szívesebben megy végig csendben, és van, aki egy-egy gondolatot megoszt a mellette lévővel. Mindkettő pont jó így. Úgy légy jelen, ahogy neked természetes. Csak arra kérünk, vigyázz mások csendjére is.",
+      "Egyedül is jöhetsz, és szeretteiddel is: a hét állomást együtt járhatjátok végig, de útközben mindenki csendben marad, hogy a többiek is elmélyülhessenek. Ha van egy gondolatod, amit meg szeretnél osztani, tartogasd a végére, és mondd el annak, akivel jöttél. Úgy légy jelen, ahogy neked természetes.",
     ],
     guidesIntro:
       "Az út és a hét állomás mindenkinek ugyanaz, de háromféleképpen járhatod végig. Válaszd azt, amelyik a legközelebb áll hozzád:",
@@ -198,14 +198,14 @@ export const hu: SiteContent = {
       {
         question: "Hány éves kortól ajánlott? Hozhatok gyereket?",
         answer:
-          "A Csendút 12 éves kortól ajánlott. Ha nagyobb gyerekkel érkezel, járjátok végig együtt, a saját tempótokban.",
+          "A Csendút 16 éves kortól ajánlott. Ha tizenéves gyerekkel érkezel, járjátok végig együtt, a saját tempótokban.",
       },
     ],
     walkItems: [
       {
-        question: "Kell beszélgetnem, vagy részt vennem valamiben?",
+        question: "Kell részt vennem valamiben? Beszélgethetünk séta közben?",
         answer:
-          "Nem. Senki nem kér tőled semmit: nincs vezetés, nincs feladat, és nincs közönség. Végigmehetsz csendben, vagy halkan megoszthatod a gondolataidat azzal, akivel jöttél.",
+          "Nem. Senki nem kér tőled semmit: nincs vezetés, nincs feladat, és nincs közönség. Az út végig csendben zajlik: kérjük, ne beszélgessetek séta közben, hogy mások elmélyülését ne zavarjátok. A gondolataidat megoszthatod azzal, akivel jöttél, miután kiértetek.",
       },
     ],
     datesQuestion: "Mikor jöhetek?",
