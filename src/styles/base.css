@@ -117,6 +117,34 @@ body::after {
   }
 }
 
+/*
+ * Moving between the pages (the main page and the privacy notice): the browser keeps the old page
+ * on screen and cross-fades to the new one, slowly, so there is no hard cut. Browsers without this
+ * simply navigate as usual. With reduced motion the pages swap at once.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.9s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.9s;
+  animation-timing-function: var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
 /* Text for assistive technology only. */
 .sr-only {
   position: absolute;
