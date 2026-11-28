@@ -54,9 +54,9 @@ export const hu: SiteContent = {
     headline: "Mi lenne, ha idén adventben nem sietnél tovább?",
     paragraphs: [
       "Ha megállnál egy kicsit. Ha egy órára kiléphetnél a teendők, a listák és az ünnepi készülődés forgatagából. Ha lenne egy órád, ami tényleg csak a tiéd.",
-      "A Csendút az Adventben egy csendes séta hét állomáson át, amely végigvezet a karácsony történetén – talán úgy, ahogy még sosem láttad.",
+      "A Csendút az Adventben egy csendes séta hét állomáson át, amely végigvezet a karácsony történetén. Talán úgy, ahogy még sosem láttad.",
       "Nem nézőként érkezel. Az installációk között te magad léphetsz be a történet egy-egy pillanatába: leülhetsz, körülnézhetsz, elidőzhetsz benne.",
-      "Nincs színpad, nincs előadás, és nincs közönség sem. Nem kell megfelelned senkinek, és nem kell sietned. Jöhetsz egyedül, kettesben vagy a családdal – mindenki a saját tempójában halad.",
+      "Nincs színpad, nincs előadás, és nincs közönség sem. Nem kell megfelelned senkinek, és nem kell sietned. Jöhetsz egyedül, kettesben vagy a családdal. Mindenki a saját tempójában halad.",
     ],
   },
   pause: {
@@ -66,14 +66,14 @@ export const hu: SiteContent = {
     paragraphs: [
       "Az év vége sokszor csupa rohanás: teendők, találkozások, elvárások. Adventben könnyű úgy készülődni, hogy éppen nem marad idő pont arra, amiről ez az ünnep szól. A Csendút erre egy szelíd meghívás: lassíts le, és maradj egy kicsit.",
     ],
-    highlight: "Hét állomás, egy út – és valami, ami veled marad.",
+    highlight: "Hét állomás, egy út, és valami, ami veled marad.",
   },
   path: {
     id: "az-ut",
     eyebrow: "Az út",
-    title: "Hét állomáson át – egy út befelé, amely tovább kísér.",
+    title: "Hét állomáson át, egy út befelé, amely tovább kísér.",
     paragraphs: [
-      "Az állomások egymás után következnek, és mindegyik a karácsonyi történet egy-egy pillanatát, kérdését vagy gondolatát tárja eléd. Olvashatsz, nézelődhetsz, elidőzhetsz – és ha készen állsz, továbbindulsz.",
+      "Az állomások egymás után következnek, és mindegyik a karácsonyi történet egy-egy pillanatát, kérdését vagy gondolatát tárja eléd. Olvashatsz, nézelődhetsz, elidőzhetsz, és ha készen állsz, továbbindulhatsz.",
     ],
     stationsLabel: "A hét állomás",
     stations: [
@@ -103,32 +103,32 @@ export const hu: SiteContent = {
       },
       {
         title: "Betlehem jászol",
-        text: "Ugyanaz a jászol. A történet ugyanaz – de te már nem vagy ugyanaz.",
+        text: "Ugyanaz a jászol. A történet ugyanaz, de te már nem vagy ugyanaz.",
       },
     ],
   },
   who: {
     id: "a-te-utad",
     eyebrow: "A te utad",
-    title: "Egyedül vagy szeretteiddel – a magad módján.",
+    title: "Egyedül vagy szeretteiddel. A magad módján.",
     paragraphs: [
-      "Van, aki szívesebben megy végig csendben, és van, aki egy-egy gondolatot megoszt a mellette lévővel. Mindkettő pont jó így. Úgy légy jelen, ahogy neked természetes – csak arra kérünk, vigyázz mások csendjére is.",
+      "Van, aki szívesebben megy végig csendben, és van, aki egy-egy gondolatot megoszt a mellette lévővel. Mindkettő pont jó így. Úgy légy jelen, ahogy neked természetes. Csak arra kérünk, vigyázz mások csendjére is.",
     ],
     guidesIntro:
-      "Az út mindenkinek ugyanaz, a hét állomás is\u00a0– mégis háromféleképpen járhatod végig. Válaszd azt, amelyik a legközelebb áll hozzád:",
+      "Az út mindenkinek ugyanaz, a hét állomás is, mégis háromféleképpen járhatod végig. Válaszd azt, amelyik a legközelebb áll hozzád:",
     guidesLabel: "Háromféleképpen járhatod végig",
     guides: [
       {
         name: "Szemlélődő",
-        text: "Neked szól, ha a csendben, a képekben és az imában érzed magad otthon. Lassan, szelíd szavakkal kísér: arra hív, hogy megállj, körülnézz, megérints, és belehelyezkedj a jelenetbe. Nem kell semmit megfejtened\u00a0– elég, ha jelen vagy.",
+        text: "Neked szól, ha a csendben, a képekben és az imában érzed magad otthon. Lassan, szelíd szavakkal kísér: arra hív, hogy megállj, körülnézz, megérints, és belehelyezkedj a jelenetbe. Nem kell semmit megfejtened. Elég, ha jelen vagy.",
       },
       {
         name: "Intellektuális",
-        text: "Neked szól, ha szereted érteni, mi rejlik a történet mélyén. Állomásról állomásra bibliai, történeti és rabbinikus háttér, források és elgondolkodtató kérdések kísérnek\u00a0– hogy ami az értelmedben kitisztul, lassan a szívedig is elérjen.",
+        text: "Neked szól, ha szereted érteni, mi rejlik a történet mélyén. Állomásról állomásra bibliai, történeti és rabbinikus háttér, források és elgondolkodtató kérdések kísérnek, hogy ami a fejedben letisztul, lassan a szívedig is elérjen.",
       },
       {
         name: "Felfedező",
-        text: "Neked szól, ha most ismerkedsz a keresztény hittel, vagy egyszerűen kíváncsi vagy, mit jelent a karácsony azoknak, akik hisznek. Nem kell hozzá semmilyen előismeret\u00a0– a kérdéseiddel együtt is szeretettel várunk.",
+        text: "Neked szól, ha most ismerkedsz a keresztény hittel, vagy egyszerűen kíváncsi vagy, mit jelent a karácsony azoknak, akik hisznek. Nem kell hozzá semmilyen előismeret. A kérdéseiddel együtt is szeretettel várunk.",
       },
     ],
   },
@@ -137,7 +137,7 @@ export const hu: SiteContent = {
     eyebrow: "Mikor és hol",
     title: "Találkozzunk Budaörsön, a PostArtban.",
     intro:
-      "Válaszd ki a neked kedves alkalmat, és ajándékozd meg magad ezzel a sétával. A nyitvatartási időn belül bármikor érkezhetsz.",
+      "Válaszd ki a számodra kedves alkalmat, és ajándékozd meg magad ezzel a sétával. A nyitvatartási időn belül bármikor érkezhetsz.",
     occasions: [
       { date: "2026-12-14", from: "16:00", to: "22:30" },
       { date: "2026-12-15", from: "16:00", to: "22:30" },
@@ -148,7 +148,7 @@ export const hu: SiteContent = {
     venue: {
       name: "PostArt",
       city: "Budaörs",
-      address: "Budaörs, Clementis László u. 2, 2040",
+      address: "2040 Budaörs, Clementis László u. 2.",
       mapUrl:
         "https://www.google.com/maps/place//data=!4m2!3m1!1s0x4741de229018ec63:0x1253e4d4c263e4d0?sa=X&ved=1t:8290&ictx=111",
     },
@@ -178,12 +178,12 @@ export const hu: SiteContent = {
       {
         question: "Mennyibe kerül? Kell előre jelentkezni?",
         answer:
-          "Ingyenes, regisztráció nélkül. Nem kell jegyet váltanod vagy időpontot foglalnod – egyszerűen csak gyere el.",
+          "Ingyenes, regisztráció nélkül. Nem kell jegyet váltanod vagy időpontot foglalnod. Egyszerűen csak gyere el.",
       },
       {
         question: "Mennyi ideig tart?",
         answer:
-          "Nagyjából egy órát, de ez csak irány. Mindenki a saját tempójában halad: van, aki tovább időzik egy-egy állomásnál, és van, aki hamarabb továbbindul.",
+          "Nagyjából egy órát vesz igénybe, de ez csak irány. Mindenki a saját tempójában halad: van, aki tovább időzik egy-egy állomásnál, és van, aki hamarabb továbbindul.",
       },
       {
         question: "Mi vár az állomásokon?",
@@ -203,7 +203,7 @@ export const hu: SiteContent = {
     ],
     datesQuestion: "Mikor jöhetek?",
     datesAnswer:
-      "Négy alkalommal várunk. A nyitvatartási időn belül bármikor érkezhetsz – mivel a séta nagyjából egy óra, érdemes legalább egy órával zárás előtt megérkezni.",
+      "Négy alkalommal várunk. A nyitvatartási időn belül bármikor érkezhetsz. Mivel a séta nagyjából egy óra, érdemes legalább egy órával zárás előtt megérkezni.",
     venueQuestion: "Hol van a helyszín?",
     venueNote: "Budaörs régi belvárosában, a Templom tér közelében.",
     organizerQuestion: "Kik szervezik?",
@@ -215,7 +215,7 @@ export const hu: SiteContent = {
     id: "varunk",
     headline: "Szeretettel hívunk erre a különleges adventi sétára a budaörsi PostArtba!",
     paragraphs: [
-      "Csak gyere el – ajándékozz magadnak egy órát, és engedd, hogy megszólítson valami.",
+      "Csak gyere el, ajándékozz magadnak egy órát, és engedd, hogy megszólítson valami.",
     ],
   },
   footer: {
