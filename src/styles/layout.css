@@ -1210,6 +1210,62 @@ html[data-nav="off"] .rail:not(:focus-within) {
   color: var(--accent-soft);
 }
 
+/*
+ * The chosen section: its diamond sends out one thin ring of light and its title swells a little
+ * and glows, then settles. On touch the other titles dim meanwhile, and the menu closes after.
+ */
+.rail a.chosen .dot {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  transform: rotate(45deg) scale(1.7);
+  box-shadow: 0 0 14px rgb(var(--ember-rgb) / 0.95);
+}
+
+/* One thin ring of light leaves the diamond and fades. */
+.rail a.chosen .dot::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent-light);
+  animation: chosen-ring 1.1s var(--ease) both;
+}
+
+.rail a.chosen .label {
+  color: var(--accent-light);
+  text-shadow:
+    0 0 26px rgb(var(--ember-rgb) / 0.95),
+    0 0 8px rgb(var(--ember-rgb) / 0.6),
+    0 1px 10px rgb(var(--shadow-rgb) / 0.9);
+  transform-origin: right center;
+  animation: chosen-glow 0.9s var(--ease) both;
+}
+
+@keyframes chosen-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+@keyframes chosen-glow {
+  0% {
+    transform: translate(0, -50%) scale(1);
+  }
+
+  45% {
+    transform: translate(-6px, -50%) scale(1.07);
+  }
+
+  100% {
+    transform: translate(-3px, -50%) scale(1.04);
+  }
+}
+
 .rail-toggle,
 .rail-backdrop {
   display: none;
@@ -1412,6 +1468,17 @@ html[data-nav="off"] .rail:not(:focus-within) {
     transition-delay: calc(var(--i) * 45ms);
   }
 
+  .rail.open a.chosen .label {
+    transition-delay: 0s;
+  }
+
+  /* Once a title is chosen the others step back, so the chosen one is the only light left. */
+  .rail.open.choosing a:not(.chosen) .label {
+    opacity: 0.2;
+    transition-delay: 0s;
+    transition-duration: 0.5s;
+  }
+
   .rail-backdrop {
     display: block;
     position: fixed;
@@ -1419,14 +1486,8 @@ html[data-nav="off"] .rail:not(:focus-within) {
     z-index: 10;
     padding: 0;
     border: 0;
+    /* The fade in and out is done by the component, so the menu leaves as gently as it came. */
     background: rgb(18 12 8 / 0.8);
-    animation: backdrop-in 0.35s var(--ease);
-  }
-}
-
-@keyframes backdrop-in {
-  from {
-    opacity: 0;
   }
 }
 
