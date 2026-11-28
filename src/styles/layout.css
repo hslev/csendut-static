@@ -488,27 +488,6 @@ section.unit h2 {
   padding-top: 4px;
 }
 
-.faq-dates {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.faq-dates li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: 340px;
-  padding: 3px 0;
-}
-
-.faq-dates span {
-  font-family: var(--font-display);
-  font-size: 19px;
-  color: var(--accent-soft);
-  white-space: nowrap;
-}
-
 .faq-item dt {
   position: relative;
   padding-left: 22px;

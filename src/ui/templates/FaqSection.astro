@@ -1,15 +1,11 @@
 ---
 import type { SiteContent } from "@content/index";
-import { formatDate, formatTimeRange, isTodo } from "@content/index";
-import Copy from "./Copy.astro";
 
 interface Props {
   content: SiteContent;
 }
 
-const { faq, when, organizer, contact, lang } = Astro.props.content;
-const { venue } = when;
-const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
+const { faq, organizer, contact } = Astro.props.content;
 ---
 
 <!-- Short questions and answers, all open: they are brief, so nothing hides behind a click. -->
@@ -39,41 +35,6 @@ const mapUrl = isTodo(venue.mapUrl) ? null : venue.mapUrl;
         </div>
       ))
     }
-    <div class="faq-item reveal">
-      <dt>{faq.datesQuestion}</dt>
-      <dd>
-        {faq.datesAnswer}
-        <ul class="faq-dates">
-          {
-            when.occasions.map((occasion) => {
-              const date = formatDate(occasion.date, lang);
-              return (
-                <li>
-                  <time datetime={occasion.date}>
-                    {date.month} {date.day}., {date.weekday}
-                  </time>
-                  <span>{formatTimeRange(occasion.from, occasion.to)}</span>
-                </li>
-              );
-            })
-          }
-        </ul>
-      </dd>
-    </div>
-    <div class="faq-item reveal">
-      <dt>{faq.venueQuestion}</dt>
-      <dd>
-        {venue.name}, {
-          mapUrl ? (
-            <a href={mapUrl} rel="noopener">
-              <Copy value={venue.address} />
-            </a>
-          ) : (
-            <Copy value={venue.address} />
-          )
-        }. {faq.venueNote}
-      </dd>
-    </div>
     <div class="faq-item reveal">
       <dt>{faq.organizerQuestion}</dt>
       <dd>

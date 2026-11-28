@@ -144,21 +144,14 @@ export interface SiteContent {
   faq: SectionBase & {
     /**
      * Questions answered in plain text. Never claim "free" unless `when.freeEntryConfirmed`.
-     * The Venue and the organizer get their own answers, built from `when.venue`, `organizer`
-     * and `contact`, and close the list.
+     * The organizer gets its own answer, built from `organizer` and `contact`, and closes the list.
      */
     items: FaqItem[];
     /**
-     * Questions about the walk itself. They open the second column, above the dates, the Venue and
-     * the organizer, and on a phone follow `items`.
+     * Questions about the walk itself. They open the second column, above the organizer, and on a
+     * phone follow `items`.
      */
     walkItems: FaqItem[];
-    /** Answered with the Occasions, listed from `when.occasions`, after `datesAnswer`. */
-    datesQuestion: string;
-    datesAnswer: string;
-    venueQuestion: string;
-    /** How to find the Venue, shown after its name and address. */
-    venueNote: string;
     organizerQuestion: string;
     /**
      * One sentence naming who runs the Csendút. The middle part is the congregation's name and

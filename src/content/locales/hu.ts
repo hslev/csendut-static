@@ -110,9 +110,9 @@ export const hu: SiteContent = {
   who: {
     id: "a-te-utad",
     eyebrow: "A te utad",
-    title: "Egyedül vagy szeretteiddel. A magad módján.",
+    title: "Egyedül vagy társaságban, de a magad útján.",
     paragraphs: [
-      "Egyedül is jöhetsz, és szeretteiddel is: a hét állomást együtt járhatjátok végig, de útközben mindenki csendben marad, hogy a többiek is elmélyülhessenek. Ha van egy gondolatod, amit meg szeretnél osztani, tartogasd a végére, és mondd el annak, akivel jöttél. Úgy légy jelen, ahogy neked természetes.",
+      "Egyedül és társaságban is érkezhetsz. A séta közben viszont mindenki önállóan halad, így te is zavartalanul elmélyülhetsz a saját gondolataidban. A séta végén a tapasztalataidat megoszthatod azokkal, akikkel érkeztél.",
     ],
     guidesIntro:
       "Az út és a hét állomás mindenkinek ugyanaz, de háromféleképpen járhatod végig. Válaszd azt, amelyik a legközelebb áll hozzád:",
@@ -120,15 +120,15 @@ export const hu: SiteContent = {
     guides: [
       {
         name: "Szemlélődő",
-        text: "Neked szól, ha jólesik elcsendesedni, és szívesebben érzékelsz, mint elemzel. Lassan, szelíd szavakkal kísér: arra hív, hogy megállj, körülnézz, megérints, és belehelyezkedj a jelenetbe. Nem kell semmit megfejtened. Elég, ha jelen vagy.",
+        text: "Neked szól, ha jólesik elcsendesedni, és szívesebben érzékelsz, mint elemzel. Arra hív, hogy megállj, körülnézz, megérints, és belehelyezkedj a jelenetbe. Nem kell semmit megfejtened. Elég, ha jelen vagy.",
       },
       {
         name: "Intellektuális",
-        text: "Neked szól, ha szereted érteni, mi rejlik egy történet mélyén. Állomásról állomásra történeti háttér, a korabeli zsidó hagyományok magyarázata, források és elgondolkodtató kérdések kísérnek. Ami a fejedben letisztul, talán a szívedig is elér.",
+        text: "Neked szól, ha szeretsz a dolgok mélyére ásni. Állomásról állomásra a történet kontextusa, a korabeli zsidó hagyományok magyarázata, a források és az elgondolkodtató kérdések kísérnek. Ami a fejedben letisztul, talán a szívedig is elér.",
       },
       {
         name: "Felfedező",
-        text: "Neked szól, ha most találkozol először ezzel a történettel, vagy egyszerűen kíváncsi vagy, miért ilyen fontos a karácsony a keresztényeknek. Egyszerű szavakkal kísér, és nem kell hozzá semmilyen előismeret. A kérdéseidet és a kételyeidet is nyugodtan hozhatod.",
+        text: "Neked szól, ha még keresed a saját válaszaidat, vagy ha egyszerűen kíváncsi vagy, miért ilyen fontos a karácsony a keresztényeknek. A kérdéseidet és a kételyeidet is nyugodtan hozhatod.",
       },
     ],
   },
@@ -137,7 +137,7 @@ export const hu: SiteContent = {
     eyebrow: "Mikor és hol",
     title: "Találkozzunk Budaörsön, a PostArtban.",
     intro:
-      "Válassz egy neked megfelelő alkalmat, és ajándékozd meg magad ezzel a sétával. A nyitvatartási időn belül bármikor érkezhetsz.",
+      "Négy alkalom közül választhatsz. A nyitvatartási időn belül bármikor érkezhetsz, de a séta nagyjából egy óráig tart, ezért zárás előtt legalább egy órával érdemes megérkezni.",
     occasions: [
       { date: "2026-12-14", from: "16:00", to: "22:30" },
       { date: "2026-12-15", from: "16:00", to: "22:30" },
@@ -173,32 +173,16 @@ export const hu: SiteContent = {
       {
         question: "Mi ez pontosan?",
         answer:
-          "Egy imaséta, vagyis egy régi keresztény hagyományt követő, csendes séta: lassan haladsz, minden megállónál elcsendesedsz, és figyelsz arra, ami benned megmozdul. Aki hisz, imádkozhat közben, aki nem, egyszerűen elgondolkodhat. Mindkettő ugyanúgy helyénvaló. Egy kép, egy rövid szöveg vagy egy kérdés segít elindulni, aztán addig maradsz, ameddig jólesik. A hét állomás Jézus történetét járja körül, a jászoltól a keresztig, majd újra vissza a jászolhoz.",
-      },
-      {
-        question: "Kell hívőnek lennem?",
-        answer:
-          "Nem. Sem hitre, sem vallási vagy teológiai tudásra nincs szükséged, és semmit nem kell elfogadnod ahhoz, hogy eljöhess. Az állomások Jézus történetét mutatják be úgy, ahogy a Biblia elmondja, és mindenkit szeretettel várunk: azt is, aki hisz, azt is, aki keres, és azt is, aki csak kíváncsi. Ha most találkozol először ezzel a történettel, válaszd a Felfedezőt: kifejezetten neked szól.",
+          "Egy csendes séta közben végzett elmélkedés, amelynek során lassan haladva elmélyedhetsz a gondolataidban, megéléseidben és érzeteidben. Minden megállónál egy kép, egy rövid szöveg vagy egy kérdés segít elindulni.",
       },
       {
         question: "Mennyibe kerül? Kell előre jelentkezni?",
-        answer:
-          "Ingyenes, regisztráció nélkül. Nem kell jegyet váltanod vagy időpontot foglalnod. Egyszerűen csak gyere el.",
-      },
-      {
-        question: "Mennyi ideig tart?",
-        answer:
-          "Nagyjából egy órát vesz igénybe, de nem kell az órát nézned. Mindenki a saját tempójában halad: van, aki tovább időzik egy-egy állomásnál, és van, aki hamarabb továbbindul.",
-      },
-      {
-        question: "Mi vár az állomásokon?",
-        answer:
-          "Hét installáció, amely a karácsony történetének egy-egy pillanatát idézi meg szalmával, kővel, tompa fénnyel és csenddel. Rövid szövegek segítenek elcsendesedni és elgondolkodni, és van, ahol le is ülhetsz.",
+        answer: "Ingyenes, regisztráció nélkül. Nem kell jegyet váltanod vagy időpontot foglalnod.",
       },
       {
         question: "Hány éves kortól ajánlott?",
         answer:
-          "A Csendút 16 éves kortól ajánlott: az állomások hosszabb elcsendesedésre és elmélyült gondolkodásra hívnak, és ez ebben a korban válhat igazán személyes élménnyé. Ha 16 év feletti gyerekeddel érkezel, járjátok végig együtt, a saját tempótokban.",
+          "A Csendút 16 éves kortól ajánlott: az állomások hosszabb elcsendesedésre és elmélyült gondolkodásra hívnak.",
       },
       {
         question: "Hozhatok kisebb gyereket? Van gyermekfelügyelet?",
@@ -208,16 +192,11 @@ export const hu: SiteContent = {
     ],
     walkItems: [
       {
-        question: "Kell részt vennem valamiben? Beszélgethetünk séta közben?",
+        question: "Kell részt vennem valamiben?",
         answer:
-          "Nem. Senki nem kér tőled semmit: nincs vezetés, nincs feladat, és nincs közönség. Az út végig csendben zajlik: kérjük, ne beszélgessetek séta közben, hogy mások elmélyülését ne zavarjátok. A gondolataidat megoszthatod azzal, akivel jöttél, miután kiértetek.",
+          "Nem. Nincs vezetés, nincs feladat, és nincs közönség. Csak te vagy, és az, amit útközben megélsz. Nem kell megosztanod semmit, beszélgetned sem kell. Ez az idő most csak a tiéd.",
       },
     ],
-    datesQuestion: "Mikor jöhetek?",
-    datesAnswer:
-      "Négy alkalommal várunk. A nyitvatartási időn belül bármikor érkezhetsz. Mivel a séta nagyjából egy óra, zárás előtt legalább egy órával érdemes megérkezni.",
-    venueQuestion: "Hol van a helyszín?",
-    venueNote: "Budaörs régi belvárosában, a Templom tér közelében.",
     organizerQuestion: "Kik szervezik?",
     organizerAnswer: {
       before: "A Csendút az Adventben a budaörsi ",
