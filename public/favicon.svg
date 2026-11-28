@@ -1,7 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Csendút</title>
-  <rect width="64" height="64" rx="14" fill="#2a1e15"/>
-  <path d="M43.5 19.5A17.5 17.5 0 1 0 43.5 44.5" fill="none" stroke="#fdcd88" stroke-width="6.5" stroke-linecap="round"/>
-  <path d="M46.5 41.5c-3.4 0-5.6-2.3-5.6-5.2 0-3.4 3.2-5 3.9-9.4 3.9 2.6 7.3 5.4 7.3 9.6 0 3-2.4 5-5.6 5z" fill="#ffb25e"/>
-  <path d="M46.6 41.5c-1.7 0-2.8-1.2-2.8-2.7 0-1.8 1.7-2.7 2.1-4.9 2 1.4 3.5 2.8 3.5 4.9 0 1.6-1.1 2.7-2.8 2.7z" fill="#fee1b0"/>
+  <defs>
+    <radialGradient id="glow" cx="32" cy="32" r="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ea9f4a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ea9f4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="straw" x1="13" y1="51" x2="51" y2="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dba665"/>
+      <stop offset="0.6" stop-color="#fdcd88"/>
+      <stop offset="1" stop-color="#fee1b0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#1a130d"/>
+  <rect width="64" height="64" rx="14" fill="url(#glow)"/>
+  <!-- A single straw lying across the square, with a slight bow, a highlight and one joint. -->
+  <path d="M13 51Q30 36 51 13" fill="none" stroke="url(#straw)" stroke-width="4.5"/>
+  <path d="M13.8 49.6Q29.8 35.4 49.6 13.6" fill="none" stroke="#fff3dc" stroke-opacity="0.5" stroke-width="0.9"/>
+  <path d="M27.4 37.1l3 3.1" stroke="#b07a42" stroke-width="1.3"/>
 </svg>
