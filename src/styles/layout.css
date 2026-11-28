@@ -830,6 +830,8 @@ html[data-nav="off"] .rail:not(:focus-within) {
   text-shadow:
     0 0 16px rgb(var(--ember-rgb) / 0.5),
     0 1px 10px rgb(var(--shadow-rgb) / 0.9);
+  /* Padding makes the whole title a comfortable target, not just its letters. */
+  padding: 10px 6px 10px 14px;
   opacity: 0;
   transform: translate(14px, -50%);
   pointer-events: none;
@@ -849,6 +851,17 @@ html[data-nav="off"] .rail:not(:focus-within) {
 .rail a:focus-visible .label {
   opacity: 1;
   transform: translate(0, -50%);
+  /* Only while shown, so a hidden title never catches clicks meant for the page. */
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Pointing at the title itself keeps it lit, so it can be reached from the diamond. */
+.rail a:hover .label {
+  color: var(--accent-light);
+  text-shadow:
+    0 0 20px rgb(var(--ember-rgb) / 0.8),
+    0 1px 10px rgb(var(--shadow-rgb) / 0.9);
 }
 
 .rail a[aria-current="true"] .label {
@@ -993,8 +1006,11 @@ html[data-nav="off"] .rail:not(:focus-within) {
     height: 340px;
     margin: 12px calc(-1 * (var(--page-pad) + 20px)) 0 calc(-1 * var(--page-pad));
   }
+}
 
-  /* Touch: bigger targets, and a tap on the rail opens every title. */
+/* Small windows and any touch screen, however wide, where there is no hover to show a title. */
+@media (max-width: 760px), (pointer: coarse) {
+  /* Touch: bigger targets, and a tap on the rail opens every title, which are then pressable. */
   .rail {
     right: 2px;
   }
@@ -1028,7 +1044,10 @@ html[data-nav="off"] .rail:not(:focus-within) {
   .rail.open .label {
     opacity: 1;
     transform: translate(0, -50%);
+    pointer-events: auto;
+    cursor: pointer;
     font-size: 23px;
+    padding-block: 12px;
     transition-delay: calc(var(--i) * 45ms);
   }
 
