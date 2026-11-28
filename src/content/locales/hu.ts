@@ -98,7 +98,7 @@ export const hu: SiteContent = {
   who: {
     id: "kivel",
     eyebrow: "Kivel",
-    title: "Amit előre érdemes tudni",
+    title: "Egyedül vagy szeretteiddel, a saját tempódban.",
     highlights: ["12 éves kortól ajánlott"],
     paragraphs: [
       "Van, aki csendben szeret végigmenni az állomásokon. Más szívesen oszt meg egy gondolatot valakivel. Mindkettő rendben van. A Csendút teret ad annak, hogy úgy kapcsolódj, ahogyan számodra természetes. Kérjük tartsd tiszteletben, hogy mások esetleg csendre vágynak.",
