@@ -13,7 +13,7 @@ import {
   Vector3,
 } from "three";
 import { createRockTextures } from "./rock-texture";
-import type { Terrain } from "./terrain";
+import { RENEWAL, type Terrain } from "./terrain";
 
 /** No rock lies on the heap's own ground, where it would only be taken for a straw. */
 const INNER = 3.6;
@@ -137,8 +137,8 @@ function createRockGeometry(rng: Rng): BufferGeometry {
 
 export interface Rocks {
   group: Group;
-  /** Sets the rocks back on the ground after it has moved a little. */
-  refresh(): void;
+  /** Sets a few rocks back on the ground each frame, as it moves, so all are done every few seconds. */
+  update(dt: number): void;
 }
 
 /**
@@ -246,26 +246,39 @@ export function createRocks(rng: Rng, terrain: Terrain): Rocks {
     group.add(mesh);
   }
 
-  /** Sets every rock on the ground as it is now. The dunes move, and the rocks must move with them. */
-  const refresh = (): void => {
-    for (const { mesh, index, spot, turn, scale } of rocks) {
-      const { x, z, size } = spot;
-      // The rock lies on the ground's slope, not on a level that is not there.
-      const h = 0.3;
-      slope.set(
-        terrain.height(x - h, z) - terrain.height(x + h, z),
-        2 * h,
-        terrain.height(x, z - h) - terrain.height(x, z + h),
-      );
-      slope.normalize();
-      lean.setFromUnitVectors(UP, slope);
-      lean.multiply(spin.setFromAxisAngle(UP, turn));
-      // Its flat underside is sunk into the sand, so only the upper part shows.
-      place.set(x, terrain.height(x, z) + size * 0.05, z);
-      mesh.setMatrixAt(index, matrix.compose(place, lean, scale));
-      mesh.instanceMatrix.needsUpdate = true;
-    }
+  /** Sets one rock on the ground as it is now. The dunes move, and the rocks must move with them. */
+  const seat = ({ mesh, index, spot, turn, scale }: Rock): void => {
+    const { x, z, size } = spot;
+    // The rock lies on the ground's slope, not on a level that is not there.
+    const h = 0.3;
+    slope.set(
+      terrain.height(x - h, z) - terrain.height(x + h, z),
+      2 * h,
+      terrain.height(x, z - h) - terrain.height(x, z + h),
+    );
+    slope.normalize();
+    lean.setFromUnitVectors(UP, slope);
+    lean.multiply(spin.setFromAxisAngle(UP, turn));
+    // Its flat underside is sunk into the sand, so only the upper part shows.
+    place.set(x, terrain.height(x, z) + size * 0.05, z);
+    mesh.setMatrixAt(index, matrix.compose(place, lean, scale));
+    mesh.instanceMatrix.needsUpdate = true;
   };
-  refresh();
-  return { group, refresh };
+  for (const rock of rocks) seat(rock);
+
+  let next = 0;
+  let owed = 0;
+  return {
+    group,
+    update(dt) {
+      owed += (Math.max(0, dt) / RENEWAL) * rocks.length;
+      const count = Math.floor(owed);
+      owed -= count;
+      for (let n = 0; n < count && rocks.length > 0; n++) {
+        const rock = rocks[next];
+        if (rock) seat(rock);
+        next = (next + 1) % rocks.length;
+      }
+    },
+  };
 }

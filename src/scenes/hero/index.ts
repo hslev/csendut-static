@@ -88,9 +88,10 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
     update(dt, elapsed) {
       smoothed = damp(smoothed, inputs.scroll.get().progress, 2.2, dt);
       pose(elapsed);
-      // The dunes move very slowly. The rocks are set down again each time the ground is renewed.
+      // The dunes move very slowly and smoothly. A few rocks are set down again every frame.
       terrain.setTime(elapsed);
-      if (ground.update(dt)) rocks.refresh();
+      ground.update(elapsed);
+      rocks.update(dt);
       motes.update(dt, elapsed);
       sand.update(dt, elapsed);
       falling.update(dt, elapsed);
@@ -98,6 +99,9 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
     still() {
       smoothed = inputs.scroll.get().progress;
       pose(0);
+      // Drawn still, the dunes are shown as they were first laid.
+      terrain.setTime(0);
+      ground.update(0);
       falling.pause();
     },
     resize(width, height) {

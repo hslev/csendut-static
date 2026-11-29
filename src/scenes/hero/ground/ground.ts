@@ -10,6 +10,8 @@ import {
   RepeatWrapping,
   SRGBColorSpace,
   Vector2,
+  Vector3,
+  type WebGLProgramParametersWithUniforms,
 } from "three";
 import { valueNoise } from "./noise";
 import { DUNE_HEIGHT, type Terrain, WIND } from "./terrain";
@@ -19,6 +21,7 @@ const SIZE = 768;
 const GROUND_SIZE = 48;
 const SEGMENTS = 192;
 const REPEAT = 6;
+const COLUMNS = SEGMENTS + 1;
 /** Whole ripple cycles across the skin, so the wind ripples run along the wind and still tile. */
 const RIPPLE_CYCLES = [32, 14] as const;
 
@@ -132,42 +135,80 @@ function createSandMaps(rng: Rng): { map: CanvasTexture; normal: CanvasTexture }
   return { map, normal };
 }
 
-/** How long the whole ground takes to renew itself from the moving terrain, in seconds. */
-const RENEWAL = 2.5;
+/**
+ * Seconds between the snapshots of the moving terrain that the ground is drawn from. The ground
+ * blends smoothly from one to the next, so it moves continuously and never in steps.
+ */
+const SNAPSHOT = 4;
+/** A snapshot is ready this far into the blend before it, so a slow frame never waits for it. */
+const READY_BY = 0.85;
 
 export interface Ground {
   mesh: Mesh;
-  /**
-   * Brings the ground a little closer to the terrain as it is now: a few rows each frame, so
-   * that the whole of it is renewed every `RENEWAL` seconds. Returns true on the frame that
-   * finishes a round, when whatever sits on the ground should be set down again.
-   */
-  update(dt: number): boolean;
+  /** Moves the ground on to `seconds` since the start. Call every frame the scene is animated. */
+  update(seconds: number): void;
+}
+
+/** The ground's three snapshots of the terrain, kept on the graphics card and blended there. */
+const DUNE_PARS = /* glsl */ `
+attribute vec3 duneHeight;
+attribute vec3 duneSlopeX;
+attribute vec3 duneSlopeY;
+uniform vec3 duneWeights;
+`;
+
+/**
+ * Lifts the flat plane into the dunes. The shader blends the snapshots by `duneWeights`, takes
+ * the slope for its normal, and dries the colour on the crests and dampens it in the hollows.
+ */
+function raiseDunes(shader: WebGLProgramParametersWithUniforms, weights: { value: Vector3 }): void {
+  shader.uniforms.duneWeights = weights;
+  shader.vertexShader = shader.vertexShader
+    .replace("#include <common>", `#include <common>\n${DUNE_PARS}`)
+    .replace(
+      "#include <color_vertex>",
+      /* glsl */ `#include <color_vertex>
+      float duneLift = dot( duneWeights, duneHeight );
+      #ifdef USE_COLOR
+        vColor *= 1.0 + 0.28 * ( duneLift / ${DUNE_HEIGHT.toFixed(2)} - 0.35 );
+      #endif`,
+    )
+    .replace(
+      "#include <beginnormal_vertex>",
+      /* glsl */ `#include <beginnormal_vertex>
+      objectNormal = normalize( vec3( -dot( duneWeights, duneSlopeX ), -dot( duneWeights, duneSlopeY ), 1.0 ) );`,
+    )
+    .replace(
+      "#include <begin_vertex>",
+      /* glsl */ `#include <begin_vertex>
+      transformed.z += duneLift;`,
+    );
+}
+
+interface Snapshots {
+  /** Samples the terrain at `seconds` into snapshot `slot`, rows `from` up to `to`. */
+  fill(slot: number, seconds: number, from: number, to: number): void;
+  rows: number;
 }
 
 /**
- * The ground's shape and its broad colour. The plane is lifted into the dunes of `terrain`, and
- * patches of lighter and darker earth are painted into vertex colours so the repeating sand never
- * reads as a pattern. Crests are drier and paler, the hollows damper and darker, and the ground
- * darkens a little under and around the pile, where chaff and shade gather.
+ * The ground's shape and its broad colour. The plane stays flat on the CPU: the dunes are three
+ * snapshots of the terrain in vertex attributes, which the shader blends. Patches of lighter and
+ * darker earth are painted into vertex colours so the repeating sand never reads as a pattern,
+ * and the ground darkens a little under and around the pile, where chaff and shade gather.
  */
 function createGroundGeometry(
   rng: Rng,
   terrain: Terrain,
-): { geometry: PlaneGeometry; renew: Renewal } {
+): { geometry: PlaneGeometry; snapshots: Snapshots } {
   const geometry = new PlaneGeometry(GROUND_SIZE, GROUND_SIZE, SEGMENTS, SEGMENTS);
   const position = geometry.attributes.position;
   const broad = valueNoise(rng, 6);
   const fine = valueNoise(rng, 16);
   const count = position?.count ?? 0;
-  const columns = SEGMENTS + 1;
-  /** The tone of each vertex before the dunes dry or dampen it. */
-  const tone = new Float32Array(count);
   const colors = new Float32Array(count * 3);
-  const normals = new Float32Array(count * 3);
-  const heights = new Float32Array(count);
   // The plane is turned flat, so its local y becomes the world's -z. Patches are drawn out along
-  // the wind as drifts are, and keep to where the wind began.
+  // the wind as drifts are.
   const along = Math.cos(WIND);
   const across = Math.sin(WIND);
   for (let i = 0; i < count; i++) {
@@ -178,106 +219,126 @@ function createGroundGeometry(
     const stretch = broad((u * along - v * across) * 4 + 8, (u * across + v * along) * 9 + 8);
     const patch = stretch * 0.7 + fine(u * 16, v * 16) * 0.3;
     const nearPile = Math.exp(-(x * x + y * y) / 9) * 0.22 + Math.exp(-(x * x + y * y) / 2.6) * 0.1;
-    tone[i] = (0.78 + 0.4 * patch) * (1 - nearPile);
+    const shade = (0.78 + 0.4 * patch) * (1 - nearPile);
+    colors[i * 3] = shade;
+    colors[i * 3 + 1] = shade * 0.97;
+    colors[i * 3 + 2] = shade * 0.93;
   }
+  geometry.setAttribute("color", new BufferAttribute(colors, 3));
 
-  /** Reads the terrain into the rows `from` up to `to`, without touching the mesh. */
-  const sample = (from: number, to: number): void => {
+  const heights = new BufferAttribute(new Float32Array(count * 3), 3).setUsage(DynamicDrawUsage);
+  const slopesX = new BufferAttribute(new Float32Array(count * 3), 3).setUsage(DynamicDrawUsage);
+  const slopesY = new BufferAttribute(new Float32Array(count * 3), 3).setUsage(DynamicDrawUsage);
+  geometry.setAttribute("duneHeight", heights);
+  geometry.setAttribute("duneSlopeX", slopesX);
+  geometry.setAttribute("duneSlopeY", slopesY);
+  /** Each snapshot's heights as they are sampled, before their slopes can be worked out. */
+  const staged = [0, 1, 2].map(() => new Float32Array(count));
+
+  const step = GROUND_SIZE / SEGMENTS;
+  /** Works out the slope of the rows `from` up to `to` of a snapshot, and writes them out. */
+  const write = (slot: number, from: number, to: number): void => {
+    const h = staged[slot];
+    if (!h || to <= from) return;
     for (let row = from; row < to; row++) {
-      for (let column = 0; column < columns; column++) {
-        const i = row * columns + column;
-        heights[i] = terrain.height(position?.getX(i) ?? 0, -(position?.getY(i) ?? 0));
+      for (let column = 0; column < COLUMNS; column++) {
+        const i = row * COLUMNS + column;
+        const lift = h[i] ?? 0;
+        // Row 0 is the far edge, where local y is greatest.
+        const east = h[row * COLUMNS + Math.min(column + 1, COLUMNS - 1)] ?? lift;
+        const west = h[row * COLUMNS + Math.max(column - 1, 0)] ?? lift;
+        const north = h[Math.max(row - 1, 0) * COLUMNS + column] ?? lift;
+        const south = h[Math.min(row + 1, COLUMNS - 1) * COLUMNS + column] ?? lift;
+        heights.array[i * 3 + slot] = lift;
+        slopesX.array[i * 3 + slot] = (east - west) / (2 * step);
+        slopesY.array[i * 3 + slot] = (north - south) / (2 * step);
       }
+    }
+    for (const attribute of [heights, slopesX, slopesY]) {
+      attribute.addUpdateRange(from * COLUMNS * 3, (to - from) * COLUMNS * 3);
+      attribute.needsUpdate = true;
     }
   };
 
-  /** Writes what has been sampled into the mesh: heights, the slope they make, and colour. */
-  const apply = (): void => {
-    if (!position) return;
-    const step = GROUND_SIZE / SEGMENTS;
-    for (let row = 0; row < columns; row++) {
-      for (let column = 0; column < columns; column++) {
-        const i = row * columns + column;
-        const lift = heights[i] ?? 0;
-        position.setZ(i, lift);
-        // Slope from the neighbours. Row 0 is the far edge, where local y is greatest.
-        const east = heights[row * columns + Math.min(column + 1, columns - 1)] ?? lift;
-        const west = heights[row * columns + Math.max(column - 1, 0)] ?? lift;
-        const north = heights[Math.max(row - 1, 0) * columns + column] ?? lift;
-        const south = heights[Math.min(row + 1, columns - 1) * columns + column] ?? lift;
-        const dx = (east - west) / (2 * step);
-        const dy = (north - south) / (2 * step);
-        const length = Math.hypot(dx, dy, 1);
-        normals[i * 3] = -dx / length;
-        normals[i * 3 + 1] = -dy / length;
-        normals[i * 3 + 2] = 1 / length;
-        const dry = 1 + 0.28 * (lift / DUNE_HEIGHT - 0.35);
-        const shade = (tone[i] ?? 1) * dry;
-        colors[i * 3] = shade;
-        colors[i * 3 + 1] = shade * 0.97;
-        colors[i * 3 + 2] = shade * 0.93;
+  const fill: Snapshots["fill"] = (slot, seconds, from, to) => {
+    const h = staged[slot];
+    if (!h || to <= from) return;
+    for (let row = from; row < to; row++) {
+      for (let column = 0; column < COLUMNS; column++) {
+        const i = row * COLUMNS + column;
+        h[i] = terrain.heightAt(position?.getX(i) ?? 0, -(position?.getY(i) ?? 0), seconds);
       }
     }
-    position.needsUpdate = true;
+    // A row's slope needs the row after it, so the last row sampled waits, unless it is the last.
+    write(slot, Math.max(0, from - 1), to === COLUMNS ? to : to - 1);
   };
 
-  sample(0, columns);
-  apply();
-  // These are rewritten every few seconds for as long as the page is open.
-  const normalAttribute = new BufferAttribute(normals, 3).setUsage(DynamicDrawUsage);
-  const colorAttribute = new BufferAttribute(colors, 3).setUsage(DynamicDrawUsage);
-  geometry.setAttribute("normal", normalAttribute);
-  geometry.setAttribute("color", colorAttribute);
-  if (position instanceof BufferAttribute) position.setUsage(DynamicDrawUsage);
-  return { geometry, renew: { sample, apply, rows: columns } };
-}
-
-interface Renewal {
-  sample(from: number, to: number): void;
-  apply(): void;
-  rows: number;
+  return { geometry, snapshots: { fill, rows: COLUMNS } };
 }
 
 /** Dusty, sandy ground in low dunes, which fades into the page background through the fog. */
 export function createGround(rng: Rng, terrain: Terrain): Ground {
   const { map, normal } = createSandMaps(rng);
-  const { geometry, renew } = createGroundGeometry(rng, terrain);
-  const mesh = new Mesh(
-    geometry,
-    new MeshStandardMaterial({
-      map,
-      normalMap: normal,
-      normalScale: new Vector2(1, 1),
-      vertexColors: true,
-      roughness: 1,
-      metalness: 0,
-    }),
-  );
+  const { geometry, snapshots } = createGroundGeometry(rng, terrain);
+  const weights = { value: new Vector3(1, 0, 0) };
+  const material = new MeshStandardMaterial({
+    map,
+    normalMap: normal,
+    normalScale: new Vector2(1, 1),
+    vertexColors: true,
+    roughness: 1,
+    metalness: 0,
+  });
+  material.onBeforeCompile = (shader) => raiseDunes(shader, weights);
+  const mesh = new Mesh(geometry, material);
   mesh.rotation.x = -Math.PI / 2;
   mesh.receiveShadow = true;
-
-  // The sand's ripples turn with the wind, about the middle of the skin.
   for (const texture of [map, normal]) texture.center.set(0.5, 0.5);
 
-  let row = 0;
-  let owed = 0;
+  /** The snapshot the ground is blending from, by its number since the start. */
+  let shown = -1;
+  /** How far the hidden snapshot, two ahead, has been filled. */
+  let filled = 0;
+  const slot = (index: number): number => ((index % 3) + 3) % 3;
+
+  /** Fills the two snapshots either side of now in one go, at the start or after a long pause. */
+  const restart = (index: number): void => {
+    for (const ahead of [0, 1]) {
+      snapshots.fill(slot(index + ahead), (index + ahead) * SNAPSHOT, 0, snapshots.rows);
+    }
+    shown = index;
+    filled = 0;
+  };
+
   return {
     mesh,
-    update(dt) {
-      owed += (Math.max(0, dt) / RENEWAL) * renew.rows;
-      const rows = Math.min(Math.floor(owed), renew.rows - row);
-      if (rows <= 0) return false;
-      owed -= rows;
-      renew.sample(row, row + rows);
-      row += rows;
-      if (row < renew.rows) return false;
-      row = 0;
-      renew.apply();
-      for (const name of ["normal", "color"]) geometry.getAttribute(name).needsUpdate = true;
+    update(seconds) {
+      const t = Math.max(0, seconds);
+      const index = Math.floor(t / SNAPSHOT);
+      if (shown < 0 || index > shown + 1 || index < shown) {
+        restart(index);
+      } else if (index === shown + 1) {
+        // On to the next blend: finish the snapshot it will blend toward, if a slow frame left any.
+        snapshots.fill(slot(shown + 2), (shown + 2) * SNAPSHOT, filled, snapshots.rows);
+        shown = index;
+        filled = 0;
+      }
+      // The snapshot two ahead is filled a few rows at a time while the ground blends toward the
+      // one before it, so it is ready long before it is needed.
+      const through = (t - shown * SNAPSHOT) / SNAPSHOT;
+      const due = Math.min(snapshots.rows, Math.ceil((through / READY_BY) * snapshots.rows));
+      if (due > filled) {
+        snapshots.fill(slot(shown + 2), (shown + 2) * SNAPSHOT, filled, due);
+        filled = due;
+      }
+      const w = weights.value.set(0, 0, 0);
+      w.setComponent(slot(shown), 1 - through);
+      w.setComponent(slot(shown + 1), through);
+
+      // The sand's ripples turn with the wind, about the middle of the skin.
       const turned = terrain.wind() - WIND;
       map.rotation = turned;
       normal.rotation = turned;
-      return true;
     },
   };
 }
