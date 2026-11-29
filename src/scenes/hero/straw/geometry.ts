@@ -48,8 +48,8 @@ export function randomStemShape(rng: Rng): StemShape {
     wave: rng.gauss() * (curved ? 0.09 : 0.03),
     flatten: rng.range(0.55, 1),
     taper: rng.range(0.05, 0.28),
-    cutTop: rng.range(-2.4, 2.4),
-    cutBottom: rng.range(-2.4, 2.4),
+    cutTop: rng.range(-1.4, 1.4),
+    cutBottom: rng.range(-1.4, 1.4),
     nodes,
     kinks,
     twist: rng.range(-0.18, 0.18),
@@ -89,8 +89,8 @@ function centreline(shape: StemShape, y: number): { offset: number; slope: numbe
 export function createStemGeometry(shape: StemShape): BufferGeometry {
   // A split stem is an open shell, a little more than half a tube, opened out flat.
   const geometry = shape.split
-    ? new CylinderGeometry(1, 1, 1, 7, RINGS, true, 0, Math.PI * 1.15)
-    : new CylinderGeometry(1, 1, 1, 7, RINGS, true);
+    ? new CylinderGeometry(1, 1, 1, 10, RINGS, true, 0, Math.PI * 1.15)
+    : new CylinderGeometry(1, 1, 1, 12, RINGS, true);
   const position = geometry.attributes.position;
   if (!position) return geometry;
 
@@ -110,7 +110,10 @@ export function createStemGeometry(shape: StemShape): BufferGeometry {
     bend[i * 2] = line.offset - mean;
     bend[i * 2 + 1] = line.slope;
 
-    const radius = 1 - shape.taper * along;
+    // A cut end is a little pinched, as dried straw closes up, so no end is a hard square rim.
+    const fromEnd = Math.min(along, 1 - along) * RINGS;
+    const pinch = 0.74 + 0.26 * Math.min(1, fromEnd);
+    const radius = (1 - shape.taper * along) * pinch;
     x *= radius * (shape.split ? 1.35 : 1);
     z *= radius * shape.flatten * (shape.split ? 0.45 : 1);
 

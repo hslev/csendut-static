@@ -300,8 +300,8 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
   });
   fill(tail, 4, () => drop(tailTarget(), stemSize(), false));
   fill(options.chaff, 4, () => {
-    const length = rng.range(0.03, 0.16);
-    return drop(chaffTarget(), { length, radius: rng.range(0.008, 0.013) }, false);
+    const length = rng.range(0.07, 0.2);
+    return drop(chaffTarget(), { length, radius: rng.range(0.006, 0.01) }, false);
   });
 
   /*
