@@ -25,12 +25,14 @@ const PILE_SCALE = 0.72;
 const DAMP_STRAW = 0x9c8458;
 /** Slots per variant kept for straws that land later. Fixed, so the pile never grows. */
 const LOOSE_PER_VARIANT = 25;
+/** Stems a second the heap loses when the tier falls. A trickle, so it is never seen as a jump. */
+const THIN_RATE = 240;
 
 /** What the falling layer borrows from the pile: its straw look and a way to join it. */
 export interface StrawKit {
   geometries: BufferGeometry[];
   material: MeshStandardMaterial;
-  /** The heap as it is now. It changes when the density changes. */
+  /** The heap's surface. It is the same at every density. */
   readonly surface: PileSurface;
   /** Adds a landed straw to the pile, replacing the oldest loose one of its variant. */
   adopt(piece: StrawPiece): void;
@@ -39,8 +41,10 @@ export interface StrawKit {
 export interface StrawPile {
   object: Group;
   kit: StrawKit;
-  /** 0..1 share of the full pile. Rebuilds the arrangement for that count. */
+  /** 0..1 share of the full pile's stems to show. The same heap, thinned, never rearranged. */
   setDensity(density: number): void;
+  /** Thins the heap toward that share, a little each frame. It grows only as straws land. */
+  update(dt: number): void;
   dispose(): void;
 }
 
@@ -80,32 +84,25 @@ export function createStrawPile(): StrawPile {
   const matrix = new Matrix4();
   const color = new Color();
 
-  /** Writes one straw into a slot of its variant's mesh. */
-  function write(piece: StrawPiece, slot: number, colorRng: () => number): void {
+  /** Writes one straw into a slot of its variant's mesh. The rolls pick its tint and its light. */
+  function write(piece: StrawPiece, slot: number, tintRoll: number, lightRoll: number): void {
     const mesh = meshes[piece.variant];
     if (!mesh) return;
     mesh.setMatrixAt(slot, pieceMatrix(piece, matrix));
 
     // Straw deep in the heap is shaded and duller, as it lies in the damp, and straw on top
     // catches the light and the sun.
-    const tint = tints[Math.floor(colorRng() * tints.length)] ?? tints[0];
-    const light = (0.5 + 0.5 * piece.exposure ** 0.7) * (0.92 + 0.16 * colorRng());
+    const tint = tints[Math.floor(tintRoll * tints.length)] ?? tints[0];
+    const light = (0.5 + 0.5 * piece.exposure ** 0.7) * (0.92 + 0.16 * lightRoll);
     color.copy(tint ?? new Color(0xffffff));
     color.lerp(damp, 0.4 * (1 - piece.exposure) ** 1.5);
     color.multiplyScalar(light);
     mesh.setColorAt(slot, color);
   }
 
-  function place(piece: StrawPiece, counts: number[], colorRng: () => number): void {
-    const slot = counts[piece.variant] ?? 0;
-    if (slot >= capacity) return;
-    write(piece, slot, colorRng);
-    counts[piece.variant] = slot + 1;
-  }
-
   // The first slots of every mesh are the loose block: empty until a straw lands in it.
   const looseNext = new Array<number>(VARIANTS).fill(0);
-  const looseColors = createRng(SEED ^ 0x27d4eb2f).next;
+  const looseRolls = createRng(SEED ^ 0x27d4eb2f);
   function clearLoose(): void {
     looseNext.fill(0);
     for (const mesh of meshes) {
@@ -119,26 +116,110 @@ export function createStrawPile(): StrawPile {
   }
   clearLoose();
 
+  /** One stem of the finished heap: where it lies in its mesh, and so when it is shown. */
+  interface Stem {
+    variant: number;
+  }
   let surface: PileSurface | null = null;
+  /** Every stem of the heap, in the order they are shown: the first ones show first. */
+  let stems: Stem[] = [];
+  /** How many stems are shown now, as a fraction while it moves, and how many are wanted. */
+  let shown = 0;
+  let wanted = 0;
+  /** How many of each variant's stems are shown. They fill each mesh from its first slot on. */
+  const visible = new Array<number>(VARIANTS).fill(0);
 
-  function setDensity(density: number): void {
-    const rng = createRng(SEED);
-    const settled = settlePile(rng, {
-      stems: Math.round(MAX_STEMS * density),
-      chaff: Math.round(MAX_CHAFF * density),
+  /**
+   * The heap is settled once, at full detail, and never again, and every stem is written into
+   * its place once. A lower tier shows only the first share of them, thinned evenly with a lean
+   * toward the surface. Settling the heap afresh for each tier would reshuffle the whole heap.
+   */
+  function settle(): void {
+    const settled = settlePile(createRng(SEED), {
+      stems: MAX_STEMS,
+      chaff: MAX_CHAFF,
       variants: VARIANTS,
     });
     surface = settled.surface;
-    // Loose straws were laid on the old heap, so they are cleared with it.
-    clearLoose();
-    const colorRng = createRng(SEED ^ 0xc2b2ae35).next;
-    const counts = new Array<number>(VARIANTS).fill(LOOSE_PER_VARIANT);
-    for (const piece of settled.pieces) place(piece, counts, colorRng);
-    for (const [i, mesh] of meshes.entries()) {
-      mesh.count = counts[i] ?? 0;
+    const rolls = createRng(SEED ^ 0xc2b2ae35);
+    const ranked = settled.pieces
+      .map((piece) => ({
+        piece,
+        tint: rolls.next(),
+        light: rolls.next(),
+        rank: 0.65 * rolls.next() + 0.35 * piece.exposure,
+      }))
+      .sort((a, b) => b.rank - a.rank);
+    const next = new Array<number>(VARIANTS).fill(LOOSE_PER_VARIANT);
+    stems = [];
+    for (const { piece, tint, light } of ranked) {
+      const slot = next[piece.variant] ?? LOOSE_PER_VARIANT;
+      if (slot >= capacity) continue;
+      write(piece, slot, tint, light);
+      next[piece.variant] = slot + 1;
+      stems.push({ variant: piece.variant });
+    }
+    for (const mesh of meshes) {
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }
+  }
+
+  /** Whether the heap is smaller than its tier asks for, and has room for a stem that lands. */
+  const grows = (): boolean => Math.floor(shown) < wanted;
+
+  /**
+   * Makes room in the heap for a stem of `variant` that has landed, and returns its slot. It takes
+   * the place of the next stem of that variant that was never shown.
+   */
+  function keep(variant: number): number {
+    const index = stems.findIndex((stem, i) => i >= Math.floor(shown) && stem.variant === variant);
+    const slot = LOOSE_PER_VARIANT + (visible[variant] ?? 0);
+    if (index < 0 || slot >= capacity) return looseNext[variant] ?? 0;
+    // That stem moves up to the front of the ones still hidden, so it is counted as shown.
+    const at = Math.floor(shown);
+    const taken = stems[index];
+    const front = stems[at];
+    if (taken && front) {
+      stems[at] = taken;
+      stems[index] = front;
+    }
+    visible[variant] = (visible[variant] ?? 0) + 1;
+    shown = at + 1;
+    const mesh = meshes[variant];
+    if (mesh) mesh.count = LOOSE_PER_VARIANT + (visible[variant] ?? 0);
+    return slot;
+  }
+
+  /** Shows the first `count` stems: moves each mesh's count, not a single stem. */
+  function show(count: number): void {
+    const from = Math.floor(shown);
+    const to = Math.min(stems.length, Math.max(0, Math.floor(count)));
+    const move = (i: number, by: number): void => {
+      const variant = stems[i]?.variant ?? 0;
+      visible[variant] = (visible[variant] ?? 0) + by;
+    };
+    for (let i = from; i < to; i++) move(i, 1);
+    for (let i = to; i < from; i++) move(i, -1);
+    shown = count;
+    for (const [i, mesh] of meshes.entries()) mesh.count = LOOSE_PER_VARIANT + (visible[i] ?? 0);
+  }
+
+  function setDensity(density: number): void {
+    const first = !surface;
+    if (first) settle();
+    wanted = Math.round(stems.length * Math.min(1, Math.max(0, density)));
+    // The first time, the heap is simply there. After that it only grows as straws land on it.
+    if (first) show(wanted);
+  }
+
+  /**
+   * Thins the heap toward the tier's stem count at a trickle, when the tier falls. It never grows
+   * by itself: a stem only joins the heap by falling onto it, in `adopt`.
+   */
+  function update(dt: number): void {
+    if (wanted >= shown) return;
+    show(Math.max(wanted, shown - THIN_RATE * Math.max(0, dt)));
   }
 
   const kit: StrawKit = {
@@ -151,9 +232,11 @@ export function createStrawPile(): StrawPile {
     adopt(piece) {
       const mesh = meshes[piece.variant];
       if (!mesh) return;
-      const slot = looseNext[piece.variant] ?? 0;
-      write(piece, slot, looseColors);
-      looseNext[piece.variant] = (slot + 1) % LOOSE_PER_VARIANT;
+      // While the heap is smaller than its tier asks for, a landed straw stays for good, in the
+      // place of one that was never shown. Otherwise it replaces the oldest loose one.
+      const slot = grows() ? keep(piece.variant) : (looseNext[piece.variant] ?? 0);
+      if (slot < LOOSE_PER_VARIANT) looseNext[piece.variant] = (slot + 1) % LOOSE_PER_VARIANT;
+      write(piece, slot, looseRolls.next(), looseRolls.next());
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     },
@@ -163,6 +246,7 @@ export function createStrawPile(): StrawPile {
     object,
     kit,
     setDensity,
+    update,
     dispose() {
       for (const geometry of geometries) geometry.dispose();
       for (const mesh of meshes) mesh.dispose();

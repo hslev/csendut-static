@@ -89,6 +89,7 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
       smoothed = damp(smoothed, inputs.scroll.get().progress, 2.2, dt);
       pose(elapsed);
       // The dunes move very slowly and smoothly. A few rocks are set down again every frame.
+      straw.update(dt);
       terrain.setTime(elapsed);
       ground.update(elapsed);
       rocks.update(dt);

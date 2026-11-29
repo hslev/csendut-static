@@ -42,6 +42,8 @@ const SETTLE_RATE = 4;
 const LANDING_GRIP = 0.5;
 /** The longest a settle may take, so a strand can never hang about forever. */
 const SETTLE_LIMIT = 3;
+/** The longest frame the strands are advanced by, in seconds. */
+const MAX_FRAME = 0.05;
 /** How quickly a stem straightens once it lies on the heap, in 1/seconds. */
 const STRAIGHTEN_RATE = 8;
 /** Falling strands are dimmed by this much until they land, so they stay quiet behind the text. */
@@ -139,6 +141,7 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
     toPosition: new Vector3(),
   }));
   let active = 0;
+  let started = false;
 
   const matrix = new Matrix4();
   const spin = new Quaternion();
@@ -305,10 +308,13 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
     object,
     setDensity(density) {
       const next = Math.min(MAX_FALLING, Math.max(MIN_FALLING, Math.round(MAX_FALLING * density)));
+      // Strands added later come in at the top, as any new strand does. Only the first set is
+      // spread through the air, so the scene opens full and never fills in with a pop.
       for (let n = active; n < next; n++) {
         const faller = fallers[n];
-        if (faller) spawn(faller, true);
+        if (faller) spawn(faller, !started);
       }
+      started = true;
       for (let n = next; n < active; n++) {
         const faller = fallers[n];
         if (faller) hide(faller);
@@ -317,8 +323,10 @@ export function createFallingStraw(kit: StrawKit): FallingStraw {
     },
     update(frame, elapsed) {
       object.visible = true;
-      // The loop's first frame can report a negative step, which no spring or drag survives.
-      const dt = Math.max(0, frame);
+      // The loop's first frame can report a negative step, which no spring or drag survives. A
+      // frame that stalled (a hidden tab, a shader compile) would otherwise carry every strand
+      // down at once and land a crowd of them together, so the scene simply carries on from there.
+      const dt = Math.min(MAX_FRAME, Math.max(0, frame));
       for (let n = 0; n < active; n++) {
         const faller = fallers[n];
         if (faller) step(faller, dt, elapsed);
