@@ -278,10 +278,30 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
   };
 
   const tail = Math.round(options.stems * 0.07);
+  const foundation = Math.round(options.stems * 0.16);
   // Hay is forked onto a heap in handfuls, and a handful lands as a bunch of stems lying much
   // the same way. Some stems still arrive alone.
   let handful = { left: 0, together: false, x: 0, z: 0, yaw: 0 };
-  fill(options.stems - tail, 4, () => {
+  // Stems dropped at random pile up where the heap is already high and leave the ground under
+  // its skirts bare. So the first stems go where the ground is least covered: a bed that is
+  // closed at the bottom, which the rest of the heap is laid onto.
+  fill(foundation, 6, () => {
+    let spot = bodyTarget();
+    let lowest = heightAt(spot.x, spot.z);
+    for (let i = 0; i < 12; i++) {
+      const angle = rng.range(0, Math.PI * 2);
+      const radius = outline(angle) * 0.97 * Math.sqrt(rng.next());
+      const x = Math.cos(angle) * radius;
+      const z = Math.sin(angle) * radius;
+      const covered = heightAt(x, z);
+      if (covered < lowest) {
+        lowest = covered;
+        spot = { x, z };
+      }
+    }
+    return drop(spot, stemSize(), false);
+  });
+  fill(options.stems - tail - foundation, 4, () => {
     if (handful.left <= 0) {
       const spot = bodyTarget();
       const together = rng.next() < 0.6;

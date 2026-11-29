@@ -147,7 +147,8 @@ export function createStrawPile(): StrawPile {
         piece,
         tint: rolls.next(),
         light: rolls.next(),
-        rank: 0.65 * rolls.next() + 0.35 * piece.exposure,
+        // The stems at the bottom close the heap to the ground, so a lower tier keeps them first.
+        rank: 0.65 * rolls.next() + 0.35 * piece.exposure + (piece.y < 0.1 ? 0.5 : 0),
       }))
       .sort((a, b) => b.rank - a.rank);
     const next = new Array<number>(VARIANTS).fill(LOOSE_PER_VARIANT);
