@@ -2,25 +2,27 @@ import { createRng } from "@shared/rng";
 import {
   type BufferGeometry,
   Color,
-  DoubleSide,
   Group,
+  InstancedBufferAttribute,
   InstancedMesh,
   Matrix4,
-  MeshStandardMaterial,
+  type MeshStandardMaterial,
 } from "three";
 import { STRAW_TINTS } from "../palette";
 import { createStemGeometry, randomStemShape } from "./geometry";
 import { type PileSurface, type StrawPiece, settlePile } from "./pile";
 import { pieceMatrix } from "./pose";
-import { createStrawTexture } from "./texture";
+import { createStemMaterials } from "./stem-material";
+import { createStrawTextures } from "./texture";
 
-const VARIANTS = 8;
+const VARIANTS = 10;
 /** Stems requested at density 1. The heap holds a little less than it is asked for. */
 const MAX_STEMS = 3000;
 const MAX_CHAFF = 500;
 /** Seed for this pile: change it for a different, equally natural arrangement. */
 const SEED = 1225;
 const PILE_SCALE = 0.72;
+const DAMP_STRAW = 0x9c8458;
 /** Slots per variant kept for straws that land later. Fixed, so the pile never grows. */
 const LOOSE_PER_VARIANT = 25;
 
@@ -49,18 +51,14 @@ export function createStrawPile(): StrawPile {
   const geometries = Array.from({ length: VARIANTS }, () =>
     createStemGeometry(randomStemShape(shapeRng)),
   );
-  const texture = createStrawTexture(createRng(SEED ^ 0x85ebca6b));
-  // Dry straw is mostly matte with a soft waxy sheen, and its fibres give it a fine relief.
-  const material = new MeshStandardMaterial({
-    map: texture,
-    bumpMap: texture,
-    bumpScale: 1.2,
-    roughness: 0.64,
-    metalness: 0,
-    side: DoubleSide,
-  });
+  const textures = createStrawTextures(createRng(SEED ^ 0x85ebca6b));
+  const { material, depth } = createStemMaterials(textures);
 
   const capacity = Math.ceil((MAX_STEMS + MAX_CHAFF) / VARIANTS) + 8 + LOOSE_PER_VARIANT;
+  // Stems in the heap lie still, so none of them flexes.
+  for (const geometry of geometries) {
+    geometry.setAttribute("flex", new InstancedBufferAttribute(new Float32Array(capacity), 1));
+  }
   const object = new Group();
   // The pile is built generously and shown a little smaller, so it sits between the page's
   // subtitle and title instead of running into them.
@@ -68,6 +66,7 @@ export function createStrawPile(): StrawPile {
   const meshes = geometries.map((geometry) => {
     const mesh = new InstancedMesh(geometry, material, capacity);
     mesh.castShadow = true;
+    mesh.customDepthMaterial = depth;
     mesh.receiveShadow = true;
     mesh.frustumCulled = false;
     mesh.count = 0;
@@ -76,6 +75,8 @@ export function createStrawPile(): StrawPile {
   });
 
   const tints = STRAW_TINTS.map((hex) => new Color(hex));
+  /** What straw dulls to in the damp, shaded depths of a heap. */
+  const damp = new Color(DAMP_STRAW);
   const matrix = new Matrix4();
   const color = new Color();
 
@@ -85,10 +86,13 @@ export function createStrawPile(): StrawPile {
     if (!mesh) return;
     mesh.setMatrixAt(slot, pieceMatrix(piece, matrix));
 
-    // Straw deep in the heap is shaded, straw on top catches the light.
+    // Straw deep in the heap is shaded and duller, as it lies in the damp, and straw on top
+    // catches the light and the sun.
     const tint = tints[Math.floor(colorRng() * tints.length)] ?? tints[0];
-    const light = (0.55 + 0.45 * piece.exposure ** 0.7) * (0.92 + 0.16 * colorRng());
-    color.copy(tint ?? new Color(0xffffff)).multiplyScalar(light);
+    const light = (0.5 + 0.5 * piece.exposure ** 0.7) * (0.92 + 0.16 * colorRng());
+    color.copy(tint ?? new Color(0xffffff));
+    color.lerp(damp, 0.4 * (1 - piece.exposure) ** 1.5);
+    color.multiplyScalar(light);
     mesh.setColorAt(slot, color);
   }
 
@@ -162,8 +166,10 @@ export function createStrawPile(): StrawPile {
     dispose() {
       for (const geometry of geometries) geometry.dispose();
       for (const mesh of meshes) mesh.dispose();
-      texture.dispose();
+      textures.map.dispose();
+      textures.bump.dispose();
       material.dispose();
+      depth.dispose();
     },
   };
 }

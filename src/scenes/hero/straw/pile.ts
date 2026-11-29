@@ -40,12 +40,16 @@ export interface PileSurface {
   target(rng: Rng): { x: number; z: number };
   /** A random straw size drawn from the same mix as the pile's stems. */
   size(rng: Rng): { length: number; radius: number };
-  /** The pose of a straw that lands at `target` and rests on top of what is already there. */
+  /**
+   * The pose of a straw that lands at `target` and rests on top of what is already there. It
+   * keeps the heading it fell with, as it lies down along it.
+   */
   lay(
     rng: Rng,
     target: { x: number; z: number },
     size: { length: number; radius: number },
     variant: number,
+    yaw: number,
   ): StrawPiece;
 }
 
@@ -57,8 +61,30 @@ export interface SettledPile {
 const HALF = 3.6;
 const RES = 160;
 const CELL = (2 * HALF) / RES;
-const PEAK = 1.6;
+/** Loose straw interlocks, so a heap holds a slope of about 42 degrees and no steeper. */
+const REPOSE = Math.tan((42 * Math.PI) / 180);
+/** Rounds the apex of the cone, so the top is not a point. */
+const ROUND = 0.15;
+const PEAK = REPOSE * 1.85 * (Math.sqrt(1 + ROUND * ROUND) - ROUND);
 const RADIUS = 1.85;
+/**
+ * How far a stem's ends may hang in the air above what is under it, and how much more for a long
+ * one. Straw is limp: a stem laid over a peak droops until its ends touch. The heap is built
+ * from stems that bridge each other, so it allows a good deal. A stem that lands on the finished
+ * heap is seen, and is allowed little.
+ */
+const BUILD_HOVER = 0.6;
+const BUILD_HOVER_PER_LENGTH = 0.5;
+const LAND_HOVER = 0.2;
+const LAND_HOVER_PER_LENGTH = 0.15;
+/**
+ * The longest stem that can lie at a height. A long stem laid on the top of a heap does not stay
+ * there: it bends over the sides and slides down, so the high places hold short stems and the
+ * long ones lie low.
+ */
+const longestAt = (height: number): number => 0.45 + 1.1 * (1 - smoothstep(0.35, 1.1, height));
+/** How far either side of a point the heap's slope is measured when a straw lands on it. */
+const SLOPE_SPAN = 0.08;
 /** Direction (radians, 0 = +x) the pile spills toward, like the loose straws on the poster. */
 const SPILL = 0.28;
 
@@ -83,6 +109,13 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
 
   // An irregular outline so the pile is not a circle.
   const lobes = [rng.range(0, 6.28), rng.range(0, 6.28), rng.range(0, 6.28), rng.range(0, 6.28)];
+  // Broad, soft swells and hollows, so the heap is lumpy as a heap thrown by the forkful is, and
+  // not a clean cone. They are gentle enough that no slope passes the angle of repose by much.
+  const lumps = [rng.range(0, 6.28), rng.range(0, 6.28), rng.range(0, 6.28)];
+  const lumpy = (x: number, z: number): number =>
+    1 +
+    0.06 * Math.sin(1.3 * x + (lumps[0] ?? 0)) * Math.cos(1.1 * z + (lumps[1] ?? 0)) +
+    0.04 * Math.sin(2.1 * x - 1.7 * z + (lumps[2] ?? 0));
   const outline = (angle: number): number =>
     RADIUS *
     (1 +
@@ -91,11 +124,13 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
       0.07 * Math.sin(3 * angle + (lobes[2] ?? 0)) +
       0.04 * Math.sin(5 * angle + (lobes[3] ?? 0)));
 
-  // The heap's shape: tall in the middle, rounding to nothing at the edge.
+  // The heap's shape: a cone at the angle of repose with a rounded top. Straw that would
+  // stand steeper slides down, so no slope of the heap exceeds that angle.
   const cap = (x: number, z: number): number => {
-    const u = Math.hypot(x, z) / outline(Math.atan2(z, x));
-    if (u >= 1.15) return 0.02;
-    return Math.max(0.02, PEAK * (1 - u * u) ** 0.8 + (u > 0.8 ? 0.03 * (1.15 - u) : 0));
+    const reach = outline(Math.atan2(z, x));
+    const u = Math.hypot(x, z) / reach;
+    const cone = Math.sqrt(1 + ROUND * ROUND) - Math.sqrt(u * u + ROUND * ROUND);
+    return Math.max(0.02, REPOSE * reach * cone * lumpy(x, z));
   };
 
   const stemSize = (r: Rng = rng): { length: number; radius: number } => {
@@ -108,7 +143,9 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
           : roll < 0.97
             ? r.range(0.78, 1.15)
             : r.range(1.15, 1.55);
-    return { length, radius: 0.0125 + 0.008 * Math.sqrt(length) + r.range(-0.002, 0.002) };
+    // A stem is as thick however long a piece of it is, and a few are coarse.
+    const coarse = r.next() < 0.08 ? r.range(0.004, 0.008) : 0;
+    return { length, radius: 0.0165 + r.range(-0.003, 0.003) + coarse };
   };
 
   const heading = (r: Rng = rng): number =>
@@ -143,10 +180,10 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
     target: { x: number; z: number },
     size: { length: number; radius: number },
     allowLean: boolean,
+    yaw: number = heading(),
   ): boolean => {
     let { x, z } = target;
     const { length, radius } = size;
-    const yaw = heading();
     const cx = Math.cos(yaw);
     const cz = Math.sin(yaw);
     const samples = Math.max(3, Math.ceil(length / CELL));
@@ -156,7 +193,7 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
       const h1 = heightAt(x + (cx * length) / 2, z + (cz * length) / 2);
 
       // Tilt follows the surface under the stem, damped, with a little wobble.
-      const rise = clamp((h1 - h0) * 0.85 + rng.range(-0.06, 0.06), -0.55 * length, 0.55 * length);
+      const rise = clamp(h1 - h0 + rng.range(-0.05, 0.05), -0.9 * length, 0.9 * length);
 
       // Sit on the highest point under the stem.
       let middle = 0;
@@ -167,6 +204,18 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
         middle = Math.max(middle, heightAt(px, pz) + radius - (t - 0.5) * rise);
       }
 
+      // Where the stem would hang free of whatever is under it.
+      let hover = 0;
+      for (let s = 0; s <= samples; s++) {
+        const t = s / samples - 0.5;
+        const above =
+          middle + t * rise - radius - heightAt(x + cx * length * t, z + cz * length * t);
+        hover = Math.max(hover, above);
+      }
+      // A stem bridging a peak with its ends in the air is not at rest: it would droop to the
+      // heap, so it is not placed here.
+      if (hover > BUILD_HOVER + BUILD_HOVER_PER_LENGTH * length) return false;
+      if (length > longestAt(middle)) return false;
       const fits = middle <= cap(x, z) + rng.range(-0.02, 0.1);
       if (!fits) {
         // Roll downhill: nudge toward the pile's edge and try again. A straw that finds no
@@ -180,12 +229,12 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
 
       let pitch = Math.atan2(rise, length);
       let y = middle;
-      if (allowLean && middle > 0.14 && rng.next() < (length > 0.3 ? 0.3 : 0.12)) {
+      if (allowLean && middle > 0.14 && rng.next() < (length > 0.3 ? 0.07 : 0.03)) {
         // Some straws stick into the heap at a steep angle. Their tip may poke out of the
         // heap's surface only a little, so leaners never become spikes that others pile onto.
         const headroom = cap(x, z) + 0.28 - middle;
         if (headroom > 0.05) {
-          const maxSin = clamp((2 * headroom) / length, 0, 0.95);
+          const maxSin = clamp((2 * headroom) / length, 0, 0.55);
           const sin = rng.range(0.4, 1) * maxSin;
           pitch = (rng.next() < 0.5 ? -1 : 1) * Math.asin(sin);
           y = Math.max(middle, 0.5 * length * sin);
@@ -229,11 +278,30 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
   };
 
   const tail = Math.round(options.stems * 0.07);
-  fill(options.stems - tail, 4, () => drop(bodyTarget(), stemSize(), true));
+  // Hay is forked onto a heap in handfuls, and a handful lands as a bunch of stems lying much
+  // the same way. Some stems still arrive alone.
+  let handful = { left: 0, together: false, x: 0, z: 0, yaw: 0 };
+  fill(options.stems - tail, 4, () => {
+    if (handful.left <= 0) {
+      const spot = bodyTarget();
+      const together = rng.next() < 0.6;
+      handful = {
+        left: together ? Math.floor(rng.range(4, 12)) : 1,
+        together,
+        x: spot.x,
+        z: spot.z,
+        yaw: heading(),
+      };
+    }
+    handful.left--;
+    if (!handful.together) return drop(handful, stemSize(), true, handful.yaw);
+    const target = { x: handful.x + rng.gauss() * 0.5, z: handful.z + rng.gauss() * 0.5 };
+    return drop(target, stemSize(), true, handful.yaw + rng.gauss() * 0.9);
+  });
   fill(tail, 4, () => drop(tailTarget(), stemSize(), false));
   fill(options.chaff, 4, () => {
     const length = rng.range(0.03, 0.16);
-    return drop(chaffTarget(), { length, radius: rng.range(0.005, 0.011) }, false);
+    return drop(chaffTarget(), { length, radius: rng.range(0.008, 0.013) }, false);
   });
 
   /*
@@ -288,9 +356,9 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
     z: number,
     size: { length: number; radius: number },
     variant: number,
+    yaw: number,
   ): StrawPiece => {
     const { length, radius } = size;
-    const yaw = heading(r);
     const cx = Math.cos(yaw);
     const cz = Math.sin(yaw);
     const samples = Math.max(4, Math.ceil(length / CELL));
@@ -308,7 +376,7 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
       slope += t * ((heights[s] ?? mean) - mean);
       spread += t * t;
     }
-    const rise = clamp(slope / spread + r.range(-0.03, 0.03), -0.6 * length, 0.6 * length);
+    const rise = clamp(slope / spread + r.range(-0.03, 0.03), -0.9 * length, 0.9 * length);
     // Rest on the upper part of what lies under the stem, not on its single highest point.
     const above = heights.map((h, s) => h - (along[s] ?? 0) * rise).sort((a, b) => a - b);
     const seat = above[Math.floor(above.length * 0.7)] ?? mean;
@@ -327,22 +395,53 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
     };
   };
 
+  /** How far the highest-hanging part of a laid stem is above the heap beneath it. */
+  const hoverOf = (piece: StrawPiece): number => {
+    const horizontal = piece.length * Math.cos(piece.pitch);
+    const vertical = piece.length * Math.sin(piece.pitch);
+    const samples = Math.max(4, Math.ceil(piece.length / CELL));
+    let hover = 0;
+    for (let s = 0; s <= samples; s++) {
+      const t = s / samples - 0.5;
+      const x = piece.x + Math.cos(piece.yaw) * horizontal * t;
+      const z = piece.z + Math.sin(piece.yaw) * horizontal * t;
+      hover = Math.max(hover, piece.y + vertical * t - piece.radius - restAt(x, z));
+    }
+    return hover;
+  };
+
   /**
-   * Lays one straw on the finished heap without recording it, so the heap never grows. A straw
-   * that would stick out above the heap's outline rolls downhill, as in the pile itself, so the
-   * silhouette stays the same however many have landed.
+   * Lays one straw on the finished heap without recording it, so the heap never grows. It lands
+   * where it fell. A straw that lands on a slope steeper than the heap can hold slides down it
+   * until it finds footing, as in the pile itself.
    */
-  const lay: PileSurface["lay"] = (r, target, size, variant) => {
+  const lay: PileSurface["lay"] = (r, target, size, variant, yaw) => {
     let { x, z } = target;
-    let piece = poseAt(r, x, z, size, variant);
-    for (let attempt = 0; attempt < 16 && piece.y > cap(x, z) + 0.1; attempt++) {
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const dx = restAt(x + SLOPE_SPAN, z) - restAt(x - SLOPE_SPAN, z);
+      const dz = restAt(x, z + SLOPE_SPAN) - restAt(x, z - SLOPE_SPAN);
+      const steep = Math.hypot(dx, dz);
+      if (steep > REPOSE * 2 * SLOPE_SPAN * 1.1) {
+        const step = r.range(0.04, 0.1);
+        x -= (dx / steep) * step;
+        z -= (dz / steep) * step;
+        continue;
+      }
+      // On a slope it can hold, a stem that would bridge a peak with its ends in the air
+      // slips toward the edge until they touch.
+      const piece = poseAt(r, x, z, size, variant, yaw);
+      if (
+        piece.length <= longestAt(piece.y) &&
+        hoverOf(piece) <= LAND_HOVER + LAND_HOVER_PER_LENGTH * piece.length
+      ) {
+        return piece;
+      }
       const away = Math.atan2(z, x) + r.range(-0.9, 0.9);
-      const step = r.range(0.03, 0.12);
+      const step = r.range(0.04, 0.1);
       x += Math.cos(away) * step;
       z += Math.sin(away) * step;
-      piece = poseAt(r, x, z, size, variant);
     }
-    return piece;
+    return poseAt(r, x, z, size, variant, yaw);
   };
 
   return {

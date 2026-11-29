@@ -1,17 +1,16 @@
 import { clamp, smoothstep } from "@shared/math";
 import { CatmullRomCurve3, type PerspectiveCamera, Vector3 } from "three";
-import { LIGHT_COUNT, lightAngle, lightPosition } from "./path/layout";
+import { STOP_COUNT, stopAngle, stopPosition } from "./path/layout";
 
 const DEGREES = Math.PI / 180;
 
 /** The pile's focus point: a little above the ground, at its middle. */
 const PILE = new Vector3(0, 0.66, 0);
 
-/** The camera orbits outside the ring of lights, looking in, so lights pass through the
- *  foreground while the pile glows in the middle. */
+/** The camera orbits outside the ring of stops, looking in toward the pile. */
 const ORBIT_RADIUS = 9;
 const ORBIT_HEIGHT = 2.3;
-/** How far before each light the camera stops, so the light sits to one side of the frame. */
+/** How far before each stop's point on the ring the camera halts, so the pile sits to one side of the frame. */
 const LEAD = 20 * DEGREES;
 
 /** Opening view (the pile between headline and title) and closing view, back at the pile. */
@@ -22,25 +21,25 @@ const onOrbit = (angle: number, radius: number, height: number): Vector3 =>
   new Vector3(Math.cos(angle) * radius, height, Math.sin(angle) * radius);
 
 /**
- * The walk along the Path: the opening view, a stop beside each of the seven lights as the camera
- * circles the pile, then the closing view. Scroll progress 0..1 moves along it, and light `i` is
- * passed at progress (i + 1) / (LIGHT_COUNT + 1).
+ * The walk along the Path: the opening view, one stop for each of the seven Stations as the camera
+ * circles the pile, then the closing view. Scroll progress 0..1 moves along it, and stop `i` is
+ * reached at progress (i + 1) / (STOP_COUNT + 1).
  *
- * Wide screens frame both the pile and the light. Narrow, tall ones pull back and favor the light,
+ * Wide screens frame the pile and the ring beside it. Narrow, tall ones pull back and favor the ring,
  * and at the top of the page they aim lower so the pile sits between the headline and the title.
  */
 export function createCameraRig(camera: PerspectiveCamera) {
   const stops = [onOrbit(OPENING.angle, OPENING.radius, OPENING.height)];
-  for (let i = 0; i < LIGHT_COUNT; i++) {
-    stops.push(onOrbit(lightAngle(i) - LEAD, ORBIT_RADIUS, ORBIT_HEIGHT));
+  for (let i = 0; i < STOP_COUNT; i++) {
+    stops.push(onOrbit(stopAngle(i) - LEAD, ORBIT_RADIUS, ORBIT_HEIGHT));
   }
   stops.push(onOrbit(CLOSING.angle, CLOSING.radius, CLOSING.height));
   const path = new CatmullRomCurve3(stops);
 
-  /** Look target for each stop: the pile blended toward the light being passed. */
+  /** Look target for each stop: the pile blended toward that stop's point on the ring. */
   const buildFocus = (mix: number): CatmullRomCurve3 => {
     const targets = [PILE.clone()];
-    for (let i = 0; i < LIGHT_COUNT; i++) targets.push(PILE.clone().lerp(lightPosition(i), mix));
+    for (let i = 0; i < STOP_COUNT; i++) targets.push(PILE.clone().lerp(stopPosition(i), mix));
     targets.push(PILE.clone());
     return new CatmullRomCurve3(targets);
   };

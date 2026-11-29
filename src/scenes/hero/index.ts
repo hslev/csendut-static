@@ -6,12 +6,14 @@ import { damp, smoothstep } from "@shared/math";
 import { createRng } from "@shared/rng";
 import { Color, Fog, PerspectiveCamera, Scene } from "three";
 import { createMotes } from "./ambient/motes";
+import { createSand } from "./ambient/sand";
 import { createCameraRig } from "./camera-rig";
 import { createGround } from "./ground/ground";
+import { createRocks } from "./ground/rocks";
+import { createTerrain } from "./ground/terrain";
 import type { SceneInputs } from "./inputs";
 import { createLighting } from "./lighting";
 import { SCENE_COLORS } from "./palette";
-import { createLights } from "./path/lights";
 import { createFallingStraw } from "./straw/falling";
 import { createStrawPile } from "./straw/straw-pile";
 
@@ -34,16 +36,19 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
   const rig = createCameraRig(camera);
 
   const lighting = createLighting(scene);
-  const ground = createGround(createRng(0x51a2d));
-  scene.add(ground);
+  const terrain = createTerrain(createRng(0x7d3e));
+  const ground = createGround(createRng(0x51a2d), terrain);
+  scene.add(ground.mesh);
+  const rocks = createRocks(createRng(0x9b17), terrain);
+  scene.add(rocks.group);
   const straw = createStrawPile();
   scene.add(straw.object);
   const falling = createFallingStraw(straw.kit);
   straw.object.add(falling.object);
   const motes = createMotes(createRng(0x77e1));
   scene.add(motes.points);
-  const lights = createLights();
-  scene.add(lights.object);
+  const sand = createSand(createRng(0x3c51), terrain);
+  scene.add(sand.points);
 
   // Follow the live quality tier: shadow detail, straw count and dust count.
   let appliedTier: QualityTier | null = null;
@@ -55,13 +60,14 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
     straw.setDensity(budget.density);
     falling.setDensity(budget.density);
     motes.setDensity(budget.density);
+    sand.setDensity(budget.density);
   };
   applyQuality(inputs.quality.get());
   const stopQuality = inputs.quality.subscribe(applyQuality);
 
   let smoothed = inputs.scroll.get().progress;
 
-  /** Place the camera, fog and lights for the current `smoothed` progress. */
+  /** Place the camera, fog and light for the current `smoothed` progress. */
   const pose = (elapsed: number): void => {
     rig.apply(smoothed);
     // The fog hides the ground's far edge. It is measured from the straw, so the subject is
@@ -71,7 +77,6 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
       scene.fog.near = distance + FOG_START;
       scene.fog.far = distance + FOG_END;
     }
-    lights.update(smoothed, elapsed, rig.focus);
     // Once the page content covers the scene, a warm side light keeps the pile in focus.
     lighting.follow(camera, smoothstep(0.02, 0.16, smoothed));
     lighting.update(elapsed);
@@ -83,7 +88,11 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
     update(dt, elapsed) {
       smoothed = damp(smoothed, inputs.scroll.get().progress, 2.2, dt);
       pose(elapsed);
+      // The dunes move very slowly. The rocks are set down again each time the ground is renewed.
+      terrain.setTime(elapsed);
+      if (ground.update(dt)) rocks.refresh();
       motes.update(dt, elapsed);
+      sand.update(dt, elapsed);
       falling.update(dt, elapsed);
     },
     still() {
@@ -103,7 +112,7 @@ export function createHeroScene(inputs: SceneInputs): EngineScene {
       falling.dispose();
       straw.dispose();
       motes.dispose();
-      lights.dispose();
+      sand.dispose();
       disposeObject(scene);
     },
   };

@@ -12,11 +12,16 @@ export const SCENE_COLORS = {
   /** soft sky fill */
   fillSky: 0xffe2b8,
   fillGround: 0x1a130d,
+  /** low warm light from behind, a deeper amber than the sun */
+  rim: 0xffb86b,
   /** candle-like accent */
   ember: 0xea9f4a,
 } as const;
 
-/** Straw colors from pale cut ends to deep amber shade, with a few dull, weathered stems. */
+/**
+ * Straw colors from pale cut ends to deep amber shade, with a few dull, weathered stems. They
+ * tint the straw skin, which is already a pale gold, so they stay close to white.
+ */
 export const STRAW_TINTS = [
-  0xfdf0c8, 0xfae6b4, 0xf3d9a0, 0xebcb8a, 0xe0b872, 0xd1a35c, 0xd4c194, 0xc49052,
+  0xffffff, 0xfff6de, 0xfbeac0, 0xf3dba6, 0xe9c88a, 0xdfb774, 0xd6cba8, 0xcfa468,
 ] as const;
