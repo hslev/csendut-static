@@ -1,3 +1,4 @@
+import { smoothstep } from "@shared/math";
 import { createRng } from "@shared/rng";
 import {
   type BufferGeometry,
@@ -9,8 +10,9 @@ import {
   type MeshStandardMaterial,
 } from "three";
 import { STRAW_TINTS } from "../palette";
+import { createStrawCore, type StrawCore } from "./core";
 import { createStemGeometry, randomStemShape } from "./geometry";
-import { type PileSurface, type StrawPiece, settlePile } from "./pile";
+import { CORE_DEPTH, type PileSurface, type StrawPiece, settlePile } from "./pile";
 import { pieceMatrix } from "./pose";
 import { createStemMaterials } from "./stem-material";
 import { createStrawTextures } from "./texture";
@@ -19,6 +21,11 @@ const VARIANTS = 10;
 /** Stems requested at density 1. The heap holds a little less than it is asked for. */
 const MAX_STEMS = 3000;
 const MAX_CHAFF = 500;
+/**
+ * Stems laid over the settled heap. The stems hidden in its core are not drawn, and these take
+ * their place in the layers that are seen, so about as many stems are drawn as are asked for.
+ */
+const SKIN = 950;
 /** Seed for this pile: change it for a different, equally natural arrangement. */
 const SEED = 1225;
 const PILE_SCALE = 0.72;
@@ -121,6 +128,7 @@ export function createStrawPile(): StrawPile {
     variant: number;
   }
   let surface: PileSurface | null = null;
+  let core: StrawCore | null = null;
   /** Every stem of the heap, in the order they are shown: the first ones show first. */
   let stems: Stem[] = [];
   /** How many stems are shown now, as a fraction while it moves, and how many are wanted. */
@@ -131,25 +139,33 @@ export function createStrawPile(): StrawPile {
 
   /**
    * The heap is settled once, at full detail, and never again, and every stem is written into
-   * its place once. A lower tier shows only the first share of them, thinned evenly with a lean
-   * toward the surface. Settling the heap afresh for each tier would reshuffle the whole heap.
+   * its place once. A lower tier shows only the first share of them, and gives up the deepest
+   * first, so its surface stays whole. The core is shown on every tier. Settling the heap afresh
+   * for each tier would reshuffle the whole heap.
    */
   function settle(): void {
     const settled = settlePile(createRng(SEED), {
       stems: MAX_STEMS,
       chaff: MAX_CHAFF,
+      skin: SKIN,
       variants: VARIANTS,
     });
-    surface = settled.surface;
+    const heap = settled.surface;
+    surface = heap;
+    core = createStrawCore(createRng(SEED ^ 0x165667b1), settled.core);
+    object.add(core.object);
     const rolls = createRng(SEED ^ 0xc2b2ae35);
     const ranked = settled.pieces
-      .map((piece) => ({
-        piece,
-        tint: rolls.next(),
-        light: rolls.next(),
-        // The stems at the bottom close the heap to the ground, so a lower tier keeps them first.
-        rank: 0.65 * rolls.next() + 0.35 * piece.exposure + (piece.y < 0.1 ? 0.5 : 0),
-      }))
+      .filter((piece) => !settled.buried(piece))
+      .map((piece) => {
+        const depth = heap.height(piece.x, piece.z) - piece.y - piece.radius;
+        return {
+          piece,
+          tint: rolls.next(),
+          light: rolls.next(),
+          rank: 0.3 * rolls.next() + 0.7 * (1 - smoothstep(0, CORE_DEPTH, depth)),
+        };
+      })
       .sort((a, b) => b.rank - a.rank);
     const next = new Array<number>(VARIANTS).fill(LOOSE_PER_VARIANT);
     stems = [];
@@ -251,6 +267,7 @@ export function createStrawPile(): StrawPile {
     dispose() {
       for (const geometry of geometries) geometry.dispose();
       for (const mesh of meshes) mesh.dispose();
+      core?.dispose();
       textures.map.dispose();
       textures.bump.dispose();
       material.dispose();

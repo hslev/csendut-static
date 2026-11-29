@@ -25,6 +25,8 @@ export interface PileOptions {
   stems: number;
   /** Tiny loose pieces scattered around it. */
   chaff: number;
+  /** Stems laid last over the settled heap, thickening the layers that are seen. */
+  skin: number;
   /** Number of stem geometry variants to choose from. */
   variants: number;
 }
@@ -56,7 +58,17 @@ export interface PileSurface {
 export interface SettledPile {
   pieces: StrawPiece[];
   surface: PileSurface;
+  /**
+   * Height of the heap's solid core at a point: the packed straw a few layers under the surface,
+   * which nothing is seen through. It sinks below the ground under the skirt and beyond.
+   */
+  core(x: number, z: number): number;
+  /** Whether a stem lies wholly inside the core, where it can never be seen. */
+  buried(piece: StrawPiece): boolean;
 }
+
+/** How far under the heap's surface its core lies: about four stems deep. */
+export const CORE_DEPTH = 0.14;
 
 const HALF = 3.6;
 const RES = 160;
@@ -351,19 +363,73 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
     }
   }
 
+  /*
+   * The core. Stems cross with gaps between them, and in a real heap there is only more straw
+   * behind a gap, so the heap is closed by a solid core a few stems under its surface. The field
+   * dips into every gap, so the core follows its nearby highest points, widely smoothed, and
+   * stays under the rest surface everywhere so it never covers a stem that is seen.
+   */
+  const reach = (source: Float32Array, radius: number, take: (a: number, b: number) => number) => {
+    const out = new Float32Array(RES * RES);
+    const pass = new Float32Array(RES * RES);
+    // Separable: along x into `pass`, then along z into `out`.
+    for (const [from, to, stride, step] of [
+      [source, pass, RES, 1],
+      [pass, out, 1, RES],
+    ] as const) {
+      for (let a = 0; a < RES; a++) {
+        for (let b = 0; b < RES; b++) {
+          const at = a * stride + b * step;
+          let acc = from[at] ?? 0;
+          for (let d = 1; d <= radius; d++) {
+            if (b - d >= 0) acc = take(acc, from[at - d * step] ?? 0);
+            if (b + d < RES) acc = take(acc, from[at + d * step] ?? 0);
+          }
+          to[at] = acc;
+        }
+      }
+    }
+    return out;
+  };
+  const crowns = reach(field, 3, Math.max);
+  const spread = reach(crowns, 4, (a, b) => a + b);
+  const solid = new Float32Array(RES * RES);
+  const across = (2 * 4 + 1) ** 2;
+  for (let k = 0; k < RES * RES; k++) {
+    solid[k] = Math.min((spread[k] ?? 0) / across, rest[k] ?? 0) - CORE_DEPTH;
+  }
+
+  /** A height grid, sampled smoothly between cells. Outside the grid it is the ground. */
+  const sampler =
+    (grid: Float32Array, outside: number) =>
+    (x: number, z: number): number => {
+      const fx = (x + HALF) / CELL - 0.5;
+      const fz = (z + HALF) / CELL - 0.5;
+      const i = Math.floor(fx);
+      const k = Math.floor(fz);
+      const tx = fx - i;
+      const tz = fz - k;
+      const at = (ii: number, kk: number): number =>
+        ii < 0 || kk < 0 || ii >= RES || kk >= RES ? outside : (grid[kk * RES + ii] ?? outside);
+      const top = at(i, k) + (at(i + 1, k) - at(i, k)) * tx;
+      const bottom = at(i, k + 1) + (at(i + 1, k + 1) - at(i, k + 1)) * tx;
+      return top + (bottom - top) * tz;
+    };
   /** The rest surface, sampled smoothly between cells. */
-  const restAt = (x: number, z: number): number => {
-    const fx = (x + HALF) / CELL - 0.5;
-    const fz = (z + HALF) / CELL - 0.5;
-    const i = Math.floor(fx);
-    const k = Math.floor(fz);
-    const tx = fx - i;
-    const tz = fz - k;
-    const at = (ii: number, kk: number): number =>
-      ii < 0 || kk < 0 || ii >= RES || kk >= RES ? 0 : (rest[kk * RES + ii] ?? 0);
-    const top = at(i, k) + (at(i + 1, k) - at(i, k)) * tx;
-    const bottom = at(i, k + 1) + (at(i + 1, k + 1) - at(i, k + 1)) * tx;
-    return top + (bottom - top) * tz;
+  const restAt = sampler(rest, 0);
+  const coreAt = sampler(solid, -CORE_DEPTH);
+
+  const buried = (piece: StrawPiece): boolean => {
+    const horizontal = piece.length * Math.cos(piece.pitch);
+    const vertical = piece.length * Math.sin(piece.pitch);
+    const samples = Math.max(4, Math.ceil(piece.length / CELL));
+    for (let s = 0; s <= samples; s++) {
+      const t = s / samples - 0.5;
+      const x = piece.x + Math.cos(piece.yaw) * horizontal * t;
+      const z = piece.z + Math.sin(piece.yaw) * horizontal * t;
+      if (piece.y + vertical * t + piece.radius > coreAt(x, z)) return false;
+    }
+    return true;
   };
 
   /**
@@ -464,8 +530,16 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
     return poseAt(r, x, z, size, variant, yaw);
   };
 
+  // The heap holds only so many stems before it is full, and the deepest are hidden in the core.
+  // The last forkfuls are laid over the top, so the straw that is seen lies several stems thick.
+  for (let i = 0; i < options.skin; i++) {
+    pieces.push(lay(rng, bodyTarget(), stemSize(), pieces.length % options.variants, heading()));
+  }
+
   return {
     pieces,
     surface: { height: restAt, target: bodyTarget, size: stemSize, lay },
+    core: coreAt,
+    buried,
   };
 }
