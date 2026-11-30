@@ -782,19 +782,34 @@ section.unit h2 {
   margin: 18px -40px 0
     calc(-1 * min(110px, max(0px, (100vw - var(--page-width)) / 2 + var(--page-pad) - 12px)));
   overflow: hidden;
+  /* An eased fall-off, with no visible rim: the map dissolves into the page. */
   -webkit-mask-image: radial-gradient(
     closest-side,
-    #000 46%,
-    rgb(0 0 0 / 0.7) 68%,
-    rgb(0 0 0 / 0.32) 85%,
-    transparent 97%
+    #000 38%,
+    rgb(0 0 0 / 0.991) 44%,
+    rgb(0 0 0 / 0.942) 50%,
+    rgb(0 0 0 / 0.837) 57%,
+    rgb(0 0 0 / 0.683) 63%,
+    rgb(0 0 0 / 0.5) 69%,
+    rgb(0 0 0 / 0.317) 75%,
+    rgb(0 0 0 / 0.163) 81%,
+    rgb(0 0 0 / 0.058) 88%,
+    rgb(0 0 0 / 0.009) 94%,
+    rgb(0 0 0 / 0) 100%
   );
   mask-image: radial-gradient(
     closest-side,
-    #000 46%,
-    rgb(0 0 0 / 0.7) 68%,
-    rgb(0 0 0 / 0.32) 85%,
-    transparent 97%
+    #000 38%,
+    rgb(0 0 0 / 0.991) 44%,
+    rgb(0 0 0 / 0.942) 50%,
+    rgb(0 0 0 / 0.837) 57%,
+    rgb(0 0 0 / 0.683) 63%,
+    rgb(0 0 0 / 0.5) 69%,
+    rgb(0 0 0 / 0.317) 75%,
+    rgb(0 0 0 / 0.163) 81%,
+    rgb(0 0 0 / 0.058) 88%,
+    rgb(0 0 0 / 0.009) 94%,
+    rgb(0 0 0 / 0) 100%
   );
 }
 
@@ -818,7 +833,18 @@ section.unit h2 {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(closest-side, rgb(var(--ember-rgb) / 0.22), transparent 55%);
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--ember-rgb) / 0.17) 0%,
+    rgb(var(--ember-rgb) / 0.167) 9%,
+    rgb(var(--ember-rgb) / 0.152) 18%,
+    rgb(var(--ember-rgb) / 0.123) 27%,
+    rgb(var(--ember-rgb) / 0.085) 36%,
+    rgb(var(--ember-rgb) / 0.047) 45%,
+    rgb(var(--ember-rgb) / 0.018) 54%,
+    rgb(var(--ember-rgb) / 0.003) 63%,
+    rgb(var(--ember-rgb) / 0) 72%
+  );
   pointer-events: none;
 }
 
