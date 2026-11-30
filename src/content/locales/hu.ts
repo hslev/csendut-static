@@ -35,6 +35,7 @@ export const hu: SiteContent = {
     openMap: "Megnyitás a térképen",
     mapCredit: "Térképadatok: © OpenStreetMap-közreműködők",
     addToCalendar: "Naptárba",
+    occasionPast: "Már lezajlott",
   },
   calendar: {
     eventTitle: "Csendút az Adventben",

@@ -90,6 +90,8 @@ export interface SiteContent {
     mapCredit: string;
     /** Link on each date row that downloads that Occasion as a calendar file. */
     addToCalendar: string;
+    /** Marks a date row whose Occasion has already ended. */
+    occasionPast: string;
   };
   /** Text of the generated calendar events. Dates and Venue come from `when`. */
   calendar: { eventTitle: string; eventDescription: string };

@@ -43,3 +43,23 @@ export function formatOccasionSpan(occasions: Occasion[], lang: string): string 
     ? `${month} ${a.day}–${b.day}.`
     : `${a.month} ${a.day} – ${b.month} ${b.day}.`;
 }
+
+/** The Occasions are held in Budapest, so "has it ended" is judged by the clock there. */
+const OCCASION_ZONE = "Europe/Budapest";
+const clock = new Intl.DateTimeFormat("en-CA", {
+  timeZone: OCCASION_ZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+/** Whether an Occasion has finished at `now`, by the clock in Budapest wherever the visitor is. */
+export function occasionEnded(occasion: Occasion, now: Date): boolean {
+  const part = Object.fromEntries(clock.formatToParts(now).map((p) => [p.type, p.value]));
+  const today = `${part.year}-${part.month}-${part.day}`;
+  const time = `${part.hour}:${part.minute}`;
+  return today > occasion.date || (today === occasion.date && time >= occasion.to);
+}

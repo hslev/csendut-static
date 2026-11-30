@@ -10,7 +10,13 @@ export const DEFAULT_LANG: Lang = "hu";
 export const getContent = (lang: Lang = DEFAULT_LANG): SiteContent => locales[lang];
 
 export { allOccasionsCalendarPath, occasionCalendarPath } from "./calendar";
-export { formatDate, formatLongDate, formatOccasionSpan, formatTimeRange } from "./format";
+export {
+  formatDate,
+  formatLongDate,
+  formatOccasionSpan,
+  formatTimeRange,
+  occasionEnded,
+} from "./format";
 export { HOME_PATH, PRIVACY_PATH } from "./routes";
 export type * from "./schema";
 export { isTodo, type TodoMarker } from "./todo";

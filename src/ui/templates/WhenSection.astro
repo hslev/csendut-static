@@ -12,6 +12,11 @@ const { content } = Astro.props;
 const { when, labels, lang } = content;
 ---
 
+<!--
+  The dates appear one row after another as the section comes into view, as the other blocks do. A row whose Occasion has
+  ended is marked, and its calendar link switched off, by app/occasions.ts, which knows the time:
+  the page itself is built once and cannot.
+-->
 <section class="unit when" id={when.id} aria-labelledby={`${when.id}-title`}>
   <div>
     <div class="eyebrow reveal">{when.eyebrow}</div>
@@ -20,17 +25,25 @@ const { when, labels, lang } = content;
   </div>
   <div>
     <p class="body reveal">{when.intro}</p>
-    <ul class="occasions reveal">
+    <ul class="occasions">
       {
         when.occasions.map((occasion) => {
           const date = formatDate(occasion.date, lang);
           return (
-            <li class="occasion">
+            <li
+              class="occasion reveal"
+              data-date={occasion.date}
+              data-from={occasion.from}
+              data-to={occasion.to}
+            >
               <time class="occasion-date" datetime={occasion.date}>
                 {date.monthDay}
               </time>
               <span class="occasion-time">{formatTimeRange(occasion.from, occasion.to)}</span>
-              <span class="occasion-weekday">{date.weekday}</span>
+              <span class="occasion-weekday">
+                {date.weekday}
+                <span class="occasion-past" hidden>{labels.occasionPast}</span>
+              </span>
               <a class="cal-link" href={occasionCalendarPath(occasion)} download>
                 <Icon name="calendarPlus" />
                 <span>

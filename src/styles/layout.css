@@ -455,6 +455,83 @@ section.unit h2 {
   color: var(--accent-light);
 }
 
+/*
+ * A date that has passed is put out like a spent candle: dimmed, crossed off with a thin ember
+ * line, and marked with the hollow diamond the unlit questions below carry. Its calendar link is
+ * switched off by app/occasions.ts, since a past event is nothing to add.
+ */
+.occasion[data-past] .occasion-date,
+.occasion[data-past] .occasion-time {
+  opacity: 0.55;
+}
+
+.occasion[data-past] .occasion-date {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(var(--ember-rgb) / 0.55);
+}
+
+.occasion[data-past] .occasion-weekday {
+  opacity: 0.75;
+}
+
+.occasion[data-past] .occasion-past {
+  position: relative;
+  display: inline-block;
+  margin-left: 14px;
+  padding-left: 15px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink-dim);
+}
+
+.occasion[data-past] .occasion-past::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgb(var(--ember-rgb) / 0.6);
+  transform: rotate(45deg);
+}
+
+.cal-link[aria-disabled="true"],
+.cal-link[aria-disabled="true"]:hover {
+  color: var(--ink-dim);
+  opacity: 0.4;
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+/*
+ * The rows come in one after another like the questions and the approaches: each is a `.reveal`
+ * block, so it keeps their pace and order. The date of each flares warm for a moment as its row
+ * arrives and settles, like a wick catching. With reduced motion every row is just there.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-reveal="on"] .occasion .occasion-date {
+    transition:
+      text-shadow 1.6s var(--ease) calc(var(--order, 0) * 0.12s),
+      opacity 0.9s var(--ease);
+  }
+
+  html[data-reveal="on"] .when:not(.is-in) .occasion .occasion-date {
+    text-shadow: 0 0 22px rgb(var(--ember-rgb) / 0.7);
+    transition-delay: 0s;
+  }
+
+  .occasion-time,
+  .occasion-weekday {
+    transition: opacity 0.9s var(--ease);
+  }
+}
+
 /* ---------- Questions ---------- */
 
 /*
