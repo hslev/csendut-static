@@ -169,7 +169,7 @@ export const hu: SiteContent = {
   faq: {
     id: "kerdesek",
     eyebrow: "Kérdések",
-    title: "Amit előre érdemes tudni",
+    title: "Amit előre érdemes tudnod",
     items: [
       {
         question: "Mi ez pontosan?",

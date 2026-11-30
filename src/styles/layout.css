@@ -622,6 +622,20 @@ section.unit h2 {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* The whole box answers a press, so an open answer closes by pressing it anywhere. */
+.faq[data-enhanced] .faq-item {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * Once the visitor starts folding, the block keeps its place (app/faq.ts sets the top padding to
+ * where it stood), so a press never makes the page slide under the finger.
+ */
+.faq[data-pinned] {
+  align-content: start;
+}
+
 .faq-q:focus-visible {
   outline: 2px solid var(--accent-soft);
   outline-offset: 4px;
@@ -662,12 +676,11 @@ section.unit h2 {
 }
 
 @media (hover: hover) {
-  .faq[data-enhanced] .faq-item[data-state="closed"] .faq-q:hover {
+  .faq[data-enhanced] .faq-item[data-state="closed"]:hover .faq-q {
     color: var(--accent-light);
   }
 
-  .faq[data-enhanced] .faq-item[data-state="closed"] .faq-q:hover::before,
-  .faq[data-enhanced] .faq-item[data-state="closed"] dt:has(.faq-q:hover)::before {
+  .faq[data-enhanced] .faq-item[data-state="closed"]:hover dt::before {
     border-color: var(--accent-soft);
     box-shadow: 0 0 6px rgb(var(--ember-rgb) / 0.35);
   }
@@ -764,6 +777,7 @@ section.unit h2 {
 .faq-contact {
   display: block;
   margin-top: 4px;
+  cursor: auto;
   font-size: 15px;
   color: var(--ink-dim);
 }
