@@ -512,10 +512,138 @@ section.unit h2 {
 }
 
 .faq-item dd {
-  margin: 6px 0 0 22px;
+  margin: 0 0 0 22px;
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink);
+}
+
+/* A spacer, not padding, so that it folds away with the answer. */
+.faq-a-body::before {
+  content: "";
+  display: block;
+  height: 6px;
+}
+
+/*
+ * With the script, a question is a button, and a lit one is an open one. A candle still burns
+ * beside an open question: warm, bright text and a glowing diamond. A closed one is unlit: dimmer
+ * text and a hollow diamond that holds no glow. Pressing one lights it, and pressing it again lets
+ * the light ebb slowly while its answer folds away, as a flame settles when it is put out.
+ */
+.faq-q {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faq-q:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.faq[data-enhanced] .faq-item dt::before {
+  box-sizing: border-box;
+  border: 1px solid transparent;
+}
+
+.faq[data-enhanced] .faq-item[data-state="closed"] .faq-q {
+  color: var(--ink-dim);
+}
+
+.faq[data-enhanced] .faq-item[data-state="closed"] dt::before {
+  background: transparent;
+  border-color: rgb(var(--ember-rgb) / 0.6);
+  box-shadow: 0 0 0 rgb(var(--ember-rgb) / 0);
+}
+
+/* The answer folds on its own row height, so nothing is measured and nothing jumps. */
+.faq[data-enhanced] .faq-a {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.faq[data-enhanced] .faq-a-body {
+  min-height: 0;
+  overflow: hidden;
+  /* Room for a focus ring on a link, which the fold would otherwise clip. */
+  margin: 0 -4px;
+  padding-inline: 4px;
+}
+
+.faq[data-enhanced] .faq-item[data-state="closed"] .faq-a {
+  grid-template-rows: 0fr;
+}
+
+@media (hover: hover) {
+  .faq[data-enhanced] .faq-item[data-state="closed"] .faq-q:hover {
+    color: var(--accent-light);
+  }
+
+  .faq[data-enhanced] .faq-item[data-state="closed"] .faq-q:hover::before,
+  .faq[data-enhanced] .faq-item[data-state="closed"] dt:has(.faq-q:hover)::before {
+    border-color: var(--accent-soft);
+    box-shadow: 0 0 6px rgb(var(--ember-rgb) / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Lighting is quick and warm. */
+  .faq[data-enhanced] .faq-item[data-state="open"] .faq-q {
+    transition: color 0.7s var(--ease);
+  }
+
+  .faq[data-enhanced] .faq-item[data-state="open"] dt::before {
+    transition:
+      background-color 0.7s var(--ease),
+      border-color 0.7s var(--ease),
+      box-shadow 0.9s var(--ease);
+  }
+
+  /* Dousing is slow: the light ebbs after the answer has mostly folded. */
+  .faq[data-enhanced] .faq-item[data-state="closed"] .faq-q {
+    transition: color 1.4s var(--ease);
+  }
+
+  .faq[data-enhanced] .faq-item[data-state="closed"] dt::before {
+    transition:
+      background-color 1.2s var(--ease),
+      border-color 1.2s var(--ease),
+      box-shadow 1.4s var(--ease);
+  }
+
+  .faq[data-enhanced] .faq-a {
+    transition: grid-template-rows 0.9s var(--ease);
+  }
+
+  .faq[data-enhanced] .faq-a-body {
+    transition:
+      opacity 0.9s var(--ease) 0.15s,
+      transform 0.9s var(--ease) 0.15s;
+  }
+
+  /* On folding, the words fade first and drift up a little, as smoke does, then the row closes. */
+  .faq[data-enhanced] .faq-item[data-state="closed"] .faq-a-body {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition-delay: 0s;
+    transition-duration: 0.55s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq[data-enhanced] .faq-item[data-state="closed"] .faq-a-body {
+    opacity: 0;
+  }
 }
 
 .faq-item a {

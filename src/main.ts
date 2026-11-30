@@ -1,5 +1,6 @@
 import { bootstrap } from "@app/bootstrap";
 import { bootstrapDust } from "@app/bootstrap-dust";
+import { startFaq } from "@app/faq";
 
 /**
  * Client entry point and composition root. Everything else is wired inside `app/`. The main page
@@ -10,6 +11,8 @@ const dust = document.getElementById("dust");
 const sectionIds = Array.from(document.querySelectorAll<HTMLElement>(".page section[id]")).map(
   (el) => el.id,
 );
+
+startFaq();
 
 if (stage instanceof HTMLCanvasElement) {
   void bootstrap({ canvas: stage, sectionIds });

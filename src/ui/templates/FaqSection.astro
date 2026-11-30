@@ -8,7 +8,12 @@ interface Props {
 const { faq, organizer, contact } = Astro.props.content;
 ---
 
-<!-- Short questions and answers, all open: they are brief, so nothing hides behind a click. -->
+<!--
+  Short questions and answers. Without the script they are all open and plain text. With it
+  (app/faq.ts) each question becomes a button: answers start open on a large window and closed on
+  a small one, and a press lights or douses the question. Each answer sits in `.faq-a-body`, which
+  is what folds shut.
+-->
 <section class="unit faq" id={faq.id} aria-labelledby={`${faq.id}-title`}>
   <div>
     <div class="eyebrow reveal">{faq.eyebrow}</div>
@@ -21,7 +26,9 @@ const { faq, organizer, contact } = Astro.props.content;
       faq.items.map((item) => (
         <div class="faq-item reveal">
           <dt>{item.question}</dt>
-          <dd>{item.answer}</dd>
+          <dd class="faq-a">
+            <div class="faq-a-body">{item.answer}</div>
+          </dd>
         </div>
       ))
     }
@@ -31,13 +38,16 @@ const { faq, organizer, contact } = Astro.props.content;
       faq.walkItems.map((item) => (
         <div class="faq-item reveal">
           <dt>{item.question}</dt>
-          <dd>{item.answer}</dd>
+          <dd class="faq-a">
+            <div class="faq-a-body">{item.answer}</div>
+          </dd>
         </div>
       ))
     }
     <div class="faq-item reveal">
       <dt>{faq.organizerQuestion}</dt>
-      <dd>
+      <dd class="faq-a">
+        <div class="faq-a-body">
         {faq.organizerAnswer.before}<a href={organizer.url} rel="noopener">{faq.organizerAnswer.linked}</a>{faq.organizerAnswer.after}
         <figure class="faq-mission">
           <blockquote>{organizer.mission}</blockquote>
@@ -46,6 +56,7 @@ const { faq, organizer, contact } = Astro.props.content;
         <span class="faq-contact">
           {faq.contactPrompt} {contact.name}{" · "}<a href={`mailto:${contact.email}`}>{contact.email}</a>
         </span>
+        </div>
       </dd>
     </div>
   </dl>
