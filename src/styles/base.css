@@ -88,11 +88,12 @@ body::after {
 }
 
 /*
- * On a touch screen a long press or a slide would select text or open the system's copy menu,
- * which fights the section menu and the swipes. Reading is unaffected; only selecting is off,
- * except where a visitor may want to copy: the address, the contact and the privacy notice.
- * With a mouse, selecting text stays as normal.
+ * Selecting text would fight the section menu and the swipes on a touch screen, and on a desktop
+ * a drag or double click would highlight the page as it scrolls and pages. Reading is unaffected;
+ * only selecting is off, except where a visitor may want to copy: the address, the contact, the
+ * footer and the privacy notice.
  */
+body,
 .rail,
 .rail-backdrop {
   -webkit-user-select: none;
@@ -100,21 +101,13 @@ body::after {
   -webkit-touch-callout: none;
 }
 
-@media (pointer: coarse) {
-  body {
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-  }
-
-  .site-footer,
-  .venue-details,
-  .faq-contact,
-  .doc-page {
-    -webkit-user-select: text;
-    user-select: text;
-    -webkit-touch-callout: default;
-  }
+.site-footer,
+.venue-details,
+.faq-contact,
+.doc-page {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 /*
