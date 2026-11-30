@@ -784,17 +784,17 @@ section.unit h2 {
   overflow: hidden;
   -webkit-mask-image: radial-gradient(
     closest-side,
-    #000 32%,
-    rgb(0 0 0 / 0.5) 58%,
-    rgb(0 0 0 / 0.14) 80%,
-    transparent 94%
+    #000 46%,
+    rgb(0 0 0 / 0.7) 68%,
+    rgb(0 0 0 / 0.32) 85%,
+    transparent 97%
   );
   mask-image: radial-gradient(
     closest-side,
-    #000 32%,
-    rgb(0 0 0 / 0.5) 58%,
-    rgb(0 0 0 / 0.14) 80%,
-    transparent 94%
+    #000 46%,
+    rgb(0 0 0 / 0.7) 68%,
+    rgb(0 0 0 / 0.32) 85%,
+    transparent 97%
   );
 }
 
@@ -860,14 +860,19 @@ section.unit h2 {
   stroke-width: 1.5;
 }
 
+/*
+ * Street names, all set the same way: warm italic with a dark halo so they read over the roads.
+ */
 .map-label {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 11px;
+  font-weight: 500;
+  font-size: 12px;
   letter-spacing: 0.04em;
-  fill: rgb(244 234 217 / 0.6);
+  fill: rgb(250 240 222 / 0.9);
   stroke: #17110b;
-  stroke-width: 3px;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
   paint-order: stroke;
 }
 
