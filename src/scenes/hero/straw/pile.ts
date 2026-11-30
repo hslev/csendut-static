@@ -76,8 +76,10 @@ const CELL = (2 * HALF) / RES;
 /** Loose straw interlocks, so a heap holds a slope of about 42 degrees and no steeper. */
 const REPOSE = Math.tan((42 * Math.PI) / 180);
 /** Rounds the apex of the cone, so the top is not a point. */
-const ROUND = 0.15;
-const PEAK = REPOSE * 1.85 * (Math.sqrt(1 + ROUND * ROUND) - ROUND);
+const ROUND = 0.55;
+/** Rounding the top lowers the heap, so the cone is stretched back up a little. */
+const GAIN = 1.2;
+const PEAK = GAIN * REPOSE * 1.85 * (Math.sqrt(1 + ROUND * ROUND) - ROUND);
 const RADIUS = 1.85;
 /**
  * How far a stem's ends may hang in the air above what is under it, and how much more for a long
@@ -97,6 +99,12 @@ const LAND_HOVER_PER_LENGTH = 0.15;
 const longestAt = (height: number): number => 0.45 + 1.1 * (1 - smoothstep(0.35, 1.1, height));
 /** How far either side of a point the heap's slope is measured when a straw lands on it. */
 const SLOPE_SPAN = 0.08;
+/**
+ * How far around a point the heap is averaged, and how far proud of that average a stem may rest.
+ * Near the crown, where the dome is almost level, they keep stems from building a second summit.
+ */
+const LEVEL_SPAN = 0.3;
+const LEVEL_PROUD = 0.05;
 /** Direction (radians, 0 = +x) the pile spills toward, like the loose straws on the poster. */
 const SPILL = 0.28;
 
@@ -123,11 +131,14 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
   const lobes = [rng.range(0, 6.28), rng.range(0, 6.28), rng.range(0, 6.28), rng.range(0, 6.28)];
   // Broad, soft swells and hollows, so the heap is lumpy as a heap thrown by the forkful is, and
   // not a clean cone. They are gentle enough that no slope passes the angle of repose by much.
+  // They die away toward the crown: there the heap is nearly level, so a swell would stand up as
+  // a second summit, and a haystack has one rounded top.
   const lumps = [rng.range(0, 6.28), rng.range(0, 6.28), rng.range(0, 6.28)];
-  const lumpy = (x: number, z: number): number =>
+  const lumpy = (x: number, z: number, u: number): number =>
     1 +
-    0.06 * Math.sin(1.3 * x + (lumps[0] ?? 0)) * Math.cos(1.1 * z + (lumps[1] ?? 0)) +
-    0.04 * Math.sin(2.1 * x - 1.7 * z + (lumps[2] ?? 0));
+    smoothstep(0.2, 0.7, u) *
+      (0.06 * Math.sin(1.3 * x + (lumps[0] ?? 0)) * Math.cos(1.1 * z + (lumps[1] ?? 0)) +
+        0.04 * Math.sin(2.1 * x - 1.7 * z + (lumps[2] ?? 0)));
   const outline = (angle: number): number =>
     RADIUS *
     (1 +
@@ -142,7 +153,7 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
     const reach = outline(Math.atan2(z, x));
     const u = Math.hypot(x, z) / reach;
     const cone = Math.sqrt(1 + ROUND * ROUND) - Math.sqrt(u * u + ROUND * ROUND);
-    return Math.max(0.02, REPOSE * reach * cone * lumpy(x, z));
+    return Math.max(0.02, GAIN * REPOSE * reach * cone * lumpy(x, z, u));
   };
 
   const stemSize = (r: Rng = rng): { length: number; radius: number } => {
@@ -228,7 +239,24 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
       // heap, so it is not placed here.
       if (hover > BUILD_HOVER + BUILD_HOVER_PER_LENGTH * length) return false;
       if (length > longestAt(middle)) return false;
-      const fits = middle <= cap(x, z) + rng.range(-0.02, 0.1);
+      // A stem may rest a little proud of the dome, but at the crown hardly at all, so no
+      // mound builds there and the top stays one even curve.
+      const crown = smoothstep(0.1, 0.55, Math.hypot(x, z) / outline(Math.atan2(z, x)));
+      // Nor does a stem stay on a bump: it slides off what stands proud of the heap around it.
+      // The dome itself is higher than the ring around it, so that is measured against the
+      // dome's own rise, and only what stands proud of it counts.
+      let around = 0;
+      let dome = 0;
+      for (let a = 0; a < 8; a++) {
+        const angle = (a * Math.PI) / 4;
+        const ax = x + Math.cos(angle) * LEVEL_SPAN;
+        const az = z + Math.sin(angle) * LEVEL_SPAN;
+        around += heightAt(ax, az);
+        dome += cap(ax, az);
+      }
+      const domeRise = cap(x, z) - dome / 8;
+      const level = crown >= 1 || middle <= around / 8 + domeRise + LEVEL_PROUD;
+      const fits = level && middle <= cap(x, z) + rng.range(-0.02, 0.02 + 0.08 * crown);
       if (!fits) {
         // Roll downhill: nudge toward the pile's edge and try again. A straw that finds no
         // resting place after many nudges simply falls off and is not added.
@@ -241,7 +269,12 @@ export function settlePile(rng: Rng, options: PileOptions): SettledPile {
 
       let pitch = Math.atan2(rise, length);
       let y = middle;
-      if (allowLean && middle > 0.14 && rng.next() < (length > 0.3 ? 0.07 : 0.03)) {
+      if (
+        allowLean &&
+        middle > 0.14 &&
+        middle < PEAK * 0.68 &&
+        rng.next() < (length > 0.3 ? 0.07 : 0.03)
+      ) {
         // Some straws stick into the heap at a steep angle. Their tip may poke out of the
         // heap's surface only a little, so leaners never become spikes that others pile onto.
         const headroom = cap(x, z) + 0.28 - middle;
