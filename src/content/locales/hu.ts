@@ -63,7 +63,7 @@ export const hu: SiteContent = {
   pause: {
     id: "megallas",
     eyebrow: "Megállás",
-    title: "Van, amikor a megállás a legjobb, amit tehetünk magunkért.",
+    title: "Van, amikor a megállás a legtöbb, amit tehetünk magunkért.",
     paragraphs: [
       "Megállni. Csendben lenni. Önmagunk számára jelen lenni. Ez nagyobb kihívás, mint gondolnánk.",
       "A csend lehet hívogató és megnyugtató, de néha hangos vagy akár ijesztő is. Hiszen amikor elcsendesedik körülöttünk a világ, meghalljuk a saját gondolatainkat, érzéseinket, kérdéseinket is.",
