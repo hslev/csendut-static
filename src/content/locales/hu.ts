@@ -54,10 +54,10 @@ export const hu: SiteContent = {
     eyebrow: "Meghívás",
     headline: "Mi lenne, ha idén adventben nem sietnél tovább?",
     paragraphs: [
-      "Ha megállnál egy kicsit. Ha egy órára kiléphetnél a teendők, a listák és az ünnepi készülődés forgatagából. Ha lenne egy órád, ami tényleg csak a tiéd.",
-      "Az ünnepi hajsza közepén egy csendes, meghitt tér vár, ahol végre kifújhatod magad. Megérkezel, megpihensz, aztán felfrissülve mész tovább, és közben senki nem kér tőled semmit.",
-      "Ez a Csendút az Adventben: egy csendes séta hét állomáson át. Útközben szalmaillat, tompa fény, képek és szófoszlányok vesznek körül. A karácsony történetét talán egészen új szemszögből ismerheted meg.",
-      "Nem nézőként érkezel. Az állomásokon te magad léphetsz be a történetbe, és azt is te döntöd el, meddig maradsz egy-egy pillanatban. Nincs színpad, nincs előadás, nincs közönség: csak te vagy, és ami veled történik.",
+      "Az advent sokunk számára sűrű időszak. Ajándékokat szerzünk be, ünnepi menüt tervezünk, iskolai műsorokra járunk, igyekszünk minden feladatunk végére érni, és időt szakítani szeretteinkre.",
+      "Mindeközben talán ott él bennünk a vágy, hogy az ünnep ennél több legyen. Hogy ne csak elteljenek a napok, hanem valóban meg is éljük őket. Hogy jelen legyünk mások és önmagunk számára is. Hogy történjen valami, ami túlmutat a pillanaton. Valami, ami bennünk születik, velünk történik, és talán örökre velünk marad.",
+      "A Csendút az Adventben teret és időt ad ennek a vágynak. Hét állomáson keresztül egy különleges történetbe hív, amely a karácsony üzenetének mélyebb rétegeit tárja fel. Az installációk, az érzékszerveinket megszólító élmények és az apró mozdulatok segítenek, hogy ne csupán megismerd a történetet, hanem részese is legyél.",
+      "Nem nézőként, hanem átélőként.",
     ],
   },
   pause: {
@@ -65,7 +65,9 @@ export const hu: SiteContent = {
     eyebrow: "Megállás",
     title: "Van, amikor megállni a legjobb, amit tehetünk.",
     paragraphs: [
-      "Az év vége sokszor csupa rohanás: teendők, találkozások, elvárások. Adventben könnyű úgy készülődni, hogy pont arra nem marad idő, amiről ez az ünnep szól. A Csendút szelíd meghívás: lassíts le, és maradj egy kicsit.",
+      "Megállni. Csendben lenni. Önmagunk számára jelen lenni. Ez nagyobb kihívás, mint gondolnánk.",
+      "A csend lehet hívogató és megnyugtató, de néha hangos vagy akár ijesztő is. Hiszen amikor elcsendesedik körülöttünk a világ, meghalljuk a saját gondolatainkat, érzéseinket, kérdéseinket is.",
+      "Mégis, a csendben valami olyasmivel is találkozhatunk, ami túlmutat rajtunk.",
     ],
     highlight: "Hét állomás, egy út, és valami, ami veled marad.",
   },
@@ -74,7 +76,8 @@ export const hu: SiteContent = {
     eyebrow: "Az út",
     title: "Lépj be a csendbe, hét állomáson át.",
     paragraphs: [
-      "Az állomások egymás után következnek, és mindegyik a karácsonyi történet egy-egy pillanatát, kérdését vagy gondolatát tárja eléd. Olvashatsz, nézelődhetsz, elidőzhetsz, és ha készen állsz, továbbindulhatsz.",
+      "A Csendút során hét állomáson, hét installáción haladhatsz végig, amelyek egyetlen történetté kapcsolódnak össze.",
+      "Minden állomáson találsz egy rövid olvasnivalót, amely továbbvezet a történetben. Apró mozdulatok, felfedezésre hívó feladatok és érzékszerveidet megszólító élmények segítenek abban, hogy ne csak olvasd, hanem figyelmeddel és jelenléteddel is kövesd a történetet.",
     ],
     stationsLabel: "A hét állomás",
     stations: [
@@ -113,32 +116,32 @@ export const hu: SiteContent = {
     eyebrow: "A te utad",
     title: "Egyedül vagy társaságban, de a magad útján.",
     paragraphs: [
-      "Egyedül és társaságban is érkezhetsz. A séta közben viszont mindenki önállóan halad, így te is zavartalanul elmélyülhetsz a saját gondolataidban. A séta végén a tapasztalataidat megoszthatod azokkal, akikkel érkeztél.",
+      "Egyedül és társaságban is érkezhetsz. Az állomásokon viszont mindenki önállóan és csendben halad, így te is zavartalanul jelen lehetsz önmagad számára, és elmélyülhetsz a gondolataidban. Az út végén megoszthatod a megélésed azokkal, akikkel érkeztél.",
     ],
     guidesIntro:
-      "Az út és a hét állomás mindenkinek ugyanaz, de háromféleképpen járhatod végig. Válaszd azt, amelyik a legközelebb áll hozzád:",
-    guidesLabel: "Háromféleképpen járhatod végig",
+      "A Csendút hét állomása és a történet mindenki számára ugyanaz. Háromféle megközelítés közül választhatsz, attól függően, mennyire vagy jártas a Biblia világában, és milyen módon szeretnél kapcsolódni a történethez.",
+    guidesLabel: "Háromféle megközelítés",
     guides: [
       {
-        name: "Szemlélődő",
-        text: "Neked szól, ha jólesik elcsendesedni, és szívesebben érzékelsz, mint elemzel. Arra hív, hogy megállj, körülnézz, megérints, és belehelyezkedj a jelenetbe. Nem kell semmit megfejtened. Elég, ha jelen vagy.",
-      },
-      {
-        name: "Intellektuális",
-        text: "Neked szól, ha szeretsz a dolgok mélyére ásni. Állomásról állomásra a történet kontextusa, a korabeli zsidó hagyományok magyarázata, a források és az elgondolkodtató kérdések kísérnek. Ami a fejedben letisztul, talán a szívedig is elér.",
-      },
-      {
         name: "Felfedező",
-        text: "Neked szól, ha még keresed a saját válaszaidat, vagy ha egyszerűen kíváncsi vagy, miért ilyen fontos a karácsony a keresztényeknek. A kérdéseidet és a kételyeidet is nyugodtan hozhatod.",
+        text: "Válaszd ezt az utat, ha nem olvasod rendszeresen a Bibliát, és szeretnél új történeteket, összefüggéseket és gondolatokat felfedezni. Nem szükséges előzetes bibliai ismeret, csak nyitottság és kíváncsiság.",
+      },
+      {
+        name: "Szemlélődő",
+        text: "Válaszd ezt az utat, ha ismered a bibliai történeteket, és szereted magad elé képzelni a helyszíneket, beleélni magad az eseményekbe. Engedd, hogy a történet ne csak gondolatban, hanem érzéseidben is megelevenedjen!",
+      },
+      {
+        name: "Elmélkedő",
+        text: "Válaszd ezt az utat, ha otthonosan mozogsz a Bibliában, és szívesen mélyülsz el a történet hátterében. A bibliai hivatkozások, történelmi összefüggések és apró részletek segítségével fedezhetsz fel újabb rétegeket.",
       },
     ],
   },
   when: {
     id: "mikor",
     eyebrow: "Mikor és hol",
-    title: "Találkozzunk Budaörsön, a PostArtban.",
+    title: "Állj meg velünk Budaörsön, a PostArtban.",
     intro:
-      "Négy alkalom közül választhatsz. A nyitvatartási időn belül bármikor érkezhetsz, de a séta nagyjából egy óráig tart, ezért zárás előtt legalább egy órával érdemes megérkezni.",
+      "Négy alkalom közül választhatsz. A nyitvatartási időn belül bármikor megérkezhetsz, és a saját tempódban haladhatsz végig az állomásokon. Az út nagyjából egy óráig tart, ezért zárás előtt legalább egy órával érdemes elindulnod.",
     occasions: [
       { date: "2026-12-14", from: "16:00", to: "22:30" },
       { date: "2026-12-15", from: "16:00", to: "22:30" },
@@ -174,28 +177,29 @@ export const hu: SiteContent = {
       {
         question: "Mi ez pontosan?",
         answer:
-          "Egy csendes séta közben végzett elmélkedés, amelynek során lassan haladva elmélyedhetsz a gondolataidban, megéléseidben és érzéseidben. Minden megállónál egy kép, egy rövid szöveg vagy egy kérdés segít elindulni.",
+          "Egy csendes séta hét állomáson át, egyetlen történetté összekapcsolva. Minden állomáson találsz egy rövid olvasnivalót, apró mozdulatokat, felfedezésre hívó feladatokat és az érzékszerveidet megszólító élményeket. Lassan haladva elmélyedhetsz a gondolataidban, megéléseidben és érzéseidben, és nem csak olvasod, hanem át is éled a karácsony történetét.",
       },
       {
         question: "Mennyibe kerül? Kell előre jelentkezni?",
-        answer: "Ingyenes, regisztráció nélkül. Nem kell jegyet váltanod vagy időpontot foglalnod.",
+        answer:
+          "Ingyenes, és nem kell hozzá regisztrálnod. Nem kell jegyet váltanod vagy időpontot foglalnod: egyszerűen érkezz, amikor neked megfelel.",
       },
       {
         question: "Hány éves kortól ajánlott?",
         answer:
-          "A Csendút 16 éves kortól ajánlott: az állomások hosszabb elcsendesedésre és elmélyült gondolkodásra hívnak.",
+          "Az állomások hosszabb megállásra, elcsendesedésre és elmélyülésre hívnak, ezért a Csendút 16 éves kortól ajánlott.",
       },
       {
         question: "Hozhatok kisebb gyereket? Van gyermekfelügyelet?",
         answer:
-          "A helyszínen sajnos nem tudunk gyermekfelügyeletet biztosítani. Ha kisebb gyerek is van a családban, arra kérünk, hogy olyan alkalmat válassz, amikor valaki más vigyáz rá, vagy ha ketten jöttök, járjátok végig felváltva. Így mindenki zavartalanul elmerülhet a csendben, és te is nyugodtan időzhetsz az állomásokon.",
+          "Sajnos a helyszínen nem tudunk gyermekfelügyeletet biztosítani. Ha kisebb gyerek is van a családodban, válassz olyan alkalmat, amikor valaki más vigyázhat rá, vagy ha ketten jöttök, járjátok végig az utat felváltva. Így mindenki zavartalanul jelen lehet a csendben, te pedig nyugodtan időzhetsz az állomásokon.",
       },
     ],
     walkItems: [
       {
         question: "Kell részt vennem valamiben?",
         answer:
-          "Nem. Nincs vezetés, nincs feladat, és nincs közönség. Csak te vagy, és az, amit útközben megélsz. Nem kell megosztanod semmit, beszélgetned sem kell. Ez az idő most csak a tiéd.",
+          "Semmi sem kötelező. Nincs vezetés és nincs közönség. Az állomásokon apró mozdulatok és felfedezésre hívó feladatok segítenek, hogy átéld a történetet, de azt is te döntöd el, mit próbálsz ki belőlük, és meddig időzöl el rajtuk. Nem kell megosztanod semmit a séta után, beszélgetned sem kell. Ez az idő most csak a tiéd.",
       },
     ],
     organizerQuestion: "Kik szervezik?",
@@ -208,9 +212,9 @@ export const hu: SiteContent = {
   },
   closing: {
     id: "varunk",
-    headline: "Szeretettel várunk erre a különleges adventi sétára a budaörsi PostArtban!",
+    headline: "Szeretettel várunk a Csendúton, a budaörsi PostArtban.",
     paragraphs: [
-      "Csak gyere el, ajándékozz magadnak egy órát, és engedd, hogy megszólítson valami.",
+      "Ajándékozz magadnak egy órát. Állj meg, légy jelen, és engedd meg, hogy megszólítson a történet. Lehet valami olyanra találsz rá, amire nem is számítottál.",
     ],
   },
   footer: {

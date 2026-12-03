@@ -17,7 +17,7 @@ The whole walk through all seven **Stations**, taking about one hour at the visi
 _Avoid_: Tour, route
 
 **Guide**:
-One of three ways to walk the **Path**, each written for a different spiritual temperament (lelki alkat): contemplative (szemlélődő), intellectual (intellektuális), or exploring (felfedező), for those getting to know the Christian faith. Every **Visitor** passes the same **Stations**; only the **Guide** they walk with differs. Hungarian: named by its temperament.
+One of three ways to walk the **Path**, chosen by how at home the **Visitor** is in the Bible and how they want to connect with the story: exploring (felfedező), for those who do not read the Bible regularly; contemplative (szemlélődő), for those who know the stories and like to imagine themselves into them; or reflective (elmélkedő), for those at home in the Bible who like its background, references and details. Every **Visitor** passes the same **Stations**; only the **Guide** they walk with differs. Hungarian: named by its approach (megközelítés).
 _Avoid_: Path, track, route, version
 
 **Visitor**:
